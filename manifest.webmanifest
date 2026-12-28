@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "Kısa Sureler, Namaz Vakitleri & Günlük Rehber",
+  "short_name": "Kısa Sureler",
+  "description": "Tîn'den Nâs'a 20 kısa sure, Fâtiha Suresi, konuma göre namaz saatleri, isteğe bağlı ezan uyarısı, tertibe uygun günlük rekat tavsiyeleri ve makbul dualar.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8f5ef",
+  "theme_color": "#8a5a2b",
+  "categories": ["lifestyle", "books", "education"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kısa Sureler, Namaz Vakitleri &amp; Günlük Rehber</title>
+  <meta name="description" content="Tîn'den Nâs'a 20 kısa sure, Fâtiha Suresi, konuma göre namaz saatleri, isteğe bağlı ezan uyarısı, tertibe uygun günlük rekat tavsiyeleri ve Kur'an ile sahih hadis kaynaklı makbul dualar." />
+  <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#191613" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kısa Sureler" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f8f5ef;
+      --card: #ffffff;
+      --border: #ded6c8;
+      --foreground: #1f1b16;
+      --sidebar: #f3eee4;
+      --muted-foreground: #5f574b;
+      --primary: #8a5a2b;
+      --primary-foreground: #ffffff;
+      --secondary: #efe7d8;
+      --secondary-foreground: #473620;
+      --placeholder: #867d6f;
+      --link: #7c4d20;
+      --success: #1f7a4c;
+      --error: #b91c1c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #141210;
+        --card: #1f1c18;
+        --border: #353028;
+        --foreground: #f4efe6;
+        --sidebar: #191613;
+        --muted-foreground: #b2a898;
+        --primary: #d9a45b;
+        --primary-foreground: #141210;
+        --secondary: #2c261f;
+        --secondary-foreground: #e8dcc8;
+        --placeholder: #8c8273;
+        --link: #e0b068;
+        --success: #34d399;
+        --error: #f87171;
+      }
+    }
+    .arabic-text {
+      font-family: "Traditional Arabic", "Amiri", "Scheherazade New", "Geeza Pro", "Noto Naskh Arabic", "Arabic Typesetting", Georgia, serif;
+      line-height: 2.25;
+      word-spacing: 0.12em;
+    }
+    .ayah-mark {
+      font-size: 0.72em;
+      opacity: 0.72;
+      margin: 0 0.18em;
+      white-space: nowrap;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 9999px;
+    }
+    .app-bg-photo {
+      background-image: url("./assets/bg-allah.jpg");
+      background-size: cover;
+      background-position: center 15%;
+      background-repeat: no-repeat;
+    }
+    .app-bg-veil {
+      background: color-mix(in srgb, var(--background) 60%, transparent);
+    }
+    .glass-surface {
+      background-color: color-mix(in srgb, var(--card) 86%, transparent) !important;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .glass-header {
+      background-color: color-mix(in srgb, var(--sidebar) 88%, transparent) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    #view-planner article,
+    #view-planner > div.rounded-2xl,
+    #view-duas article,
+    #view-duas > div.rounded-2xl,
+    #detail-panel section.rounded-2xl {
+      background-color: color-mix(in srgb, var(--card) 86%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    #sidebar-panel {
+      background-color: color-mix(in srgb, var(--sidebar) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    #detail-panel {
+      background-color: transparent;
+    }
+    #cover-screen {
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #cover-screen.cover-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased m-0 p-0 min-h-screen flex flex-col relative">
+
+  <!-- Fixed Full-Page Background: Same Golden-Hour Style with Arabic 'الله' Only -->
+  <div aria-hidden="true" class="app-bg-photo fixed inset-0 -z-20 pointer-events-none"></div>
+  <div aria-hidden="true" class="app-bg-veil fixed inset-0 -z-10 pointer-events-none"></div>
+
+  <!-- ==================== KAPAK EKRANI (COVER IMAGE) ==================== -->
+  <div id="cover-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 sm:p-6 bg-[var(--background)]">
+    <!-- Soft blurred ambient aura of cover image -->
+    <div aria-hidden="true" class="fixed inset-0 -z-10 bg-cover bg-center scale-110 blur-2xl opacity-45" style="background-image: url('./assets/cover.jpg');"></div>
+    <div aria-hidden="true" class="fixed inset-0 -z-10 bg-black/45"></div>
+
+    <div class="relative w-full max-w-sm sm:max-w-md flex flex-col items-center gap-4 max-h-[94vh]">
+      <div class="relative w-full overflow-hidden rounded-3xl border border-white/20 shadow-2xl bg-black/30 flex items-center justify-center">
+        <img
+          src="./assets/cover.jpg"
+          alt="Kısa Sureler Kapak Görseli"
+          class="w-full max-h-[72vh] object-contain block"
+        />
+      </div>
+
+      <div class="w-full rounded-2xl glass-surface border border-[var(--border)] px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+        <div class="text-center sm:text-left min-w-0">
+          <div class="text-sm font-semibold text-[var(--foreground)]">Kısa Sureler &amp; Namaz Rehberi</div>
+          <div id="cover-vakit-pill" class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5">İstanbul · Vakitler hazırlanıyor...</div>
+        </div>
+        <button
+          id="enter-app-btn"
+          type="button"
+          class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity shadow-sm"
+        >
+          <span>Uygulamaya Gir</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Sticky Header -->
+  <header class="sticky top-0 z-30 glass-header border-b border-[var(--border)]">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="open-cover-btn" type="button" title="Kapak Görselini Göster" class="flex items-center gap-2 min-w-0 text-left hover:opacity-85 transition-opacity">
+          <span class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] inline-flex items-center justify-center text-sm font-bold shrink-0" aria-hidden="true">الله</span>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-semibold tracking-tight text-[var(--foreground)] truncate">Kısa Sureler</h1>
+            <p class="hidden sm:block text-xs text-[var(--muted-foreground)] leading-none mt-0.5">Namaz Rehberi · Kapak</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Primary Tabs -->
+      <nav class="inline-flex items-center p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs shrink-0 overflow-x-auto" role="tablist" aria-label="Ana sekmeler">
+        <button id="tab-planner" type="button" role="tab" aria-selected="true" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors">
+          Günlük Namaz
+        </button>
+        <button id="tab-surahs" type="button" role="tab" aria-selected="false" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors">
+          Sureler (20)
+        </button>
+        <button id="tab-duas" type="button" role="tab" aria-selected="false" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors">
+          Makbul Dualar
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Active Ezan Notification Banner (shown when prayer time arrives or during test) -->
+  <div id="ezan-alert-banner" class="hidden sticky top-14 z-20 bg-[var(--primary)] text-[var(--primary-foreground)] px-4 py-2.5">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 font-medium">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+        <span id="ezan-alert-text">Vakit girdi.</span>
+      </div>
+      <button id="ezan-stop-banner-btn" type="button" class="px-3 py-1 rounded-md bg-[var(--background)] text-[var(--foreground)] font-medium hover:opacity-90">
+        Sesi Durdur
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 1: GÜNLÜK NAMAZ TAVSİYESİ ==================== -->
+  <section id="view-planner" class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+
+    <!-- Serene Golden-Hour Arabic 'الله' Showcase Strip -->
+    <div class="relative rounded-2xl overflow-hidden border border-[var(--border)] h-40 sm:h-52 shadow-sm">
+      <img src="./assets/bg-allah.jpg" alt="Altın saat gökyüzünde Arapça Allah hat yazısı" class="w-full h-full object-cover object-[center_28%] block" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none"></div>
+      <button id="banner-cover-btn" type="button" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg text-xs font-medium bg-black/45 text-white border border-white/20 backdrop-blur-sm hover:bg-black/60 transition-colors">
+        Kapak Görseli
+      </button>
+    </div>
+
+    <!-- Prayer Times & Ezan Card -->
+    <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="city-select" class="sr-only">Şehir seçin</label>
+          <select id="city-select" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></select>
+
+          <button id="geo-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="geo-btn-label">Konumumu Bul</span>
+          </button>
+
+          <span id="location-status" class="text-xs text-[var(--muted-foreground)]"></span>
+        </div>
+
+        <!-- Live Next Prayer Countdown -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs self-start sm:self-auto">
+          <span class="text-[var(--muted-foreground)]" id="next-prayer-label">Sıradaki vakit:</span>
+          <span class="font-semibold text-[var(--foreground)] tabular-nums" id="next-prayer-countdown">--:--:--</span>
+        </div>
+      </div>
+
+      <!-- 6 Prayer Times Strip -->
+      <div id="times-strip" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+
+      <!-- Ezan Settings Row -->
+      <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="ezan-toggle-btn" type="button" role="switch" aria-checked="false" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span id="ezan-toggle-label">Vakit Girince Ezan: Kapalı</span>
+          </button>
+
+          <div id="ezan-options" class="hidden flex flex-wrap items-center gap-2">
+            <label for="ezan-mode-select" class="sr-only">Ezan sesi türü</label>
+            <select id="ezan-mode-select" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none">
+              <option value="chime">Hicaz Esintili Vakit Sesi (Yerleşik)</option>
+              <option value="speech">Sesli Ezan Okunuşu (Tarayıcı Sesi)</option>
+              <option value="custom">Kendi Ezan MP3 Dosyam</option>
+            </select>
+
+            <label id="ezan-file-label" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+              <span id="ezan-file-name">MP3 Seç</span>
+              <input id="ezan-file-input" type="file" accept="audio/*" class="hidden" />
+            </label>
+
+            <button id="ezan-test-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
+              Test Et
+            </button>
+          </div>
+        </div>
+
+        <span class="text-xs text-[var(--muted-foreground)]">Diyanet astronomik yöntemi (±1–2 dk)</span>
+      </div>
+    </div>
+
+    <!-- Date, Memorized Preference & Scope Card -->
+    <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Günlük Rekat &amp; Dua Rehberi</p>
+          <h2 id="planner-date-title" class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)] mt-0.5"></h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--background)] overflow-hidden text-xs">
+            <button id="date-prev" type="button" aria-label="Önceki gün" class="px-2.5 py-1.5 hover:bg-[var(--card)] text-[var(--foreground)] transition-colors">← Dün</button>
+            <button id="date-today" type="button" class="px-3 py-1.5 border-x border-[var(--border)] font-medium text-[var(--foreground)] hover:bg-[var(--card)] transition-colors">Bugün</button>
+            <button id="date-next" type="button" aria-label="Sonraki gün" class="px-2.5 py-1.5 hover:bg-[var(--card)] text-[var(--foreground)] transition-colors">Yarın →</button>
+          </div>
+
+          <button id="shuffle-plan-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+              <path d="M21 3v5h-5"></path>
+            </svg>
+            Farklı Öneri
+          </button>
+        </div>
+      </div>
+
+      <!-- Memorized Surahs Priority Bar -->
+      <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span id="memorized-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            Ezberlenen 0 sure tavsiye edilir
+          </span>
+          <span id="memorized-status-hint" class="text-[var(--muted-foreground)]"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center p-0.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs" role="group" aria-label="Tavsiye kaynağı">
+            <button id="source-memorized" type="button" class="px-2.5 py-1 rounded-md font-medium transition-colors">Ezberlenenler</button>
+            <button id="source-all" type="button" class="px-2.5 py-1 rounded-md font-medium transition-colors">Tüm Sureler</button>
+          </div>
+          <button id="quick-memorize-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--link)] hover:border-[var(--primary)] transition-colors">
+            Sure Seç
+          </button>
+        </div>
+      </div>
+
+      <!-- Scope + Completion + Rules -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="inline-flex items-center p-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs" role="group" aria-label="Rekat kapsamı">
+          <button id="scope-full" type="button" class="px-3 py-1 rounded-md font-medium transition-colors">Sünnet + Farz</button>
+          <button id="scope-farz" type="button" class="px-3 py-1 rounded-md font-medium transition-colors">Sadece Farzlar</button>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs">
+          <span id="daily-done-count" class="text-[var(--muted-foreground)] tabular-nums">0 / 5 vakit tamamlandı</span>
+          <button id="rules-toggle-btn" type="button" class="font-medium text-[var(--link)] hover:underline">Sıralama kuralları</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Fiqh Rules Explanation -->
+      <div id="rules-box" class="hidden rounded-xl bg-[var(--background)] border border-[var(--border)] p-4 text-xs text-[var(--muted-foreground)] space-y-1.5 leading-relaxed">
+        <p class="font-semibold text-[var(--foreground)]">Bu günlük liste nasıl oluşturulur?</p>
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>Mushaf sırasına riayet:</strong> Aynı namaz içinde geriye doğru sure okunmaz (ör. 1. rekatta İhlâs, 2. rekatta Kevser verilmez).</li>
+          <li><strong>Tek sure atlanmaz:</strong> İki rekat arasında <em>yalnızca tek bir kısa sure</em> atlamak mekruh olduğundan, sureler ya <strong>peş peşe</strong> ya da arada <strong>en az 2 sure</strong> bulunacak şekilde seçilir.</li>
+          <li><strong>Rekat uzunluğu dengesi:</strong> Sonraki rekat, önceki rekattan 3 veya daha fazla ayet uzun seçilmez; <strong>Sabah namazı farzında</strong> 1. rekat her zaman 2. rekata eşit veya daha uzundur.</li>
+          <li><strong>Farzların 3. ve 4. rekatı:</strong> Yalnızca Fâtiha okunur; satıra tıklayarak Fâtiha Suresi'ni anında açabilirsiniz.</li>
+          <li><strong>Ezberlenen sure önceliği:</strong> Ezberlediğiniz tam surelerden en az 2 tanesi seçiliyse öncelikle onlardan kurallı diziler üretilir; yeterli dizilim olmayan rekatlarda genel listeden tamamlanır.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 5 Daily Prayers Container -->
+    <div id="prayers-container" class="space-y-4"></div>
+  </section>
+
+  <!-- ==================== VIEW 2: SURELER (95–114) ==================== -->
+  <div id="view-surahs" class="hidden flex-1 flex-col md:flex-row max-w-[1440px] w-full mx-auto">
+    <aside id="sidebar-panel" class="w-full md:w-80 lg:w-[340px] shrink-0 bg-[var(--sidebar)] border-b md:border-b-0 md:border-r border-[var(--border)] flex flex-col md:h-[calc(100vh-3.5rem)] md:sticky md:top-14">
+      <div class="p-4 border-b border-[var(--border)] space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Ezber İlerlemesi</span>
+          <span id="progress-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] tabular-nums">0 / 20</span>
+        </div>
+
+        <div class="w-full h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+          <div id="progress-bar" class="h-full rounded-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Quick Fatiha Access Button -->
+        <button id="open-fatiha-sidebar-btn" type="button" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
+          <span>1 · Fâtiha Suresi (Her rekatta)</span>
+          <span class="text-[var(--link)]">Aç →</span>
+        </button>
+
+        <div class="relative">
+          <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="search-input" type="search" placeholder="Sure adı, no veya kelime ara..." aria-label="Sure ara" class="w-full pl-9 pr-3 py-2 text-sm rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs" role="tablist" aria-label="Sure filtresi">
+          <button id="filter-all" data-filter="all" class="filter-btn py-1.5 px-2 rounded-md font-medium transition-colors" role="tab" aria-selected="true">Tümü</button>
+          <button id="filter-done" data-filter="done" class="filter-btn py-1.5 px-2 rounded-md font-medium transition-colors" role="tab" aria-selected="false">Ezberlenen</button>
+          <button id="filter-todo" data-filter="todo" class="filter-btn py-1.5 px-2 rounded-md font-medium transition-colors" role="tab" aria-selected="false">Kalanlar</button>
+        </div>
+      </div>
+
+      <nav id="surah-list" class="flex-1 overflow-y-auto p-2 space-y-1" aria-label="Sure listesi"></nav>
+    </aside>
+
+    <main id="detail-panel" class="hidden md:flex flex-1 flex-col min-w-0 bg-[var(--background)]">
+      <div class="sticky top-14 z-10 bg-[var(--background)] border-b border-[var(--border)] px-4 sm:px-6 lg:px-8 py-3">
+        <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 min-w-0">
+            <button id="return-planner-btn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--link)] hover:border-[var(--primary)] transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              Namaz Planı
+            </button>
+            <button id="mobile-back-btn" type="button" class="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 transition-opacity">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              Liste
+            </button>
+            <div class="min-w-0 flex items-center gap-2 flex-wrap">
+              <span id="detail-number" class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] tabular-nums">95</span>
+              <h2 id="detail-title" class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)] truncate">Tîn Suresi</h2>
+              <span id="detail-ayah-count" class="text-xs text-[var(--muted-foreground)]">8 ayet</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <a id="youtube-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
+              <svg class="w-4 h-4 text-[var(--error)] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+              </svg>
+              <span>Dinle</span>
+            </a>
+
+            <button id="memorize-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span id="memorize-label">Ezberlenenlere Ekle</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="detail-scroll" class="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+        <div class="max-w-3xl mx-auto space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+            <div class="inline-flex items-center p-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs" role="group" aria-label="Görünüm modu">
+              <button id="mode-read" type="button" class="px-3 py-1 rounded-md font-medium transition-colors">Okuma</button>
+              <button id="mode-study" type="button" class="px-3 py-1 rounded-md font-medium transition-colors">Ezber Modu</button>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-xs">
+              <span class="text-[var(--muted-foreground)] mr-1">Yazı</span>
+              <button id="font-dec" type="button" aria-label="Yazıyı küçült" class="w-7 h-7 inline-flex items-center justify-center rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 font-medium">A-</button>
+              <button id="font-inc" type="button" aria-label="Yazıyı büyüt" class="w-7 h-7 inline-flex items-center justify-center rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 font-medium">A+</button>
+            </div>
+          </div>
+
+          <div id="study-banner" class="hidden rounded-xl bg-[var(--card)] border border-[var(--border)] px-4 py-2.5 text-xs text-[var(--muted-foreground)] flex items-center justify-between gap-3">
+            <span>Ezber modu açık: Okunuş ve anlamı gizlendi. Kontrol etmek için kartlara dokunun.</span>
+            <button id="reveal-all-btn" type="button" class="shrink-0 font-medium text-[var(--link)] hover:underline">Hepsini Göster</button>
+          </div>
+
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-7">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Arapça Metni</h3>
+              <span id="excerpt-badge" class="hidden text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)]"></span>
+            </div>
+            <div id="detail-arabic" dir="rtl" lang="ar" class="arabic-text text-right text-[var(--foreground)] select-text"></div>
+          </section>
+
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Türkçe Okunuşu</h3>
+              <button id="toggle-reading-btn" type="button" class="hidden text-xs font-medium text-[var(--link)] hover:underline">Göster</button>
+            </div>
+            <div id="detail-reading" class="text-[var(--foreground)] leading-relaxed"></div>
+            <button id="reading-mask" type="button" class="hidden w-full py-5 rounded-xl border border-dashed border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
+              Türkçe okunuşu görmek için tıklayın
+            </button>
+          </section>
+
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Anlamı (Meal)</h3>
+              <button id="toggle-meaning-btn" type="button" class="hidden text-xs font-medium text-[var(--link)] hover:underline">Göster</button>
+            </div>
+            <div id="detail-meaning" class="text-[var(--foreground)] leading-relaxed"></div>
+            <button id="meaning-mask" type="button" class="hidden w-full py-5 rounded-xl border border-dashed border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
+              Anlamını görmek için tıklayın
+            </button>
+          </section>
+
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-3">İniş Nedeni ve Hikayesi</h3>
+            <p id="detail-story" class="text-[var(--foreground)] leading-relaxed"></p>
+          </section>
+
+          <footer class="pt-2 pb-6 flex items-center justify-between gap-3">
+            <button id="prev-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] disabled:opacity-40 disabled:pointer-events-none transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              <span id="prev-label" class="truncate max-w-[130px] sm:max-w-[200px]">Önceki</span>
+            </button>
+            <button id="next-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] disabled:opacity-40 disabled:pointer-events-none transition-colors">
+              <span id="next-label" class="truncate max-w-[130px] sm:max-w-[200px]">Sonraki</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </footer>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 3: MAKBUL DUALAR ==================== -->
+  <section id="view-duas" class="hidden flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+    <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+      <div>
+        <h2 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">Sahih Kaynaklı Makbul Dualar</h2>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          Aşağıdaki duaların tamamı yalnızca <strong>Kur'an-ı Kerim</strong> ve <strong>Kütüb-i Sitte (Buhârî, Müslim, Ebû Dâvûd, Tirmizî, Nesâî, İbn Mâce)</strong> kaynaklı sahih rivayetlerden seçilmiştir.
+        </p>
+      </div>
+      <div id="dua-category-filters" class="flex flex-wrap gap-1.5"></div>
+    </div>
+
+    <div id="duas-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+  </section>
+
+  <!-- ==================== MODAL: FÂTİHA SURESİ ==================== -->
+  <div id="fatiha-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="fatiha-modal-title">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">1</span>
+          <h3 id="fatiha-modal-title" class="text-lg font-semibold text-[var(--foreground)]">Fâtiha Suresi</h3>
+          <span class="text-xs text-[var(--muted-foreground)]">7 ayet</span>
+        </div>
+        <button id="close-fatiha-btn" type="button" aria-label="Kapat" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-80">Kapat</button>
+      </div>
+
+      <div dir="rtl" lang="ar" id="fatiha-arabic" class="arabic-text text-right text-2xl sm:text-3xl text-[var(--foreground)] rounded-xl bg-[var(--background)] border border-[var(--border)] p-4 sm:p-5"></div>
+
+      <div class="space-y-2">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Türkçe Okunuşu</h4>
+        <p id="fatiha-reading" class="text-sm text-[var(--foreground)] leading-relaxed"></p>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Anlamı (Meal)</h4>
+        <p id="fatiha-meaning" class="text-sm text-[var(--foreground)] leading-relaxed"></p>
+      </div>
+
+      <p class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+        Farz namazların 3. ve 4. rekatlarında (Akşam farzının 3. rekatında) yalnızca Fâtiha okunur, zamm-ı sure eklenmez.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EZBERLENEN SURELERİ SEÇ ==================== -->
+  <div id="memorize-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="memorize-modal-title">
+    <div class="w-full max-w-xl max-h-[85vh] flex flex-col rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-xl overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between gap-2">
+        <div>
+          <h3 id="memorize-modal-title" class="text-base font-semibold text-[var(--foreground)]">Ezberlenen Sureleri Seç</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Seçtiğiniz tam sureler günlük namaz tavsiyelerinde öncelikli kullanılır.</p>
+        </div>
+        <button id="close-memorize-modal-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-80">Tamam</button>
+      </div>
+      <div id="memorize-checklist" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PWA UPDATE AVAILABLE PROMPT ==================== -->
+  <div
+    id="pwa-update-banner"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-4 inset-x-4 sm:left-auto sm:right-5 sm:max-w-sm z-40 rounded-2xl glass-surface border border-[var(--border)] p-3.5 shadow-xl flex items-center justify-between gap-3"
+  >
+    <div class="min-w-0">
+      <p class="text-xs font-semibold text-[var(--foreground)]">Güncelleme mevcut</p>
+      <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Yeni sürüm hazır. Yenileyerek uygulayın.</p>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button
+        id="pwa-update-dismiss"
+        type="button"
+        class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+      >
+        Sonra
+      </button>
+      <button
+        id="pwa-update-refresh"
+        type="button"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity"
+      >
+        Yenile
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA: FÂTİHA & 20 KISA SURE ====================
+    const FATIHA = {
+      no: 1,
+      name: "Fâtiha Suresi",
+      arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾",
+      reading: "Bismillâhirrahmânirrahîm. Elhamdü lillâhi rabbil âlemîn. Errahmânirrahîm. Mâliki yevmiddîn. İyyâke na'büdü ve iyyâke nesta'în. İhdinas-sırâtal müstakîm. Sırâtallezîne en'amte aleyhim ğayril mağdûbi aleyhim veleddâllîn.",
+      meaning: "Rahmân ve Rahîm olan Allah'ın adıyla. Hamd, âlemlerin Rabbi Allah'a mahsustur. O, Rahmân'dır, Rahîm'dir. Din (hesap) gününün sahibidir. (Rabbimiz!) Ancak sana kulluk eder ve yalnız senden yardım dileriz. Bizi doğru yola ilet; kendilerine nimet verdiklerinin yoluna, gazaba uğramışların ve sapmışların yoluna değil."
+    };
+
+    const SURAHS = [
+      { no: 95, name: "Tîn Suresi", shortName: "Tîn", ayahs: 8, ayahCount: "8 ayet", complete: true, excerptNote: "", arabic: "وَالتِّينِ وَالزَّيْتُونِ ﴿١﴾ وَطُورِ سِينِينَ ﴿٢﴾ وَهَٰذَا الْبَلَدِ الْأَمِينِ ﴿٣﴾ لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي أَحْسَنِ تَقْوِيمٍ ﴿٤﴾ ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ ﴿٥﴾ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ ﴿٦﴾ فَمَا يُكَذِّبُكَ بَعْدُ بِالدِّينِ ﴿٧﴾ أَلَيْسَ اللَّهُ بِأَحْكَمِ الْحَاكِمِينَ ﴿٨﴾", reading: "Vettîni vezzeytûn. Ve tûri sînîn. Ve hâzel beledil emîn. Lekad halaknel insâne fî ahseni takvîm. Sümme redednâhü esfele sâfilîn. İllellezîne âmenû ve amilussâlihâti felehüm ecrun gayru memnûn. Femâ yükezzibüke ba'dü biddîn. Eleysallâhü bi ahkemil hâkimîn.", meaning: "İncire ve zeytine andolsun, Sînâ Dağı'na ve bu güvenli şehre (Mekke'ye) andolsun ki biz insanı gerçekten en güzel bir biçimde yarattık. Sonra onu aşağıların aşağısına indirdik. Ancak iman edip salih ameller işleyenler başka; onlar için kesintisiz bir mükafat vardır. O halde bundan sonra sana dini (hesap gününü) ne yalanlatabilir? Allah, hüküm verenlerin en üstünü değil midir?", story: "Mekkî bir suredir. İnsanın en güzel surette yaratılmasına rağmen iman ve salih amelden uzaklaşınca alçalacağı vurgulanır. İbn Abbas'tan rivayetle, bunamış veya yaşlılıktan aklını yitirmiş müminlerin durumu sorulunca \"iman edip salih amel işleyenler\" istisnasının indiği belirtilir.", youtube: "https://www.youtube.com/watch?v=PIcJx979hyg" },
+      { no: 96, name: "Alak Suresi", shortName: "Alak", ayahs: 19, ayahCount: "19 ayet", complete: false, excerptNote: "İlk 5 ayet (Devamı: 6–19)", arabic: "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ﴿١﴾ خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ ﴿٢﴾ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ ﴿٣﴾ الَّذِي عَلَّمَ بِالْقَلَمِ ﴿٤﴾ عَلَّمَ الْإِنْسَانَ مَا لَمْ يَعْلَمْ ﴿٥﴾", reading: "İkra' bismi rabbikellezî halak. Halakal insâne min alak. İkra' ve rabbükel ekrem. Ellezî alleme bil kalem. Allemel insâne mâ lem ya'lem. (Devamı: 6–19. ayetler)", meaning: "Yaratan Rabbinin adıyla oku! O, insanı bir alak'tan (aşılanmış yumurtadan) yarattı. Oku! Rabbin en büyük kerem sahibidir. O, kalemle yazmayı öğretendir. İnsana bilmediğini öğretendir.", story: "İlk 5 ayeti Hz. Muhammed'e (s.a.v.) Hira Mağarası'nda Cebrail (a.s.) tarafından indirilen ilk vahiydir. Kalan ayetler ise daha sonra Hz. Peygamber'in Kâbe'de namaz kılmasını engellemeye çalışan Ebû Cehil'in azgınlığı üzerine inmiştir.", youtube: "https://www.youtube.com/watch?v=FKTeiyHZfLo" },
+      { no: 97, name: "Kadir Suresi", shortName: "Kadir", ayahs: 5, ayahCount: "5 ayet", complete: true, excerptNote: "", arabic: "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ ﴿١﴾ وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ ﴿٢﴾ لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ ﴿٣﴾ تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِمْ مِنْ كُلِّ أَمْرٍ ﴿٤﴾ سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ ﴿٥﴾", reading: "İnnâ enzelnâhü fî leyletil kadr. Ve mâ edrâke mâ leyletül kadr. Leyletül kadri hayrun min elfi şehr. Tenezzelül melâiketü verrûhu fîhâ biizni rabbihim min külli emr. Selâmün hiye hattâ matla'il fecr.", meaning: "Şüphesiz biz onu (Kur'an'ı) Kadir gecesinde indirdik. Kadir gecesinin ne olduğunu sen ne bileceksin! Kadir gecesi bin aydan daha hayırlıdır. Melekler ve Ruh (Cebrail), Rablerinin izniyle o gece her iş için iner de iner. O gece tan yeri ağarıncaya kadar bir esenliktir.", story: "Rivayete göre Hz. Peygamber, İsrailoğulları'ndan birinin bin ay boyunca silah kuşanıp Allah yolunda cihat ettiğini anlatınca sahabiler gıpta etmiş ve kendi ömürlerinin kısalığına üzülmüştür. Bunun üzerine bin aydan hayırlı Kadir Gecesi müjdesi olarak bu sure inmiştir.", youtube: "https://www.youtube.com/watch?v=1gyhmvZF-u8" },
+      { no: 98, name: "Beyyine Suresi", shortName: "Beyyine", ayahs: 8, ayahCount: "8 ayet", complete: false, excerptNote: "İlk 3 ayet", arabic: "لَمْ يَكُنِ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَالْمُشْرِكِينَ مُنْفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ الْبَيِّنَةُ ﴿١﴾ رَسُولٌ مِنَ اللَّهِ يَتْلُو صُحُفًا مُطَهَّرَةً ﴿٢﴾ فِيهَا كُتُبٌ قَيِّمَةٌ ﴿٣﴾ ...", reading: "Lem yekünillezîne keferû min ehlil kitâbi vel müşrikîne münfekkîne hattâ te'tiyehümül beyyine. Resûlün minallâhi yetlû suhufen mütahhere. Fîhâ kütübün kayyime... (8 ayet)", meaning: "Kitap ehlinden ve müşriklerden inkâr edenler, kendilerine apaçık delil (Hz. Muhammed ve Kur'an) gelinceye kadar (küfürlerinden) ayrılacak değillerdi. (O delil) tertemiz sahifeleri okuyan, Allah'tan bir elçidir. O sahifelerde dosdoğru hükümler vardır...", story: "Medenî (veya Mekkî) bir suredir. Ehl-i kitap (Yahudi ve Hristiyanlar) ile müşriklerin Hz. Peygamber gönderilmeden önce bekledikleri \"açık delil\" geldikten sonra ayrılığa düşmelerini, buna karşılık samimi iman edenlerin cennetle mükafatlandırılacağını anlatır.", youtube: "https://www.youtube.com/watch?v=BAWqWD1lYy4" },
+      { no: 99, name: "Zilzâl Suresi", shortName: "Zilzâl", ayahs: 8, ayahCount: "8 ayet", complete: true, excerptNote: "", arabic: "إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا ﴿١﴾ وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا ﴿٢﴾ وَقَالَ الْإِنْسَانُ مَا لَهَا ﴿٣﴾ يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا ﴿٤﴾ بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا ﴿٥﴾ يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا لِيُرَوْا أَعْمَالَهُمْ ﴿٦﴾ فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ ﴿٧﴾ وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ ﴿٨﴾", reading: "İzâ zülziletil ardu zilzâlehâ. Ve ahracetil ardu eskâlehâ. Ve kâlel insânü mâ lehâ. Yevmeizin tühaddisü ahbârehâ. Bienne rabbeke evhâ lehâ. Yevmeizin yasdürunnâsü eştâten liyürav a'mâlehüm. Femen ya'mel miskâle zerretin hayran yerah. Ve men ya'mel miskâle zerretin şerran yerah.", meaning: "Yer o müthiş sarsıntısıyla sarsıldığı, ağırlıklarını dışarı çıkardığı ve insan \"Buna ne oluyor?\" dediği zaman; işte o gün yer, Rabbinin ona vahyetmesiyle haberlerini anlatacaktır. O gün insanlar amellerinin karşılığını görmek için bölük bölük kabirlerinden çıkacaklardır. Kim zerre ağırlığınca hayır işlerse onu görür; kim zerre ağırlığınca şer işlerse onu görür.", story: "Kıyamet sarsıntısını ve hesap günündeki hassas adaleti tasvir eder. Bazı rivayetlere göre sahabilerden bazıları küçük iyilikleri veya küçük günahları önemsemediklerini söyleyince zerre kadar iyilik ve kötülüğün bile karşılık bulacağı bildirilmiştir.", youtube: "https://www.youtube.com/watch?v=Y84cuUKQLL0" },
+      { no: 100, name: "Âdiyât Suresi", shortName: "Âdiyât", ayahs: 11, ayahCount: "11 ayet", complete: false, excerptNote: "İlk 6 ayet", arabic: "وَالْعَادِيَاتِ ضَبْحًا ﴿١﴾ فَالْمُورِيَاتِ قَدْحًا ﴿٢﴾ فَالْمُغِيرَاتِ صُبْحًا ﴿٣﴾ فَأَثَرْنَ بِهِ نَقْعًا ﴿٤﴾ فَوَسَطْنَ بِهِ جَمْعًا ﴿٥﴾ إِنَّ الْإِنْسَانَ لِرَبِّهِ لَكَنُودٌ ﴿٦﴾ ...", reading: "Vel âdiyâti dabhâ. Fel mûriyâti kadhâ. Fel mugîrâti subhâ. Fe eserne bihî nak'â. Fe vesatne bihî cem'â. İnnel insâne lirabbihî lekenûd... (11 ayet)", meaning: "Soluk soluğa koşanlara (atlara), tırnaklarıyla kıvılcım saçanlara, sabah vakti baskın yapanlara, orada tozu dumana katanlara ve düşman topluluğunun ortasına dalanlara andolsun ki insan Rabbine karşı pek nankördür...", story: "Mekkî (veya Medenî) bir suredir. İbn Abbas'tan gelen rivayete göre Hz. Peygamber'in gönderdiği bir süvari birliğinden (Zâtü's-Selâsil seferi) haber gecikince, o birlik hakkında ve insanın nankörlüğü ile mal sevgisi üzerine inmiştir.", youtube: "https://www.youtube.com/watch?v=Zqr1PiWQiC4" },
+      { no: 101, name: "Kâria Suresi", shortName: "Kâria", ayahs: 11, ayahCount: "11 ayet", complete: true, excerptNote: "", arabic: "الْقَارِعَةُ ﴿١﴾ مَا الْقَارِعَةُ ﴿٢﴾ وَمَا أَدْرَاكَ مَا الْقَارِعَةُ ﴿٣﴾ يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ ﴿٤﴾ وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنْفُوشِ ﴿٥﴾ فَأَمَّا مَنْ ثَقُلَتْ مَوَازِينُهُ ﴿٦﴾ فَهُوَ فِي عِيشَةٍ رَاضِيَةٍ ﴿٧﴾ وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ ﴿٨﴾ فَأُمُّهُ هَاوِيَةٌ ﴿٩﴾ وَمَا أَدْرَاكَ مَا هِيَهْ ﴿١٠﴾ نَارٌ حَامِيَةٌ ﴿١١﴾", reading: "El kâri'ah. Mel kâri'ah. Ve mâ edrâke mel kâri'ah. Yevme yekûnün nâsü kel ferâşil mebsûs. Ve tekûnül cibâlü kel ihnil menfûş. Feemmâ men sekulet mevâzînüh. Fehüve fî îşetin râdiye. Ve emmâ men haffet mevâzînüh. Feümmühû hâviye. Ve mâ edrâke mâ hiye. Nârun hâmiye.", meaning: "Kâria (kapıyı çalan büyük felaket, kıyamet)! Nedir o Kâria? Kâria'nın ne olduğunu sen ne bileceksin? O gün insanlar etrafa saçılmış pervaneler gibi olurlar. Dağlar da atılmış renkli yünlere döner. Kimin tartıları ağır gelirse o hoşnut bir hayat içindedir. Kimin tartıları hafif gelirse onun anası (yeri) Hâviye'dir. O nedir, bilir misin? Kızgın bir ateştir.", story: "Mekke döneminde inmiştir. Özel bir olaydan ziyade kıyametin dehşetini, insanların o günkü çaresizliğini ve ahiret terazisinin (mizan) mutlak adaletini Mekkelilerin kalplerine yerleştirmek amacıyla indirilmiştir.", youtube: "https://www.youtube.com/watch?v=3xHJCfTldo4" },
+      { no: 102, name: "Tekâsür Suresi", shortName: "Tekâsür", ayahs: 8, ayahCount: "8 ayet", complete: true, excerptNote: "", arabic: "أَلْهَاكُمُ التَّكَاثُرُ ﴿١﴾ حَتَّىٰ زُرْتُمُ الْمَقَابِرَ ﴿٢﴾ كَلَّا سَوْفَ تَعْلَمُونَ ﴿٣﴾ ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ ﴿٤﴾ كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ ﴿٥﴾ لَتَرَوُنَّ الْجَحِيمَ ﴿٦﴾ ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ ﴿٧﴾ ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ ﴿٨﴾", reading: "Elhâkümüt tekâsür. Hattâ zürtümül mekâbir. Kellâ sevfe ta'lemûn. Sümme kellâ sevfe ta'lemûn. Kellâ lev ta'lemûne ilmel yakîn. Leteravünnel cahîm. Sümme leteravünnehâ aynel yakîn. Sümme letüs'elünne yevmeizin anin naîm.", meaning: "Çoklukla övünme yarışı sizi oyaladı, ta kabirleri ziyaret edinceye (ölünceye) kadar. Hayır! Yakında bileceksiniz. Evet, yakında bileceksiniz! Gerçekten kesin bilgiyle bilseydiniz (böyle yapmazdınız). Andolsun cehennemi göreceksiniz. Sonra onu gözünüzle kesin olarak göreceksiniz. Nihayet o gün (dünyadaki) nimetlerden mutlaka sorguya çekileceksiniz.", story: "Rivayete göre Kureyş'ten iki kabile (veya Ensar'dan iki aile) mal ve adam çokluğuyla övünmüş, hatta sayıyı artırmak için mezarlığa gidip ölülerini bile saymışlardır. Bu boş yarışı kınamak üzere inmiştir.", youtube: "https://www.youtube.com/watch?v=vX1v1N2HF-U" },
+      { no: 103, name: "Asr Suresi", shortName: "Asr", ayahs: 3, ayahCount: "3 ayet", complete: true, excerptNote: "", arabic: "وَالْعَصْرِ ﴿١﴾ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ﴿٢﴾ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ ﴿٣﴾", reading: "Vel asr. İnnel insâne lefî husr. İllellezîne âmenû ve amilussâlihâti ve tevâsav bil hakkı ve tevâsav bis sabr.", meaning: "Asra (zamana) andolsun ki insan gerçekten ziyan içindedir. Ancak iman edip salih ameller işleyenler, birbirlerine hakkı tavsiye edenler ve birbirlerine sabrı tavsiye edenler başka.", story: "Mekkî bir suredir. İnsanlığın kurtuluş reçetesini dört temel esasta (iman, salih amel, hakkı tavsiye, sabrı tavsiye) özetler. İmam Şâfiî, \"Allah insanlara başka hiçbir sure indirmeseydi bile bu sure onlara yeterdi\" demiştir.", youtube: "https://www.youtube.com/watch?v=tjZ12BZp3sA" },
+      { no: 104, name: "Hümeze Suresi", shortName: "Hümeze", ayahs: 9, ayahCount: "9 ayet", complete: false, excerptNote: "İlk 4 ayet", arabic: "وَيْلٌ لِكُلِّ هُمَزَةٍ لُمَزَةٍ ﴿١﴾ الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ ﴿٢﴾ يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ ﴿٣﴾ كَلَّا ۖ لَيُنْبَذَنَّ فِي الْحُطَمَةِ ﴿٤﴾ ...", reading: "Veylün likülli hümezetin lümeze. Ellezî ceme'a mâlen ve addadeh. Yahsebü enne mâlehû ahledeh. Kellâ leyünbezenne fil hutame... (9 ayet)", meaning: "Arkadan çekiştirip duran, kaş göz işaretiyle alay eden her kişinin vay haline! O ki mal biriktirip durur ve onu sayar. Malının kendisini ebedi kılacağını sanır. Hayır! Andolsun o, Hutame'ye (kırıp geçiren ateşe) atılacaktır...", story: "Mekkî bir suredir. Rivayete göre Hz. Peygamber'i ve müminleri arkasından çekiştiren, kaş göz işaretleriyle alay eden Ahnes b. Şerîk, Ümeyye b. Halef ve Velîd b. Muğîre gibi müşriklerin tutumları üzerine inmiştir.", youtube: "https://www.youtube.com/watch?v=ji6iu2LX-hg" },
+      { no: 105, name: "Fîl Suresi", shortName: "Fîl", ayahs: 5, ayahCount: "5 ayet", complete: true, excerptNote: "", arabic: "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ ﴿١﴾ أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ ﴿٢﴾ وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ ﴿٣﴾ تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ ﴿٤﴾ فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ ﴿٥﴾", reading: "Elem tera keyfe fe'ale rabbüke bi ashâbil fîl. Elem yec'al keydehüm fî tadlîl. Ve ersele aleyhim tayran ebâbîl. Termîhim bihicâratin min siccîl. Fece'alehüm ke'asfin me'kûl.", meaning: "Rabbinin fil sahiplerine neler yaptığını görmedin mi? Onların tuzaklarını boşa çıkarmadı mı? Onların üzerine sürü sürü (ebabil) kuşlar gönderdi. Onlara balçıktan pişirilmiş taşlar atıyorlardı. Nihayet onları yenilmiş ekin yaprağı gibi kıldı.", story: "Hz. Peygamber'in doğduğu yıl (Miladi 571) Yemen valisi Ebrehe'nin Kâbe'yi yıkmak için filleriyle Mekke'ye yürümesi ve Allah'ın gönderdiği ebabil kuşlarıyla ordusunun helak edilmesi olayını (Fil Vakası) hatırlatır.", youtube: "https://www.youtube.com/watch?v=yX7XGZfN2lc" },
+      { no: 106, name: "Kureyş Suresi", shortName: "Kureyş", ayahs: 4, ayahCount: "4 ayet", complete: true, excerptNote: "", arabic: "لِإِيلَافِ قُرَيْشٍ ﴿١﴾ إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ﴿٢﴾ فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ ﴿٣﴾ الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ ﴿٤﴾", reading: "Li îlâfi kureyş. Îlâfihim rıhleteş şitâi vessayf. Felya'büdû rabbe hâzel beyt. Ellezî et'amehüm min cû'in ve âmenehüm min havf.", meaning: "Kureyş'e imkân sağlandığı için; kış ve yaz yolculuklarında onlara güvenlik ve kolaylık sağlandığı için; onlar da bu Beyt'in (Kâbe'nin) Rabbine kulluk etsinler! O Rab ki kendilerini açlıktan kurtarıp doyurdu ve onları korkudan emin kıldı.", story: "Fîl Suresi'nin devamı niteliğindedir. Fil Vakası'ndan sonra Kureyş kabilesi Araplar arasında büyük saygınlık kazanmış, kışın Yemen'e yazın Şam'a güvenle ticaret yapabilmiştir. Bu nimetler karşısında yalnızca Allah'a kulluk etmeleri emredilmiştir.", youtube: "https://www.youtube.com/watch?v=zkd3DfWolnM" },
+      { no: 107, name: "Mâûn Suresi", shortName: "Mâûn", ayahs: 7, ayahCount: "7 ayet", complete: true, excerptNote: "", arabic: "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ ﴿١﴾ فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ ﴿٢﴾ وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ ﴿٣﴾ فَوَيْلٌ لِلْمُصَلِّينَ ﴿٤﴾ الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ ﴿٥﴾ الَّذِينَ هُمْ يُرَاءُونَ ﴿٦﴾ وَيَمْنَعُونَ الْمَاعُونَ ﴿٧﴾", reading: "Eraeytellezî yükezzibü biddîn. Fezâlikellezî yedu'ul yetîm. Ve lâ yehuddu alâ ta'âmil miskîn. Feveylül lil musallîn. Ellezîne hüm an salâtihim sâhûn. Ellezîne hüm yürâûn. Ve yemne'ûnel mâ'ûn.", meaning: "Dini (hesap gününü) yalanlayanı gördün mü? İşte o, yetimi itip kakan, yoksulu doyurmaya teşvik etmeyen kimsedir. Yazıklar olsun o namaz kılanlara ki onlar namazlarından gafildirler; gösteriş yaparlar ve en ufak bir yardımı (mâûn'u) bile esirgerler.", story: "Rivayetlere göre Mekke'de Âs b. Vâil, Velîd b. Muğîre veya Ebû Cehil'in yetimleri itip kakıp haklarını vermemesi ve yoksulları küçümsemesi üzerine inmiştir. Gösteriş için namaz kılan münafıklara da işaret eder.", youtube: "https://www.youtube.com/watch?v=dRRt4hu6HJs" },
+      { no: 108, name: "Kevser Suresi", shortName: "Kevser", ayahs: 3, ayahCount: "3 ayet", complete: true, excerptNote: "", arabic: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ﴿١﴾ فَصَلِّ لِرَبِّكَ وَانْحَرْ ﴿٢﴾ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ ﴿٣﴾", reading: "İnnâ a'taynâkel kevser. Fesalli lirabbike venhar. İnne şânieke hüvel ebter.", meaning: "Şüphesiz biz sana Kevser'i (bol hayır ve bereketi) verdik. O halde Rabbin için namaz kıl ve kurban kes. Doğrusu sana buğzeden (kin tutan), asıl soyu kesik olan odur.", story: "Hz. Peygamber'in oğulları vefat edince müşriklerden Âs b. Vâil, \"Bırakın onu, onun soyu kesiktir (ebter)\" diyerek alay etmiştir. Bunun üzerine Allah, Resûlü'nü teselli etmek ve ona sonsuz hayır (Kevser) verdiğini müjdelemek için bu sureyi indirmiştir.", youtube: "https://www.youtube.com/watch?v=NyppgsQwCy0" },
+      { no: 109, name: "Kâfirûn Suresi", shortName: "Kâfirûn", ayahs: 6, ayahCount: "6 ayet", complete: true, excerptNote: "", arabic: "قُلْ يَا أَيُّهَا الْكَافِرُونَ ﴿١﴾ لَا أَعْبُدُ مَا تَعْبُدُونَ ﴿٢﴾ وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ ﴿٣﴾ وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ ﴿٤﴾ وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ ﴿٥﴾ لَكُمْ دِينُكُمْ وَلِيَ دِينِ ﴿٦﴾", reading: "Kul yâ eyyühel kâfirûn. Lâ a'büdü mâ ta'büdûn. Ve lâ entüm âbidûne mâ a'büd. Ve lâ ene âbidün mâ abedtüm. Ve lâ entüm âbidûne mâ a'büd. Leküm dînüküm veliye dîn.", meaning: "De ki: \"Ey kâfirler! Ben sizin taptıklarınıza tapmam. Siz de benim taptığıma tapıcılar değilsiniz. Ben asla sizin taptıklarınıza tapacak değilim. Siz de benim taptığıma tapacak değilsiniz. Sizin dininiz size, benim dinim banadır.\"", story: "Mekke müşrikleri (Velîd b. Muğîre, Ümeyye b. Halef vd.), \"Bir yıl biz senin İlah'ına tapalım, bir yıl sen bizim putlarımıza tap\" diye uzlaşma teklifinde bulundular. Bu sure, tevhit inancında hiçbir taviz verilemeyeceğini kesin olarak ilan etmek üzere inmiştir.", youtube: "https://www.youtube.com/watch?v=HFVvUnHVObo" },
+      { no: 110, name: "Nasr Suresi", shortName: "Nasr", ayahs: 3, ayahCount: "3 ayet", complete: true, excerptNote: "", arabic: "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ﴿١﴾ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا ﴿٢﴾ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا ﴿٣﴾", reading: "İzâ câe nasrullâhi velfeth. Ve raeyten nâse yedhulûne fî dînillâhi efvâcâ. Fesebbih bi hamdi rabbike vestağfirh. İnnehû kâne tevvâbâ.", meaning: "Allah'ın yardımı ve fetih (Mekke'nin fethi) geldiğinde ve insanların bölük bölük Allah'ın dinine girdiklerini gördüğünde, Rabbine hamd ederek tesbih et ve O'ndan bağışlanma dile. Çünkü O, tövbeleri çok kabul edendir.", story: "Tam sure olarak en son inen suredir (Mekke'nin fethinden sonra, Vedâ Haccı civarında). İbn Abbas ve Hz. Ömer'in belirttiğine göre bu sure, Hz. Peygamber'in görevinin tamamlandığına ve vefatının yaklaştığına işaret etmiştir.", youtube: "https://www.youtube.com/watch?v=mlzZKkt_q3A" },
+      { no: 111, name: "Tebbet (Mesed) Suresi", shortName: "Tebbet", ayahs: 5, ayahCount: "5 ayet", complete: true, excerptNote: "", arabic: "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ ﴿١﴾ مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ ﴿٢﴾ سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ ﴿٣﴾ وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ ﴿٤﴾ فِي جِيدِهَا حَبْلٌ مِنْ مَسَدٍ ﴿٥﴾", reading: "Tebbet yedâ ebî lehebin vetebb. Mâ eğnâ anhü mâlühû vemâ keseb. Seyaslâ nâran zâte leheb. Vemraetühû hammâletel hatab. Fî cîdihâ hablün min mesed.", meaning: "Ebû Leheb'in iki eli kurusun, kurudu da! Malı ve kazandıkları ona fayda vermedi. O, alevli bir ateşe girecektir. Dedikodu (ve diken) taşıyıcısı olarak karısı da (ateşe girecektir). Boynunda hurma lifinden bükülmüş bir ip olduğu halde.", story: "Hz. Peygamber, Safâ Tepesi'ne çıkıp Mekkelileri İslam'a davet ettiğinde amcası Ebû Leheb \"Bizi bunun için mi topladın, elin kurusun!\" diyerek hakaret etmiştir. Bu sure Ebû Leheb ve düşmanlıkta ona yardım eden karısı Ümmü Cemîl hakkında inmiştir.", youtube: "https://www.youtube.com/watch?v=ijkxEmfs8FY" },
+      { no: 112, name: "İhlâs Suresi", shortName: "İhlâs", ayahs: 4, ayahCount: "4 ayet", complete: true, excerptNote: "", arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾", reading: "Kul hüvallâhü ehad. Allâhüssamed. Lem yelid ve lem yûled. Ve lem yekün lehû küfüven ehad.", meaning: "De ki: \"O Allah tektir. Allah Samed'dir (her şey O'na muhtaçtır, O hiçbir şeye muhtaç değildir). Doğurmamış ve doğurulmamıştır. Hiçbir şey O'na denk değildir.\"", story: "Mekke müşriklerinin (ve bazı rivayetlere göre Ehl-i kitabın) Hz. Peygamber'e \"Bize Rabbinin soyunu, neyden yapıldığını anlat\" diye sormaları üzerine Allah'ın zatını ve birliğini (tevhidi) en özlü şekilde tanıtmak için inmiştir.", youtube: "https://www.youtube.com/watch?v=nYZxY4wfQME" },
+      { no: 113, name: "Felak Suresi", shortName: "Felak", ayahs: 5, ayahCount: "5 ayet", complete: true, excerptNote: "", arabic: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾", reading: "Kul e'ûzü birabbil felak. Min şerri mâ halak. Ve min şerri ğâsikın izâ vekab. Ve min şerrin neffâsâti fil ukad. Ve min şerri hâsidin izâ hased.", meaning: "De ki: \"Sabahın Rabbine sığınırım; yarattığı şeylerin şerrinden, karanlığı çöktüğü zaman gecenin şerrinden, düğümlere üfleyen büyücülerin şerrinden ve haset ettiği zaman hasetçinin şerrinden.\"", story: "Nâs Suresi ile birlikte \"Muavvizeteyn\" (iki sığınma suresi) olarak anılır. Rivayete göre Yahudi Lebîd b. A'sam'ın Hz. Peygamber'e büyü yapması üzerine Cebrail (a.s.) bu iki sureyi getirmiş, Hz. Peygamber bunları okuyarak şifa bulmuştur.", youtube: "https://www.youtube.com/watch?v=i23WjYcMYXk" },
+      { no: 114, name: "Nâs Suresi", shortName: "Nâs", ayahs: 6, ayahCount: "6 ayet", complete: true, excerptNote: "", arabic: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾", reading: "Kul e'ûzü birabbinnâs. Melikinnâs. İlâhinnâs. Min şerril vesvâsil hannâs. Ellezî yüvesvisü fî sudûrinnâs. Minel cinneti vennâs.", meaning: "De ki: \"İnsanların Rabbine, insanların Melikine (hükümdarına), insanların İlahına sığınırım; o sinsi vesvesecinin şerrinden! O ki insanların göğüslerine vesvese verir; gerek cinlerden, gerek insanlardan.\"", story: "Felak Suresi ile birlikte Muavvizeteyn'dendir. Kur'an-ı Kerim'in mushaf sırasındaki son suresi olup insanı iç ve dış kaynaklı şeytani vesveselerden ve kötülüklerden koruması için indirilmiştir.", youtube: "https://www.youtube.com/watch?v=8jcIrxFySV4" }
+    ];
+
+    const SURAH_MAP = Object.fromEntries(SURAHS.map((s) => [s.no, s]));
+    const COMPLETE_SURAHS = SURAHS.filter((s) => s.complete);
+
+    // ==================== DATA: MAKBUL DUALAR (SADECE KUR'AN & SAHİH HADİS) ====================
+    const DUAS = [
+      {
+        id: "sabah_ilim_rizik",
+        title: "Faydalı İlim, Helal Rızık ve Makbul Amel",
+        category: "Borç & Rızık",
+        prayers: ["sabah", "ogle"],
+        source: "İbn Mâce, İkâmetü's-Salât 32 · Ahmed b. Hanbel, Müsned VI, 322 (Sahih)",
+        arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+        reading: "Allâhümme innî es'elüke ilmen nâfi'an ve rızkan tayyiben ve amelen mütekabbelâ.",
+        meaning: "Allah'ım! Senden faydalı ilim, temiz (helal) rızık ve kabul olunacak salih amel dilerim."
+      },
+      {
+        id: "borc_helal_rizik",
+        title: "Borçtan Kurtulma ve Helal Rızık Duası",
+        category: "Borç & Rızık",
+        prayers: ["ogle", "sabah"],
+        source: "Tirmizî, Daavât 110 (Hasen) · Ahmed b. Hanbel, Müsned I, 153",
+        arabic: "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+        reading: "Allâhümmekfinî bi-halâlike an harâmik, ve ağninî bi-fadlike ammen sivâk.",
+        meaning: "Allah'ım! Beni helalinle yetindirip haramından koru; lütfunla beni Senden başkasına muhtaç etme."
+      },
+      {
+        id: "borc_keder_siginma",
+        title: "Borç Yükü, Keder ve Acizlikten Sığınma",
+        category: "Borç & Rızık",
+        prayers: ["ogle", "ikindi"],
+        source: "Sahîh-i Buhârî, Daavât 36 · Ebû Dâvûd, Vitir 32",
+        arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ",
+        reading: "Allâhümme innî e'ûzü bike minel-hemmi vel-hazen, vel-aczi vel-kesel, vel-buhli vel-cübn, ve dal'id-deyni ve galebetir-ricâl.",
+        meaning: "Allah'ım! Kederden ve üzüntüden, acizlikten ve tembellikten, cimrilikten ve korkaklıktan, borç yükünden ve insanların kahrından sana sığınırım."
+      },
+      {
+        id: "yunus_sikinti",
+        title: "Sıkıntıdan Kurtulmak İçin (Hz. Yûnus Duası)",
+        category: "Sıkıntı & Ferahlık",
+        prayers: ["ikindi", "yatsi"],
+        source: "Kur'an-ı Kerim, Enbiyâ 21/87 · Tirmizî, Daavât 81 (Sahih)",
+        arabic: "لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+        reading: "Lâ ilâhe illâ ente sübhâneke innî küntü minez-zâlimîn.",
+        meaning: "Senden başka hiçbir ilah yoktur. Seni bütün eksikliklerden tenzih ederim. Gerçekten ben nefsine zulmedenlerden oldum."
+      },
+      {
+        id: "buyuk_sikinti",
+        title: "Büyük Sıkıntı ve Keder Anında Okunan Dua",
+        category: "Sıkıntı & Ferahlık",
+        prayers: ["ikindi", "aksam"],
+        source: "Sahîh-i Buhârî, Daavât 27 · Sahîh-i Müslim, Zikir 83",
+        arabic: "لَا إِلَٰهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+        reading: "Lâ ilâhe illallâhül-azîmül-halîm. Lâ ilâhe illallâhü rabbül-arşil-azîm. Lâ ilâhe illallâhü rabbüs-semâvâti ve rabbül-ardı ve rabbül-arşil-kerîm.",
+        meaning: "Azîm ve Halîm olan Allah'tan başka ilah yoktur. Büyük Arş'ın Rabbi olan Allah'tan başka ilah yoktur. Göklerin Rabbi, yerin Rabbi ve kerim Arş'ın Rabbi olan Allah'tan başka ilah yoktur."
+      },
+      {
+        id: "musa_ferahlik",
+        title: "Gönül Ferahlığı ve İşlerin Kolaylaşması",
+        category: "Sıkıntı & Ferahlık",
+        prayers: ["sabah", "ogle"],
+        source: "Kur'an-ı Kerim, Tâhâ Suresi, 20/25–28",
+        arabic: "رَبِّ اشْرَحْ لِي صَدْرِي ﴿٢٥﴾ وَيَسِّرْ لِي أَمْرِي ﴿٢٦﴾ وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي ﴿٢٧﴾ يَفْقَهُوا قَوْلِي ﴿٢٨﴾",
+        reading: "Rabbişrah lî sadrî. Ve yessir lî emrî. Vahlül ukdeten min lisânî. Yefkahû kavlî.",
+        meaning: "Rabbim! Göğsüme genişlik ver, işimi kolaylaştır, dilimden bağı çöz ki sözümü iyi anlasınlar."
+      },
+      {
+        id: "hayy_kayyum",
+        title: "Bütün İşlerin Hayırla Düzelmesi Duası",
+        category: "Sıkıntı & Ferahlık",
+        prayers: ["ikindi", "sabah"],
+        source: "Nesâî, es-Sünenü'l-Kübrâ 10330 · Hâkim, Müstedrek I, 545 (Sahih)",
+        arabic: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+        reading: "Yâ Hayyü yâ Kayyûm, bi-rahmetike estağîsü, aslih lî şe'nî küllehû ve lâ tekilnî ilâ nefsî tarfete ayn.",
+        meaning: "Ey daima diri olan Hayy ve her şeyi ayakta tutan Kayyûm! Rahmetinle senden yardım dilerim. Bütün işlerimi düzelt ve beni göz açıp kapayıncaya kadar bile nefsimle baş başa bırakma."
+      },
+      {
+        id: "aile_saadeti",
+        title: "Aile Saadeti ve Hayırlı Nesil Duası",
+        category: "Aile Saadeti",
+        prayers: ["aksam", "yatsi"],
+        source: "Kur'an-ı Kerim, Furkân Suresi, 25/74",
+        arabic: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+        reading: "Rabbenâ heb lenâ min ezvâcinâ ve zürriyyâtinâ kurrate a'yünin vec'alnâ lil-müttekîne imâmâ.",
+        meaning: "Rabbimiz! Eşlerimizi ve çocuklarımızı bize göz aydınlığı kıl ve bizi Allah'a karşı gelmekten sakınanlara önder eyle."
+      },
+      {
+        id: "ibrahim_aile",
+        title: "Aile, Anne-Baba ve Namazda Sebat Duası",
+        category: "Aile Saadeti",
+        prayers: ["aksam", "sabah"],
+        source: "Kur'an-ı Kerim, İbrâhîm Suresi, 14/40–41",
+        arabic: "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ ﴿٤٠﴾ رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ ﴿٤١﴾",
+        reading: "Rabbic'alnî mukîmes-salâti ve min zürriyyetî, rabbenâ ve tekabbel duâ. Rabbenağfir lî ve li-vâlideyye ve lil-mü'minîne yevme yekûmül-hisâb.",
+        meaning: "Rabbim! Beni ve soyumdan gelecekleri namazı dosdoğru kılanlardan eyle; Rabbimiz, duamı kabul buyur! Rabbimiz! Hesap görülecek günde beni, anne-babamı ve bütün müminleri bağışla."
+      },
+      {
+        id: "afiyet_aile",
+        title: "Sağlık, Afiyet ve Aileye Esenlik Duası",
+        category: "Aile Saadeti",
+        prayers: ["sabah", "aksam"],
+        source: "Ebû Dâvûd, Edeb 101 · İbn Mâce, Dua 14 (Sahih)",
+        arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي",
+        reading: "Allâhümme innî es'elükel-afve vel-âfiyete fid-dünyâ vel-âhireh. Allâhümme innî es'elükel-afve vel-âfiyete fî dînî ve dünyâye ve ehlî ve mâlî.",
+        meaning: "Allah'ım! Senden dünyada ve ahirette af ve afiyet dilerim. Allah'ım! Senden dinim, dünyam, ailem ve malım hakkında af ve esenlik isterim."
+      },
+      {
+        id: "rabbena_atina",
+        title: "Dünya ve Ahiret İyiliği (Rabbenâ Âtinâ)",
+        category: "Şükür & Hidayet",
+        prayers: ["aksam", "yatsi", "ogle"],
+        source: "Kur'an-ı Kerim, Bakara 2/201 · Buhârî, Daavât 55 · Müslim, Zikir 23",
+        arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+        reading: "Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhireti haseneten ve kınâ azâben-nâr.",
+        meaning: "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru."
+      },
+      {
+        id: "namaz_sonrasi_sukur",
+        title: "Namaz Sonrası Zikir, Şükür ve Güzel İbadet",
+        category: "Şükür & Hidayet",
+        prayers: ["sabah", "ogle", "ikindi", "aksam", "yatsi"],
+        source: "Ebû Dâvûd, Vitir 26 · Nesâî, Sehiv 60 (Sahih)",
+        arabic: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+        reading: "Allâhümme einnî alâ zikrike ve şükrike ve hüsni ibâdetik.",
+        meaning: "Allah'ım! Seni zikretmek, Sana şükretmek ve Sana en güzel şekilde ibadet etmek için bana yardım et."
+      },
+      {
+        id: "hidayet_iffet",
+        title: "Hidayet, Takva, İffet ve Gönül Zenginliği",
+        category: "Şükür & Hidayet",
+        prayers: ["ogle", "ikindi"],
+        source: "Sahîh-i Müslim, Zikir 72 · Tirmizî, Daavât 72",
+        arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
+        reading: "Allâhümme innî es'elükel-hüdâ vet-tükâ vel-afâfe vel-ğınâ.",
+        meaning: "Allah'ım! Senden hidayet, takva, iffet ve gönül zenginliği isterim."
+      },
+      {
+        id: "kalp_sebati",
+        title: "Kalbin Doğru Yolda Sebatı Duası",
+        category: "Bağışlanma & Sebat",
+        prayers: ["yatsi", "ikindi"],
+        source: "Kur'an-ı Kerim, Âl-i İmrân Suresi, 3/8",
+        arabic: "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ",
+        reading: "Rabbenâ lâ tüziğ kulûbenâ ba'de iz hedeytenâ ve heb lenâ min ledünke rahmeten inneke entel-vehhâb.",
+        meaning: "Rabbimiz! Bizi doğru yola ilettikten sonra kalplerimizi eğriltme. Bize katından bir rahmet bağışla. Şüphesiz sen çok bağışlayansın."
+      },
+      {
+        id: "af_magfiret",
+        title: "Af ve Bağışlanma Duası",
+        category: "Bağışlanma & Sebat",
+        prayers: ["yatsi", "aksam"],
+        source: "Tirmizî, Daavât 84 · İbn Mâce, Dua 5 (Sahih)",
+        arabic: "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+        reading: "Allâhümme inneke afüvvün tuhibbül-afve fa'fu annî.",
+        meaning: "Allah'ım! Şüphesiz sen çok affedicisin, affetmeyi seversin; beni de affet."
+      }
+    ];
+
+    // ==================== DATA: 81 TÜRKİYE İLİ (KOORDİNATLAR) ====================
+    const TURKEY_CITIES = [
+      ["İstanbul", 41.0082, 28.9784], ["Ankara", 39.9334, 32.8597], ["İzmir", 38.4237, 27.1428],
+      ["Adana", 37.0000, 35.3213], ["Adıyaman", 37.7648, 38.2786], ["Afyonkarahisar", 38.7507, 30.5567],
+      ["Ağrı", 39.7191, 43.0503], ["Aksaray", 38.3687, 34.0370], ["Amasya", 40.6499, 35.8353],
+      ["Antalya", 36.8969, 30.7133], ["Ardahan", 41.1105, 42.7022], ["Artvin", 41.1828, 41.8183],
+      ["Aydın", 37.8560, 27.8416], ["Balıkesir", 39.6484, 27.8826], ["Bartın", 41.6344, 32.3375],
+      ["Batman", 37.8812, 41.1351], ["Bayburt", 40.2552, 40.2249], ["Bilecik", 40.1451, 29.9799],
+      ["Bingöl", 38.8855, 40.4966], ["Bitlis", 38.4006, 42.1095], ["Bolu", 40.7392, 31.6089],
+      ["Burdur", 37.7203, 30.2908], ["Bursa", 40.1885, 29.0610], ["Çanakkale", 40.1553, 26.4142],
+      ["Çankırı", 40.6013, 33.6134], ["Çorum", 40.5506, 34.9556], ["Denizli", 37.7765, 29.0864],
+      ["Diyarbakır", 37.9144, 40.2306], ["Düzce", 40.8438, 31.1565], ["Edirne", 41.6771, 26.5557],
+      ["Elazığ", 38.6810, 39.2264], ["Erzincan", 39.7500, 39.5000], ["Erzurum", 39.9055, 41.2658],
+      ["Eskişehir", 39.7767, 30.5206], ["Gaziantep", 37.0662, 37.3833], ["Giresun", 40.9128, 38.3895],
+      ["Gümüşhane", 40.4603, 39.4814], ["Hakkâri", 37.5833, 43.7333], ["Hatay", 36.2023, 36.1613],
+      ["Iğdır", 39.9167, 44.0333], ["Isparta", 37.7648, 30.5566], ["Kahramanmaraş", 37.5858, 36.9371],
+      ["Karabük", 41.2061, 32.6204], ["Karaman", 37.1759, 33.2287], ["Kars", 40.6013, 43.0975],
+      ["Kastamonu", 41.3887, 33.7827], ["Kayseri", 38.7312, 35.4787], ["Kırıkkale", 39.8468, 33.5153],
+      ["Kırklareli", 41.7333, 27.2167], ["Kırşehir", 39.1425, 34.1709], ["Kilis", 36.7184, 37.1212],
+      ["Kocaeli", 40.8533, 29.8815], ["Konya", 37.8746, 32.4932], ["Kütahya", 39.4167, 29.9833],
+      ["Malatya", 38.3552, 38.3095], ["Manisa", 38.6191, 27.4289], ["Mardin", 37.3212, 40.7245],
+      ["Mersin", 36.8121, 34.6415], ["Muğla", 37.2153, 28.3636], ["Muş", 38.7432, 41.5064],
+      ["Nevşehir", 38.6244, 34.7239], ["Niğde", 37.9667, 34.6833], ["Ordu", 40.9839, 37.8764],
+      ["Osmaniye", 37.0742, 36.2478], ["Rize", 41.0201, 40.5234], ["Sakarya", 40.7569, 30.3781],
+      ["Samsun", 41.2867, 36.3300], ["Şanlıurfa", 37.1674, 38.7955], ["Siirt", 37.9333, 41.9500],
+      ["Sinop", 42.0231, 35.1531], ["Şırnak", 37.5164, 42.4611], ["Sivas", 39.7477, 37.0179],
+      ["Tekirdağ", 40.9833, 27.5167], ["Tokat", 40.3167, 36.5500], ["Trabzon", 41.0015, 39.7178],
+      ["Tunceli", 39.1079, 39.5401], ["Uşak", 38.6823, 29.4082], ["Van", 38.4891, 43.4089],
+      ["Yalova", 40.6500, 29.2667], ["Yozgat", 39.8181, 34.8147], ["Zonguldak", 41.4564, 31.7987]
+    ];
+
+    // ==================== ASTRONOMICAL PRAYER TIMES (DİYANET METHOD) ====================
+    const D2R = Math.PI / 180;
+    const R2D = 180 / Math.PI;
+    const dSin = (d) => Math.sin(d * D2R);
+    const dCos = (d) => Math.cos(d * D2R);
+    const dTan = (d) => Math.tan(d * D2R);
+    const dAsin = (x) => Math.asin(x) * R2D;
+    const dAcos = (x) => Math.acos(x) * R2D;
+    const dAtan2 = (y, x) => Math.atan2(y, x) * R2D;
+    const dAcot = (x) => Math.atan(1 / x) * R2D;
+    const fixAngle = (a) => a - 360 * Math.floor(a / 360);
+    const fixHour = (a) => a - 24 * Math.floor(a / 24);
+
+    function julianDate(year, month, day) {
+      if (month <= 2) { year -= 1; month += 12; }
+      const A = Math.floor(year / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + B - 1524.5;
+    }
+
+    function sunPosition(jd) {
+      const D = jd - 2451545.0;
+      const g = fixAngle(357.529 + 0.98560028 * D);
+      const q = fixAngle(280.459 + 0.98564736 * D);
+      const L = fixAngle(q + 1.915 * dSin(g) + 0.020 * dSin(2 * g));
+      const e = 23.439 - 0.00000036 * D;
+      const RA = dAtan2(dCos(e) * dSin(L), dCos(L)) / 15;
+      return { decl: dAsin(dSin(e) * dSin(L)), eqt: q / 15 - fixHour(RA) };
+    }
+
+    function computePrayerTimes(year, month, day, lat, lng, tz) {
+      const jDate = julianDate(year, month, day) - lng / (15 * 24);
+      const midDay = (t) => fixHour(12 - sunPosition(jDate + t).eqt);
+      const sunAngleTime = (angle, t, dir) => {
+        const decl = sunPosition(jDate + t).decl;
+        const num = -dSin(angle) - dSin(decl) * dSin(lat);
+        const den = dCos(decl) * dCos(lat);
+        const ratio = Math.max(-1, Math.min(1, num / den));
+        return midDay(t) + (dir === "ccw" ? -1 : 1) * (dAcos(ratio) / 15);
+      };
+      const asrTime = (factor, t) => {
+        const decl = sunPosition(jDate + t).decl;
+        return sunAngleTime(-dAcot(factor + dTan(Math.abs(lat - decl))), t, "cw");
+      };
+
+      let times = { imsak: 5/24, gunes: 6/24, ogle: 12/24, ikindi: 13/24, aksam: 18/24, yatsi: 18/24 };
+      for (let i = 0; i < 2; i++) {
+        times = {
+          imsak: sunAngleTime(18, times.imsak, "ccw") / 24,
+          gunes: sunAngleTime(0.833, times.gunes, "ccw") / 24,
+          ogle: midDay(times.ogle) / 24,
+          ikindi: asrTime(1, times.ikindi) / 24,
+          aksam: sunAngleTime(0.833, times.aksam, "cw") / 24,
+          yatsi: sunAngleTime(17, times.yatsi, "cw") / 24
+        };
+      }
+
+      const shift = tz - lng / 15;
+      const temkin = { imsak: 0, gunes: 0, ogle: 5, ikindi: 4, aksam: 2, yatsi: 0 };
+      const out = {};
+      for (const k of Object.keys(times)) {
+        const mins = Math.round((times[k] * 24 + shift) * 60 + temkin[k]);
+        const wrapped = ((mins % 1440) + 1440) % 1440;
+        out[k] = {
+          minutes: wrapped,
+          text: `${String(Math.floor(wrapped / 60)).padStart(2, "0")}:${String(wrapped % 60).padStart(2, "0")}`
+        };
+      }
+      return out;
+    }
+
+    // ==================== FIQH-VALID SEQUENCE GENERATOR ====================
+    function isValidStep(a, b, strictLength = false) {
+      const noDiff = b.no - a.no;
+      if (noDiff <= 0) return false;
+      if (noDiff === 2) return false; // Never skip exactly 1 surah (mekruh)
+      const lenDiff = b.ayahs - a.ayahs;
+      return strictLength ? lenDiff <= 0 : lenDiff <= 2;
+    }
+
+    function isValidSequence(seq, strictLen = false) {
+      for (let i = 0; i < seq.length - 1; i++) {
+        if (!isValidStep(SURAH_MAP[seq[i]], SURAH_MAP[seq[i + 1]], strictLen)) return false;
+      }
+      return true;
+    }
+
+    function buildPoolsFromList(surahList, isSubset = false) {
+      const pairsConsecutive = [];
+      const pairsAnyValid = [];
+      const sabahFarzPool = [];
+      const triples = [];
+      const quads = [];
+
+      for (const a of surahList) {
+        for (const b of surahList) {
+          if (!isValidStep(a, b, false)) continue;
+          const diff = b.no - a.no;
+          if (diff === 1) pairsConsecutive.push([a.no, b.no]);
+          if (diff === 1 || (diff >= 3 && (isSubset || diff <= 6))) {
+            pairsAnyValid.push([a.no, b.no]);
+          }
+          if ((isSubset || a.ayahs >= 5) && isValidStep(a, b, true) && (diff === 1 || (diff >= 3 && (isSubset || diff <= 6)))) {
+            sabahFarzPool.push([a.no, b.no]);
+          }
+        }
+      }
+
+      for (const a of surahList) {
+        for (const b of surahList) {
+          if (!isValidStep(a, b, false)) continue;
+          const d1 = b.no - a.no;
+          if (!isSubset && d1 !== 1 && (d1 < 3 || d1 > 4)) continue;
+          for (const c of surahList) {
+            if (!isValidStep(b, c, false)) continue;
+            const d2 = c.no - b.no;
+            if (!isSubset && d2 !== 1 && (d2 < 3 || d2 > 4)) continue;
+            if (isSubset || d1 === 1 || d2 === 1) {
+              triples.push([a.no, b.no, c.no]);
+            }
+          }
+        }
+      }
+
+      for (const a of surahList) {
+        for (const b of surahList) {
+          if (!isValidStep(a, b, false)) continue;
+          const d1 = b.no - a.no;
+          if (!isSubset && d1 !== 1 && (d1 < 3 || d1 > 4)) continue;
+          for (const c of surahList) {
+            if (!isValidStep(b, c, false)) continue;
+            const d2 = c.no - b.no;
+            if (!isSubset && d2 !== 1 && (d2 < 3 || d2 > 4)) continue;
+            for (const d of surahList) {
+              if (!isValidStep(c, d, false)) continue;
+              const d3 = d.no - c.no;
+              if (!isSubset && d3 !== 1 && (d3 < 3 || d3 > 4)) continue;
+              const consecCount = (d1 === 1 ? 1 : 0) + (d2 === 1 ? 1 : 0) + (d3 === 1 ? 1 : 0);
+              if (isSubset || consecCount >= 2) {
+                quads.push([a.no, b.no, c.no, d.no]);
+              }
+            }
+          }
+        }
+      }
+
+      const dedupe = (arr, strictLen = false) => {
+        const seen = new Set();
+        return arr.filter((seq) => {
+          if (!isValidSequence(seq, strictLen)) return false;
+          const k = seq.join("-");
+          if (seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        });
+      };
+
+      const classicPairs = [[109, 112], [95, 99], [97, 103], [99, 102], [101, 105], [102, 105], [105, 109], [107, 112], [108, 112]];
+      const pairs2 = isSubset
+        ? dedupe([...pairsConsecutive, ...pairsAnyValid])
+        : dedupe([...pairsConsecutive, ...classicPairs]);
+
+      return {
+        sabahSunnet: isSubset ? pairs2 : dedupe([[109, 112], ...pairsConsecutive, [105, 109], [107, 112]]),
+        sabahFarz: dedupe(sabahFarzPool, true),
+        pairs2,
+        triples: isSubset ? dedupe(triples) : dedupe([[112, 113, 114], [109, 112, 113], ...triples]),
+        quads: dedupe(quads)
+      };
+    }
+
+    const FULL_POOLS = buildPoolsFromList(COMPLETE_SURAHS, false);
+
+    function hashSeed(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function makeRng(seedStr) {
+      let a = hashSeed(seedStr);
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function pickFromPool(primaryPool, fallbackPool, rng, avoidKeys) {
+      const hasPrimary = primaryPool && primaryPool.length > 0;
+      const pool = hasPrimary ? primaryPool : fallbackPool;
+      const candidates = pool.filter((seq) => !avoidKeys.has(seq.join("-")));
+      const source = candidates.length > 0 ? candidates : pool;
+      const chosen = source[Math.floor(rng() * source.length)];
+      avoidKeys.add(chosen.join("-"));
+      return { seq: chosen, fromMemorized: hasPrimary };
+    }
+
+    function describeSequenceRule(seq) {
+      let allConsecutive = true;
+      let minSkipped = Infinity;
+      for (let i = 0; i < seq.length - 1; i++) {
+        const skipped = seq[i + 1] - seq[i] - 1;
+        if (skipped > 0) {
+          allConsecutive = false;
+          if (skipped < minSkipped) minSkipped = skipped;
+        }
+      }
+      return allConsecutive ? "Sıralı · Peş peşe" : `Sıralı · Arada en az ${minSkipped} sure`;
+    }
+
+    function pickDuaForPrayer(prayerId, rng, overrideIndex = null) {
+      const matching = DUAS.filter((d) => d.prayers.includes(prayerId));
+      const pool = matching.length > 0 ? matching : DUAS;
+      if (overrideIndex !== null) {
+        return pool[((overrideIndex % pool.length) + pool.length) % pool.length];
+      }
+      return pool[Math.floor(rng() * pool.length)];
+    }
+
+    function generateDailyPlan(dateKey, variation = 0, memorizedSet = null, preferMemorized = false, duaOffsets = {}) {
+      const rng = makeRng(`${dateKey}#v${variation}`);
+      const used2 = new Set();
+      const used4 = new Set();
+
+      const memComplete = (preferMemorized && memorizedSet)
+        ? COMPLETE_SURAHS.filter((s) => memorizedSet.has(s.no))
+        : [];
+      const useMem = memComplete.length >= 2;
+      const memPools = useMem ? buildPoolsFromList(memComplete, true) : null;
+
+      const pick = (poolKey, avoid) => {
+        if (!useMem) {
+          const res = pickFromPool(FULL_POOLS[poolKey], FULL_POOLS[poolKey], rng, avoid);
+          return { seq: res.seq, tag: "" };
+        }
+        const res = pickFromPool(memPools[poolKey], FULL_POOLS[poolKey], rng, avoid);
+        return {
+          seq: res.seq,
+          tag: res.fromMemorized ? "Ezberlenenlerden" : "Genel listeden"
+        };
+      };
+
+      const sabahSunnet = pick("sabahSunnet", used2);
+      const sabahFarz = pick("sabahFarz", used2);
+
+      const ogleIlkSunnet = pick("quads", used4);
+      const ogleFarz = pick("pairs2", used2);
+      const ogleSonSunnet = pick("pairs2", used2);
+
+      const ikindiSunnet = pick("quads", used4);
+      const ikindiFarz = pick("pairs2", used2);
+
+      const aksamFarz = pick("pairs2", used2);
+      const aksamSunnet = pick("pairs2", used2);
+
+      const yatsiIlkSunnet = pick("quads", used4);
+      const yatsiFarz = pick("pairs2", used2);
+      const yatsiSonSunnet = pick("pairs2", used2);
+      const vitir = pick("triples", new Set());
+
+      const getDua = (pid) => {
+        const defaultDua = pickDuaForPrayer(pid, rng);
+        const offset = duaOffsets[pid] || 0;
+        if (offset === 0) return defaultDua;
+        const matching = DUAS.filter((d) => d.prayers.includes(pid));
+        const baseIdx = matching.findIndex((d) => d.id === defaultDua.id);
+        return matching[(Math.max(0, baseIdx) + offset) % matching.length];
+      };
+
+      return [
+        {
+          id: "sabah",
+          timeKey: "imsak",
+          name: "Sabah Namazı",
+          summary: "2 Sünnet + 2 Farz",
+          note: "Sabah farzında 1. rekat her zaman 2. rekata eşit veya daha uzundur.",
+          dua: getDua("sabah"),
+          units: [
+            { title: "Sünnet", totalRakats: 2, isFarz: false, surahs: sabahSunnet.seq, sourceTag: sabahSunnet.tag },
+            { title: "Farz", totalRakats: 2, isFarz: true, surahs: sabahFarz.seq, sourceTag: sabahFarz.tag }
+          ]
+        },
+        {
+          id: "ogle",
+          timeKey: "ogle",
+          name: "Öğle Namazı",
+          summary: "4 İlk Sünnet + 4 Farz + 2 Son Sünnet",
+          note: "Farzın 3. ve 4. rekatlarında yalnızca Fâtiha okunur (satıra tıklayıp okuyabilirsiniz).",
+          dua: getDua("ogle"),
+          units: [
+            { title: "İlk Sünnet", totalRakats: 4, isFarz: false, surahs: ogleIlkSunnet.seq, sourceTag: ogleIlkSunnet.tag },
+            { title: "Farz", totalRakats: 4, isFarz: true, surahs: ogleFarz.seq, sourceTag: ogleFarz.tag },
+            { title: "Son Sünnet", totalRakats: 2, isFarz: false, surahs: ogleSonSunnet.seq, sourceTag: ogleSonSunnet.tag }
+          ]
+        },
+        {
+          id: "ikindi",
+          timeKey: "ikindi",
+          name: "İkindi Namazı",
+          summary: "4 Sünnet + 4 Farz",
+          note: "Farzın 3. ve 4. rekatlarında yalnızca Fâtiha okunur.",
+          dua: getDua("ikindi"),
+          units: [
+            { title: "Sünnet", totalRakats: 4, isFarz: false, surahs: ikindiSunnet.seq, sourceTag: ikindiSunnet.tag },
+            { title: "Farz", totalRakats: 4, isFarz: true, surahs: ikindiFarz.seq, sourceTag: ikindiFarz.tag }
+          ]
+        },
+        {
+          id: "aksam",
+          timeKey: "aksam",
+          name: "Akşam Namazı",
+          summary: "3 Farz + 2 Sünnet",
+          note: "Farzın 3. rekatında yalnızca Fâtiha okunur.",
+          dua: getDua("aksam"),
+          units: [
+            { title: "Farz", totalRakats: 3, isFarz: true, surahs: aksamFarz.seq, sourceTag: aksamFarz.tag },
+            { title: "Sünnet", totalRakats: 2, isFarz: false, surahs: aksamSunnet.seq, sourceTag: aksamSunnet.tag }
+          ]
+        },
+        {
+          id: "yatsi",
+          timeKey: "yatsi",
+          name: "Yatsı & Vitir Namazı",
+          summary: "4 İlk Sünnet + 4 Farz + 2 Son Sünnet + 3 Vitir",
+          note: "Vitir namazının her 3 rekatında zamm-ı sure, 3. rekatta ek olarak Kunut duaları okunur.",
+          dua: getDua("yatsi"),
+          units: [
+            { title: "İlk Sünnet", totalRakats: 4, isFarz: false, surahs: yatsiIlkSunnet.seq, sourceTag: yatsiIlkSunnet.tag },
+            { title: "Farz", totalRakats: 4, isFarz: true, surahs: yatsiFarz.seq, sourceTag: yatsiFarz.tag },
+            { title: "Son Sünnet", totalRakats: 2, isFarz: false, surahs: yatsiSonSunnet.seq, sourceTag: yatsiSonSunnet.tag },
+            { title: "Vitir (Vacip)", totalRakats: 3, isFarz: true, surahs: vitir.seq, kunutOnLast: true, sourceTag: vitir.tag }
+          ]
+        }
+      ];
+    }
+
+    // ==================== EZAN AUDIO ENGINE (OFFLINE WEB AUDIO + SPEECH + CUSTOM MP3) ====================
+    let activeAudioCtx = null;
+    let customAudioEl = null;
+    let customAudioUrl = null;
+    let ezanTimerIds = [];
+
+    function stopEzan() {
+      ezanTimerIds.forEach((id) => clearTimeout(id));
+      ezanTimerIds = [];
+      if (activeAudioCtx) {
+        try { activeAudioCtx.close(); } catch {}
+        activeAudioCtx = null;
+      }
+      if (customAudioEl) {
+        try { customAudioEl.pause(); customAudioEl.currentTime = 0; } catch {}
+      }
+      if (typeof speechSynthesis !== "undefined") {
+        try { speechSynthesis.cancel(); } catch {}
+      }
+      document.getElementById("ezan-alert-banner").classList.add("hidden");
+    }
+
+    function playHijazChime() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      activeAudioCtx = new AudioContextClass();
+      const ctx = activeAudioCtx;
+      // Gentle Hijaz-inspired modal phrase (D4, Eb4, F#4, G4, A4, F#4, Eb4, D4)
+      const notes = [
+        { f: 293.66, t: 0.0, d: 1.1 },
+        { f: 311.13, t: 1.0, d: 0.9 },
+        { f: 369.99, t: 1.85, d: 1.2 },
+        { f: 392.00, t: 2.95, d: 1.4 },
+        { f: 440.00, t: 4.25, d: 1.5 },
+        { f: 369.99, t: 5.65, d: 1.2 },
+        { f: 311.13, t: 6.75, d: 1.0 },
+        { f: 293.66, t: 7.70, d: 2.0 }
+      ];
+      const now = ctx.currentTime + 0.05;
+      notes.forEach(({ f, t, d }) => {
+        const osc = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc2.type = "triangle";
+        osc.frequency.setValueAtTime(f, now + t);
+        osc2.frequency.setValueAtTime(f * 2, now + t);
+        const subGain = ctx.createGain();
+        subGain.gain.setValueAtTime(0.08, now + t);
+
+        gain.gain.setValueAtTime(0.0001, now + t);
+        gain.gain.linearRampToValueAtTime(0.18, now + t + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + t + d);
+
+        osc.connect(gain);
+        osc2.connect(subGain);
+        subGain.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now + t);
+        osc2.start(now + t);
+        osc.stop(now + t + d + 0.05);
+        osc2.stop(now + t + d + 0.05);
+      });
+      ezanTimerIds.push(setTimeout(() => {
+        if (state.ezanMode === "chime") {
+          document.getElementById("ezan-alert-banner").classList.add("hidden");
+        }
+      }, 10500));
+    }
+
+    function playEzan(vakitName, isTest = false) {
+      stopEzan();
+      const banner = document.getElementById("ezan-alert-banner");
+      const bannerText = document.getElementById("ezan-alert-text");
+      bannerText.textContent = isTest
+        ? `Test çalınıyor (${vakitName})`
+        : `${vakitName} vakti girdi — Allâhu Ekber`;
+      banner.classList.remove("hidden");
+
+      if (state.ezanMode === "custom" && customAudioUrl) {
+        if (!customAudioEl) customAudioEl = new Audio();
+        customAudioEl.src = customAudioUrl;
+        customAudioEl.onended = () => banner.classList.add("hidden");
+        customAudioEl.play().catch(() => {
+          playHijazChime();
+        });
+        return;
+      }
+
+      playHijazChime();
+
+      if (state.ezanMode === "speech" && typeof speechSynthesis !== "undefined") {
+        const text = "Allâhu Ekber, Allâhu Ekber. Eşhedü en lâ ilâhe illallâh. Eşhedü enne Muhammeden Resûlullâh. Hayye ales-salâh. Hayye alel-felâh. Allâhu Ekber, Allâhu Ekber. Lâ ilâhe illallâh.";
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "tr-TR";
+        utter.rate = 0.82;
+        utter.onend = () => banner.classList.add("hidden");
+        ezanTimerIds.push(setTimeout(() => {
+          try { speechSynthesis.speak(utter); } catch {}
+        }, 1200));
+      }
+    }
+
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = "kisa_sureler_v3_state";
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("kisa_sureler_v2_state") || localStorage.getItem("kisa_sureler_v1_state");
+        return raw ? (JSON.parse(raw) || {}) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          memorized: Array.from(state.memorized),
+          selectedNo: state.selectedNo,
+          fontStep: state.fontStep,
+          completedPrayers: state.completedPrayers,
+          plannerScope: state.plannerScope,
+          preferMemorized: state.preferMemorized,
+          location: state.location,
+          ezanEnabled: state.ezanEnabled,
+          ezanMode: state.ezanMode
+        }));
+      } catch {}
+    }
+
+    function getDateObj(offsetDays = 0) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() + offsetDays);
+      return d;
+    }
+
+    function getLocalDateKey(offsetDays = 0) {
+      const d = getDateObj(offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatDateLabel(offsetDays) {
+      const d = getDateObj(offsetDays);
+      const formatted = d.toLocaleDateString("tr-TR", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        weekday: "long"
+      });
+      if (offsetDays === 0) return `Bugün · ${formatted}`;
+      if (offsetDays === 1) return `Yarın · ${formatted}`;
+      if (offsetDays === -1) return `Dün · ${formatted}`;
+      return formatted;
+    }
+
+    const saved = loadSavedState();
+    const state = {
+      activeTab: "planner", // 'planner' | 'surahs' | 'duas'
+      cameFromPlanner: false,
+      dayOffset: 0,
+      variation: 0,
+      duaOffsets: {},
+      plannerScope: saved.plannerScope === "farz" ? "farz" : "full",
+      preferMemorized: typeof saved.preferMemorized === "boolean" ? saved.preferMemorized : true,
+      showRules: false,
+      completedPrayers: (saved.completedPrayers && typeof saved.completedPrayers === "object") ? saved.completedPrayers : {},
+
+      location: (saved.location && typeof saved.location.lat === "number")
+        ? saved.location
+        : { name: "İstanbul", lat: 41.0082, lng: 28.9784, tz: 3, isCustomGeo: false },
+      ezanEnabled: Boolean(saved.ezanEnabled),
+      ezanMode: saved.ezanMode || "chime",
+      lastTriggeredVakitKey: "",
+
+      selectedNo: typeof saved.selectedNo === "number" ? saved.selectedNo : 95,
+      memorized: new Set(Array.isArray(saved.memorized) ? saved.memorized : []),
+      filter: "all",
+      query: "",
+      mode: "read",
+      revealedReading: false,
+      revealedMeaning: false,
+      fontStep: typeof saved.fontStep === "number" ? Math.min(3, Math.max(-1, saved.fontStep)) : 0,
+      mobileView: "list",
+      duaCategory: "Tümü"
+    };
+
+    // ==================== HELPER: FORMATTING ====================
+    function formatArabicHTML(text) {
+      return text.replace(/﴿[^﴾]+﴾/g, (match) => `<span class="ayah-mark">${match}</span>`);
+    }
+
+    function normalizeText(str) {
+      return str.toLocaleLowerCase("tr-TR").replace(/â/g, "a").replace(/î/g, "i").replace(/û/g, "u");
+    }
+
+    function getMemorizedCompleteCount() {
+      return COMPLETE_SURAHS.filter((s) => state.memorized.has(s.no)).length;
+    }
+
+    // ==================== PRAYER TIMES BAR & LIVE COUNTDOWN ====================
+    const VAKIT_META = [
+      { key: "imsak", label: "İmsak" },
+      { key: "gunes", label: "Güneş" },
+      { key: "ogle", label: "Öğle" },
+      { key: "ikindi", label: "İkindi" },
+      { key: "aksam", label: "Akşam" },
+      { key: "yatsi", label: "Yatsı" }
+    ];
+
+    function getPrayerTimesForOffset(offsetDays) {
+      const d = getDateObj(offsetDays);
+      return computePrayerTimes(
+        d.getFullYear(),
+        d.getMonth() + 1,
+        d.getDate(),
+        state.location.lat,
+        state.location.lng,
+        state.location.tz
+      );
+    }
+
+    function populateCityDropdown() {
+      const sel = document.getElementById("city-select");
+      const options = [];
+      if (state.location.isCustomGeo) {
+        options.push(`<option value="__geo__" selected>${state.location.name}</option>`);
+      }
+      TURKEY_CITIES.forEach(([name]) => {
+        const selected = !state.location.isCustomGeo && state.location.name === name ? "selected" : "";
+        options.push(`<option value="${name}" ${selected}>${name}</option>`);
+      });
+      sel.innerHTML = options.join("");
+    }
+
+    function renderEzanControls() {
+      const btn = document.getElementById("ezan-toggle-btn");
+      const label = document.getElementById("ezan-toggle-label");
+      const opts = document.getElementById("ezan-options");
+      const modeSel = document.getElementById("ezan-mode-select");
+      const fileLabel = document.getElementById("ezan-file-label");
+
+      btn.setAttribute("aria-checked", state.ezanEnabled ? "true" : "false");
+      if (state.ezanEnabled) {
+        btn.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--success)] bg-[var(--success)] text-[var(--primary-foreground)] transition-colors";
+        label.textContent = "Vakit Girince Ezan: Açık";
+        opts.classList.remove("hidden");
+      } else {
+        btn.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors";
+        label.textContent = "Vakit Girince Ezan: Kapalı";
+        opts.classList.add("hidden");
+      }
+
+      modeSel.value = state.ezanMode;
+      fileLabel.classList.toggle("hidden", state.ezanMode !== "custom");
+    }
+
+    function updateTimesAndCountdown() {
+      const todayTimes = getPrayerTimesForOffset(0);
+      const displayTimes = getPrayerTimesForOffset(state.dayOffset);
+
+      // Compute current time in the location's timezone (or local time)
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const locNow = new Date(utcMs + state.location.tz * 3600000);
+      const nowSeconds = locNow.getHours() * 3600 + locNow.getMinutes() * 60 + locNow.getSeconds();
+      const nowMins = Math.floor(nowSeconds / 60);
+
+      let nextKey = null;
+      let secsUntilNext = 0;
+      let activeKey = "yatsi";
+
+      for (let i = 0; i < VAKIT_META.length; i++) {
+        const vk = VAKIT_META[i].key;
+        const vSec = todayTimes[vk].minutes * 60;
+        if (nowSeconds < vSec) {
+          nextKey = vk;
+          secsUntilNext = vSec - nowSeconds;
+          activeKey = i === 0 ? "yatsi" : VAKIT_META[i - 1].key;
+          break;
+        }
+      }
+
+      if (!nextKey) {
+        const tomorrowTimes = getPrayerTimesForOffset(1);
+        nextKey = "imsak";
+        secsUntilNext = (24 * 3600 - nowSeconds) + tomorrowTimes.imsak.minutes * 60;
+        activeKey = "yatsi";
+      }
+
+      const nextLabelObj = VAKIT_META.find((v) => v.key === nextKey);
+      const hh = String(Math.floor(secsUntilNext / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((secsUntilNext % 3600) / 60)).padStart(2, "0");
+      const ss = String(secsUntilNext % 60).padStart(2, "0");
+
+      document.getElementById("next-prayer-label").textContent = `${nextLabelObj.label} vaktine:`;
+      document.getElementById("next-prayer-countdown").textContent = `${hh}:${mm}:${ss}`;
+      const coverPill = document.getElementById("cover-vakit-pill");
+      if (coverPill) {
+        coverPill.textContent = `${state.location.name} · ${nextLabelObj.label} vaktine ${hh}:${mm}:${ss}`;
+      }
+
+      // Render 6-vakit strip
+      const stripEl = document.getElementById("times-strip");
+      stripEl.innerHTML = VAKIT_META.map((v) => {
+        const isNext = state.dayOffset === 0 && v.key === nextKey;
+        const isActive = state.dayOffset === 0 && v.key === activeKey;
+        const boxClass = isNext
+          ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+          : isActive
+            ? "bg-[var(--background)] text-[var(--foreground)] border-[var(--primary)]"
+            : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]";
+        const subClass = isNext ? "opacity-85" : "text-[var(--muted-foreground)]";
+        return `
+          <div class="rounded-xl border px-2.5 py-2 text-center transition-colors ${boxClass}">
+            <div class="text-xs font-medium ${subClass}">${v.label}</div>
+            <div class="text-sm font-semibold tabular-nums mt-0.5">${displayTimes[v.key].text}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Trigger Ezan if enabled and exact prayer minute arrives (skipping Güneş)
+      if (state.ezanEnabled) {
+        const todayKey = getLocalDateKey(0);
+        const ezanKeys = [
+          { key: "imsak", label: "Sabah (İmsak)" },
+          { key: "ogle", label: "Öğle" },
+          { key: "ikindi", label: "İkindi" },
+          { key: "aksam", label: "Akşam" },
+          { key: "yatsi", label: "Yatsı" }
+        ];
+        for (const ek of ezanKeys) {
+          if (nowMins === todayTimes[ek.key].minutes && locNow.getSeconds() < 5) {
+            const triggerId = `${todayKey}#${ek.key}`;
+            if (state.lastTriggeredVakitKey !== triggerId) {
+              state.lastTriggeredVakitKey = triggerId;
+              playEzan(ek.label, false);
+            }
+          }
+        }
+      }
+    }
+
+    // ==================== TAB SWITCHING ====================
+    function renderTabs() {
+      const tabs = [
+        { id: "tab-planner", key: "planner", view: "view-planner" },
+        { id: "tab-surahs", key: "surahs", view: "view-surahs" },
+        { id: "tab-duas", key: "duas", view: "view-duas" }
+      ];
+
+      tabs.forEach(({ id, key, view }) => {
+        const active = state.activeTab === key;
+        const btn = document.getElementById(id);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.className = active
+          ? "px-2.5 sm:px-3.5 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "px-2.5 sm:px-3.5 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+
+        const viewEl = document.getElementById(view);
+        viewEl.classList.toggle("hidden", !active);
+        if (key === "surahs") {
+          viewEl.classList.toggle("flex", active);
+        }
+      });
+
+      document.getElementById("return-planner-btn").classList.toggle("hidden", !state.cameFromPlanner);
+      if (state.activeTab === "surahs") syncResponsivePanels();
+    }
+
+    function openSurahFromPlanner(no) {
+      state.cameFromPlanner = true;
+      state.activeTab = "surahs";
+      state.selectedNo = no;
+      state.revealedReading = false;
+      state.revealedMeaning = false;
+      state.mobileView = "detail";
+      saveState();
+      renderTabs();
+      renderList();
+      renderDetail();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== PLANNER RENDERING ====================
+    function renderPlanner() {
+      const dateKey = getLocalDateKey(state.dayOffset);
+      const memCount = getMemorizedCompleteCount();
+      const plan = generateDailyPlan(dateKey, state.variation, state.memorized, state.preferMemorized, state.duaOffsets);
+      const displayTimes = getPrayerTimesForOffset(state.dayOffset);
+      const doneSet = new Set(Array.isArray(state.completedPrayers[dateKey]) ? state.completedPrayers[dateKey] : []);
+
+      document.getElementById("planner-date-title").textContent = formatDateLabel(state.dayOffset);
+      document.getElementById("daily-done-count").textContent = `${doneSet.size} / 5 vakit tamamlandı`;
+
+      // Memorized recommendation status pill ("Ezberlenen X sure tavsiye edilir")
+      const memPill = document.getElementById("memorized-status-pill");
+      const memHint = document.getElementById("memorized-status-hint");
+      if (state.preferMemorized && memCount >= 2) {
+        memPill.textContent = `Ezberlenen ${memCount} sure tavsiye edilir`;
+        memHint.textContent = "Eksik kalan dizilimler genel listeden tamamlanır.";
+      } else if (state.preferMemorized && memCount < 2) {
+        memPill.textContent = `Ezberlenen ${memCount} sure`;
+        memHint.textContent = "Genel tavsiye gösteriliyor · En az 2 tam sure seçince ezberlenenler önceliklenir.";
+      } else {
+        memPill.textContent = `Genel tavsiye (16 tam sure)`;
+        memHint.textContent = memCount > 0 ? `Ezberlenen ${memCount} sure kayıtlı.` : "İsterseniz ezberlediğiniz sureleri seçebilirsiniz.";
+      }
+
+      const srcMemBtn = document.getElementById("source-memorized");
+      const srcAllBtn = document.getElementById("source-all");
+      srcMemBtn.className = state.preferMemorized
+        ? "px-2.5 py-1 rounded-md font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]"
+        : "px-2.5 py-1 rounded-md font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      srcAllBtn.className = !state.preferMemorized
+        ? "px-2.5 py-1 rounded-md font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]"
+        : "px-2.5 py-1 rounded-md font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+
+      const scopeFull = document.getElementById("scope-full");
+      const scopeFarz = document.getElementById("scope-farz");
+      const isFull = state.plannerScope === "full";
+      scopeFull.className = isFull
+        ? "px-3 py-1 rounded-md font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]"
+        : "px-3 py-1 rounded-md font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      scopeFarz.className = !isFull
+        ? "px-3 py-1 rounded-md font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]"
+        : "px-3 py-1 rounded-md font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+
+      document.getElementById("rules-box").classList.toggle("hidden", !state.showRules);
+
+      const container = document.getElementById("prayers-container");
+      container.innerHTML = plan.map((prayer) => {
+        const isDone = doneSet.has(prayer.id);
+        const vakitTime = displayTimes[prayer.timeKey].text;
+        const visibleUnits = state.plannerScope === "farz"
+          ? prayer.units.filter((u) => u.isFarz)
+          : prayer.units;
+
+        const gridCols = visibleUnits.length === 1
+          ? "grid-cols-1"
+          : visibleUnits.length === 2
+            ? "grid-cols-1 md:grid-cols-2"
+            : visibleUnits.length === 3
+              ? "grid-cols-1 md:grid-cols-3"
+              : "grid-cols-1 md:grid-cols-2";
+
+        const unitsHTML = visibleUnits.map((unit) => {
+          const ruleLabel = describeSequenceRule(unit.surahs);
+          const rakatRows = [];
+
+          for (let r = 1; r <= unit.totalRakats; r++) {
+            const surahNo = unit.surahs[r - 1];
+            if (surahNo) {
+              const s = SURAH_MAP[surahNo];
+              const kunutTag = (unit.kunutOnLast && r === unit.totalRakats)
+                ? `<span class="text-xs text-[var(--muted-foreground)] ml-1">+ Kunut</span>`
+                : "";
+              rakatRows.push(`
+                <button
+                  type="button"
+                  data-open-surah="${s.no}"
+                  class="planner-surah-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors text-left"
+                >
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="text-xs font-medium text-[var(--muted-foreground)] tabular-nums shrink-0 w-14">${r}. Rekat</span>
+                    <span class="text-sm font-medium text-[var(--foreground)] truncate">${s.name}${kunutTag}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-xs text-[var(--muted-foreground)] tabular-nums">#${s.no} · ${s.ayahs}a</span>
+                    <svg class="w-3.5 h-3.5 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </div>
+                </button>
+              `);
+            } else {
+              rakatRows.push(`
+                <button
+                  type="button"
+                  class="open-fatiha-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-transparent border border-dashed border-[var(--border)] hover:border-[var(--primary)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors text-left"
+                >
+                  <div class="flex items-center gap-2.5">
+                    <span class="font-medium tabular-nums shrink-0 w-14">${r}. Rekat</span>
+                    <span class="font-medium text-[var(--foreground)]">Sadece Fâtiha</span>
+                  </div>
+                  <span class="text-[var(--link)] shrink-0">Oku →</span>
+                </button>
+              `);
+            }
+          }
+
+          return `
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-semibold text-[var(--foreground)]">${unit.title}</span>
+                  <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)]">${unit.totalRakats} rekat</span>
+                </div>
+                <span class="text-xs text-[var(--muted-foreground)]">${ruleLabel}${unit.sourceTag ? ` · ${unit.sourceTag}` : ""}</span>
+              </div>
+              <div class="space-y-1.5">
+                ${rakatRows.join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const dua = prayer.dua;
+        const duaHTML = `
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 sm:p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Namaz Sonrası Dua</span>
+                <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)]">${dua.category}</span>
+              </div>
+              <button type="button" data-cycle-dua="${prayer.id}" class="cycle-dua-btn text-xs font-medium text-[var(--link)] hover:underline">
+                Başka Dua ↻
+              </button>
+            </div>
+            <div class="text-sm font-medium text-[var(--foreground)]">${dua.title}</div>
+            <div dir="rtl" lang="ar" class="arabic-text text-right text-lg sm:text-xl text-[var(--foreground)] pt-1">${formatArabicHTML(dua.arabic)}</div>
+            <p class="text-xs text-[var(--foreground)] leading-relaxed">${dua.reading}</p>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${dua.meaning}</p>
+            <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+              <strong>Kaynak:</strong> ${dua.source}
+            </div>
+          </div>
+        `;
+
+        return `
+          <article class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-base font-semibold text-[var(--foreground)]">${prayer.name}</h3>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] tabular-nums">${vakitTime}</span>
+                  <span class="text-xs text-[var(--muted-foreground)]">${prayer.summary}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${prayer.note}</p>
+              </div>
+
+              <button
+                type="button"
+                data-toggle-prayer="${prayer.id}"
+                class="prayer-done-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors shrink-0 ${
+                  isDone
+                    ? "border-[var(--success)] bg-[var(--success)] text-[var(--primary-foreground)]"
+                    : "border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]"
+                }"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>${isDone ? "Kılındı" : "Kıldım"}</span>
+              </button>
+            </div>
+
+            <div class="grid ${gridCols} gap-3">
+              ${unitsHTML}
+            </div>
+
+            ${duaHTML}
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".planner-surah-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openSurahFromPlanner(Number(btn.dataset.openSurah)));
+      });
+
+      container.querySelectorAll(".open-fatiha-btn").forEach((btn) => {
+        btn.addEventListener("click", openFatihaModal);
+      });
+
+      container.querySelectorAll(".cycle-dua-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pid = btn.dataset.cycleDua;
+          state.duaOffsets[pid] = (state.duaOffsets[pid] || 0) + 1;
+          renderPlanner();
+        });
+      });
+
+      container.querySelectorAll(".prayer-done-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pid = btn.dataset.togglePrayer;
+          const set = new Set(Array.isArray(state.completedPrayers[dateKey]) ? state.completedPrayers[dateKey] : []);
+          if (set.has(pid)) set.delete(pid);
+          else set.add(pid);
+          state.completedPrayers[dateKey] = Array.from(set);
+          saveState();
+          renderPlanner();
+        });
+      });
+    }
+
+    // ==================== MAKBUL DUALAR TAB ====================
+    function renderDuasTab() {
+      const categories = ["Tümü", ...Array.from(new Set(DUAS.map((d) => d.category)))];
+      const filterEl = document.getElementById("dua-category-filters");
+      filterEl.innerHTML = categories.map((cat) => {
+        const active = state.duaCategory === cat;
+        return `
+          <button type="button" data-dua-cat="${cat}" class="dua-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+            active
+              ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+              : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"
+          }">${cat}</button>
+        `;
+      }).join("");
+
+      filterEl.querySelectorAll(".dua-cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.duaCategory = btn.dataset.duaCat;
+          renderDuasTab();
+        });
+      });
+
+      const list = state.duaCategory === "Tümü" ? DUAS : DUAS.filter((d) => d.category === state.duaCategory);
+      document.getElementById("duas-list").innerHTML = list.map((dua) => `
+        <article class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">${dua.category}</span>
+            </div>
+            <h3 class="text-base font-semibold text-[var(--foreground)]">${dua.title}</h3>
+            <div dir="rtl" lang="ar" class="arabic-text text-right text-xl text-[var(--foreground)] rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5">${formatArabicHTML(dua.arabic)}</div>
+            <p class="text-xs text-[var(--foreground)] leading-relaxed">${dua.reading}</p>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${dua.meaning}</p>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+            <strong>Kaynak:</strong> ${dua.source}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // ==================== MODALS: FÂTİHA & EZBER SEÇİCİ ====================
+    function openFatihaModal() {
+      document.getElementById("fatiha-arabic").innerHTML = formatArabicHTML(FATIHA.arabic);
+      document.getElementById("fatiha-reading").textContent = FATIHA.reading;
+      document.getElementById("fatiha-meaning").textContent = FATIHA.meaning;
+      document.getElementById("fatiha-modal").classList.remove("hidden");
+    }
+
+    function closeFatihaModal() {
+      document.getElementById("fatiha-modal").classList.add("hidden");
+    }
+
+    function openMemorizeModal() {
+      const box = document.getElementById("memorize-checklist");
+      box.innerHTML = COMPLETE_SURAHS.map((s) => {
+        const checked = state.memorized.has(s.no);
+        return `
+          <button
+            type="button"
+            data-toggle-mem="${s.no}"
+            class="mem-check-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-left text-xs transition-colors ${
+              checked
+                ? "bg-[var(--background)] border-[var(--success)] text-[var(--foreground)]"
+                : "bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]"
+            }"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-md text-xs font-semibold flex items-center justify-center tabular-nums shrink-0 ${
+                checked ? "bg-[var(--success)] text-[var(--primary-foreground)]" : "bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]"
+              }">${s.no}</span>
+              <span class="font-medium truncate">${s.name}</span>
+            </div>
+            <span class="text-xs shrink-0 ${checked ? "font-semibold text-[var(--success)]" : "text-[var(--muted-foreground)]"}">
+              ${checked ? "Ezberlendi" : `${s.ayahs} ayet`}
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      box.querySelectorAll(".mem-check-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const no = Number(btn.dataset.toggleMem);
+          if (state.memorized.has(no)) state.memorized.delete(no);
+          else state.memorized.add(no);
+          saveState();
+          renderProgress();
+          renderList();
+          renderDetail();
+          renderPlanner();
+          openMemorizeModal();
+        });
+      });
+
+      document.getElementById("memorize-modal").classList.remove("hidden");
+    }
+
+    function closeMemorizeModal() {
+      document.getElementById("memorize-modal").classList.add("hidden");
+    }
+
+    // ==================== SURAH READER RENDERING ====================
+    function getFilteredSurahs() {
+      const q = normalizeText(state.query.trim());
+      return SURAHS.filter((s) => {
+        if (state.filter === "done" && !state.memorized.has(s.no)) return false;
+        if (state.filter === "todo" && state.memorized.has(s.no)) return false;
+        if (!q) return true;
+        return normalizeText(`${s.no} ${s.name} ${s.reading} ${s.meaning}`).includes(q);
+      });
+    }
+
+    function renderProgress() {
+      const count = state.memorized.size;
+      const total = SURAHS.length;
+      document.getElementById("progress-badge").textContent = `${count} / ${total}`;
+      document.getElementById("progress-bar").style.width = `${Math.round((count / total) * 100)}%`;
+    }
+
+    function renderFilters() {
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        const active = btn.dataset.filter === state.filter;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.className = active
+          ? "filter-btn py-1.5 px-2 rounded-md font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "filter-btn py-1.5 px-2 rounded-md font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      });
+    }
+
+    function renderList() {
+      const listEl = document.getElementById("surah-list");
+      const items = getFilteredSurahs();
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="px-4 py-8 text-center text-xs text-[var(--muted-foreground)]">Eşleşen sure bulunamadı.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((s) => {
+        const isSelected = s.no === state.selectedNo;
+        const isDone = state.memorized.has(s.no);
+        const rowClass = isSelected ? "bg-[var(--card)] border-[var(--primary)] shadow-sm" : "bg-transparent border-transparent hover:bg-[var(--card)]";
+        const numClass = isSelected ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]";
+        return `
+          <button type="button" data-no="${s.no}" class="surah-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-xl border transition-colors ${rowClass}">
+            <span class="w-8 h-8 shrink-0 rounded-lg text-xs font-semibold flex items-center justify-center tabular-nums ${numClass}">${s.no}</span>
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-medium text-[var(--foreground)] truncate">${s.name}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${s.ayahCount}${s.complete ? "" : " · Özet"}</div>
+            </div>
+            ${isDone ? `<span title="Ezberlendi" class="w-5 h-5 shrink-0 rounded-full bg-[var(--success)] text-[var(--primary-foreground)] flex items-center justify-center"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>` : ""}
+          </button>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".surah-item").forEach((btn) => {
+        btn.addEventListener("click", () => selectSurah(Number(btn.dataset.no), true));
+      });
+    }
+
+    function applyFontSize() {
+      const arabicSizes = ["24px", "28px", "34px", "40px", "46px"];
+      const bodySizes = ["14px", "15px", "17px", "19px", "21px"];
+      const idx = state.fontStep + 1;
+      document.getElementById("detail-arabic").style.fontSize = arabicSizes[idx];
+      document.getElementById("detail-reading").style.fontSize = bodySizes[idx];
+      document.getElementById("detail-meaning").style.fontSize = bodySizes[idx];
+      document.getElementById("detail-story").style.fontSize = bodySizes[idx];
+    }
+
+    function renderStudyVisibility() {
+      const isStudy = state.mode === "study";
+      document.getElementById("mode-read").className = !isStudy
+        ? "px-3 py-1 rounded-md font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]"
+        : "px-3 py-1 rounded-md font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      document.getElementById("mode-study").className = isStudy
+        ? "px-3 py-1 rounded-md font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]"
+        : "px-3 py-1 rounded-md font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+
+      document.getElementById("study-banner").classList.toggle("hidden", !isStudy);
+
+      const readingEl = document.getElementById("detail-reading");
+      const readingMask = document.getElementById("reading-mask");
+      const readingToggle = document.getElementById("toggle-reading-btn");
+      const meaningEl = document.getElementById("detail-meaning");
+      const meaningMask = document.getElementById("meaning-mask");
+      const meaningToggle = document.getElementById("toggle-meaning-btn");
+
+      if (!isStudy) {
+        readingEl.classList.remove("hidden");
+        readingMask.classList.add("hidden");
+        readingToggle.classList.add("hidden");
+        meaningEl.classList.remove("hidden");
+        meaningMask.classList.add("hidden");
+        meaningToggle.classList.add("hidden");
+      } else {
+        readingEl.classList.toggle("hidden", !state.revealedReading);
+        readingMask.classList.toggle("hidden", state.revealedReading);
+        readingToggle.classList.remove("hidden");
+        readingToggle.textContent = state.revealedReading ? "Gizle" : "Göster";
+        meaningEl.classList.toggle("hidden", !state.revealedMeaning);
+        meaningMask.classList.toggle("hidden", state.revealedMeaning);
+        meaningToggle.classList.remove("hidden");
+        meaningToggle.textContent = state.revealedMeaning ? "Gizle" : "Göster";
+      }
+    }
+
+    function renderDetail() {
+      const index = SURAHS.findIndex((s) => s.no === state.selectedNo);
+      const surah = SURAHS[index >= 0 ? index : 0];
+      const isDone = state.memorized.has(surah.no);
+
+      document.getElementById("detail-number").textContent = surah.no;
+      document.getElementById("detail-title").textContent = surah.name;
+      document.getElementById("detail-ayah-count").textContent = surah.ayahCount;
+
+      const excerptBadge = document.getElementById("excerpt-badge");
+      if (surah.excerptNote) {
+        excerptBadge.textContent = surah.excerptNote;
+        excerptBadge.classList.remove("hidden");
+      } else {
+        excerptBadge.classList.add("hidden");
+      }
+
+      document.getElementById("detail-arabic").innerHTML = formatArabicHTML(surah.arabic);
+      document.getElementById("detail-reading").textContent = surah.reading;
+      document.getElementById("detail-meaning").textContent = surah.meaning;
+      document.getElementById("detail-story").textContent = surah.story;
+      document.getElementById("youtube-btn").href = surah.youtube;
+
+      const memBtn = document.getElementById("memorize-btn");
+      const memLabel = document.getElementById("memorize-label");
+      if (isDone) {
+        memBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--success)] bg-[var(--success)] text-[var(--primary-foreground)] transition-colors";
+        memLabel.textContent = "Ezberlendi";
+      } else {
+        memBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors";
+        memLabel.textContent = "Ezberlenenlere Ekle";
+      }
+
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const prevSurah = SURAHS[index - 1];
+      const nextSurah = SURAHS[index + 1];
+      prevBtn.disabled = !prevSurah;
+      document.getElementById("prev-label").textContent = prevSurah ? prevSurah.name : "İlk Sure";
+      nextBtn.disabled = !nextSurah;
+      document.getElementById("next-label").textContent = nextSurah ? nextSurah.name : "Son Sure";
+
+      applyFontSize();
+      renderStudyVisibility();
+    }
+
+    function syncResponsivePanels() {
+      const sidebar = document.getElementById("sidebar-panel");
+      const detail = document.getElementById("detail-panel");
+      const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+      if (isDesktop) {
+        sidebar.classList.remove("hidden");
+        detail.classList.remove("hidden");
+        detail.classList.add("flex");
+      } else if (state.mobileView === "detail") {
+        sidebar.classList.add("hidden");
+        detail.classList.remove("hidden");
+        detail.classList.add("flex");
+      } else {
+        sidebar.classList.remove("hidden");
+        detail.classList.add("hidden");
+        detail.classList.remove("flex");
+      }
+    }
+
+    function selectSurah(no, openDetailOnMobile = false) {
+      state.selectedNo = no;
+      state.revealedReading = false;
+      state.revealedMeaning = false;
+      if (openDetailOnMobile) state.mobileView = "detail";
+      saveState();
+      renderList();
+      renderDetail();
+      syncResponsivePanels();
+      document.getElementById("detail-scroll").scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== EVENT BINDINGS ====================
+    document.getElementById("tab-planner").addEventListener("click", () => {
+      state.activeTab = "planner";
+      state.cameFromPlanner = false;
+      renderTabs();
+      renderPlanner();
+      updateTimesAndCountdown();
+    });
+
+    document.getElementById("tab-surahs").addEventListener("click", () => {
+      state.activeTab = "surahs";
+      state.cameFromPlanner = false;
+      renderTabs();
+      renderList();
+      renderDetail();
+    });
+
+    document.getElementById("tab-duas").addEventListener("click", () => {
+      state.activeTab = "duas";
+      state.cameFromPlanner = false;
+      renderTabs();
+      renderDuasTab();
+    });
+
+    document.getElementById("return-planner-btn").addEventListener("click", () => {
+      state.activeTab = "planner";
+      state.cameFromPlanner = false;
+      renderTabs();
+      renderPlanner();
+    });
+
+    // City & Geolocation
+    document.getElementById("city-select").addEventListener("change", (e) => {
+      const found = TURKEY_CITIES.find(([name]) => name === e.target.value);
+      if (found) {
+        state.location = { name: found[0], lat: found[1], lng: found[2], tz: 3, isCustomGeo: false };
+        document.getElementById("location-status").textContent = "";
+        saveState();
+        populateCityDropdown();
+        updateTimesAndCountdown();
+        renderPlanner();
+      }
+    });
+
+    document.getElementById("geo-btn").addEventListener("click", () => {
+      const statusEl = document.getElementById("location-status");
+      if (!navigator.geolocation) {
+        statusEl.textContent = "Tarayıcı konum desteklemiyor; yukarıdan şehir seçebilirsiniz.";
+        return;
+      }
+      statusEl.textContent = "Konum alınıyor...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = Number(pos.coords.latitude.toFixed(4));
+          const lng = Number(pos.coords.longitude.toFixed(4));
+          const tz = -new Date().getTimezoneOffset() / 60;
+          state.location = { name: `Konumum (${lat.toFixed(2)}, ${lng.toFixed(2)})`, lat, lng, tz, isCustomGeo: true };
+          statusEl.textContent = "Konum güncellendi.";
+          saveState();
+          populateCityDropdown();
+          updateTimesAndCountdown();
+          renderPlanner();
+        },
+        () => {
+          statusEl.textContent = "Konum izni alınamadı; şehrinizi listeden seçebilirsiniz.";
+        },
+        { timeout: 8000 }
+      );
+    });
+
+    // Ezan Controls
+    document.getElementById("ezan-toggle-btn").addEventListener("click", () => {
+      state.ezanEnabled = !state.ezanEnabled;
+      if (!state.ezanEnabled) stopEzan();
+      saveState();
+      renderEzanControls();
+    });
+
+    document.getElementById("ezan-mode-select").addEventListener("change", (e) => {
+      state.ezanMode = e.target.value;
+      saveState();
+      renderEzanControls();
+    });
+
+    document.getElementById("ezan-file-input").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+      customAudioUrl = URL.createObjectURL(file);
+      document.getElementById("ezan-file-name").textContent = file.name.slice(0, 18);
+    });
+
+    document.getElementById("ezan-test-btn").addEventListener("click", () => {
+      playEzan("Vakit Sesi", true);
+    });
+
+    document.getElementById("ezan-stop-banner-btn").addEventListener("click", stopEzan);
+
+    // Date & Planner Controls
+    document.getElementById("date-prev").addEventListener("click", () => {
+      state.dayOffset -= 1;
+      state.variation = 0;
+      state.duaOffsets = {};
+      updateTimesAndCountdown();
+      renderPlanner();
+    });
+
+    document.getElementById("date-today").addEventListener("click", () => {
+      state.dayOffset = 0;
+      state.variation = 0;
+      state.duaOffsets = {};
+      updateTimesAndCountdown();
+      renderPlanner();
+    });
+
+    document.getElementById("date-next").addEventListener("click", () => {
+      state.dayOffset += 1;
+      state.variation = 0;
+      state.duaOffsets = {};
+      updateTimesAndCountdown();
+      renderPlanner();
+    });
+
+    document.getElementById("shuffle-plan-btn").addEventListener("click", () => {
+      state.variation += 1;
+      renderPlanner();
+    });
+
+    document.getElementById("source-memorized").addEventListener("click", () => {
+      state.preferMemorized = true;
+      saveState();
+      renderPlanner();
+    });
+
+    document.getElementById("source-all").addEventListener("click", () => {
+      state.preferMemorized = false;
+      saveState();
+      renderPlanner();
+    });
+
+    document.getElementById("quick-memorize-btn").addEventListener("click", openMemorizeModal);
+    document.getElementById("close-memorize-modal-btn").addEventListener("click", closeMemorizeModal);
+    document.getElementById("memorize-modal").addEventListener("click", (e) => {
+      if (e.target.id === "memorize-modal") closeMemorizeModal();
+    });
+
+    document.getElementById("scope-full").addEventListener("click", () => {
+      state.plannerScope = "full";
+      saveState();
+      renderPlanner();
+    });
+
+    document.getElementById("scope-farz").addEventListener("click", () => {
+      state.plannerScope = "farz";
+      saveState();
+      renderPlanner();
+    });
+
+    document.getElementById("rules-toggle-btn").addEventListener("click", () => {
+      state.showRules = !state.showRules;
+      renderPlanner();
+    });
+
+    // Fatiha Modal
+    document.getElementById("open-fatiha-sidebar-btn").addEventListener("click", openFatihaModal);
+    document.getElementById("close-fatiha-btn").addEventListener("click", closeFatihaModal);
+    document.getElementById("fatiha-modal").addEventListener("click", (e) => {
+      if (e.target.id === "fatiha-modal") closeFatihaModal();
+    });
+
+    // Surah Reader Controls
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderList();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        renderFilters();
+        renderList();
+      });
+    });
+
+    document.getElementById("mobile-back-btn").addEventListener("click", () => {
+      state.mobileView = "list";
+      syncResponsivePanels();
+    });
+
+    document.getElementById("memorize-btn").addEventListener("click", () => {
+      if (state.memorized.has(state.selectedNo)) state.memorized.delete(state.selectedNo);
+      else state.memorized.add(state.selectedNo);
+      saveState();
+      renderProgress();
+      renderList();
+      renderDetail();
+      renderPlanner();
+    });
+
+    document.getElementById("mode-read").addEventListener("click", () => {
+      state.mode = "read";
+      renderStudyVisibility();
+    });
+
+    document.getElementById("mode-study").addEventListener("click", () => {
+      state.mode = "study";
+      state.revealedReading = false;
+      state.revealedMeaning = false;
+      renderStudyVisibility();
+    });
+
+    document.getElementById("reveal-all-btn").addEventListener("click", () => {
+      state.revealedReading = true;
+      state.revealedMeaning = true;
+      renderStudyVisibility();
+    });
+
+    document.getElementById("reading-mask").addEventListener("click", () => {
+      state.revealedReading = true;
+      renderStudyVisibility();
+    });
+
+    document.getElementById("toggle-reading-btn").addEventListener("click", () => {
+      state.revealedReading = !state.revealedReading;
+      renderStudyVisibility();
+    });
+
+    document.getElementById("meaning-mask").addEventListener("click", () => {
+      state.revealedMeaning = true;
+      renderStudyVisibility();
+    });
+
+    document.getElementById("toggle-meaning-btn").addEventListener("click", () => {
+      state.revealedMeaning = !state.revealedMeaning;
+      renderStudyVisibility();
+    });
+
+    document.getElementById("font-dec").addEventListener("click", () => {
+      if (state.fontStep > -1) {
+        state.fontStep -= 1;
+        saveState();
+        applyFontSize();
+      }
+    });
+
+    document.getElementById("font-inc").addEventListener("click", () => {
+      if (state.fontStep < 3) {
+        state.fontStep += 1;
+        saveState();
+        applyFontSize();
+      }
+    });
+
+    document.getElementById("prev-btn").addEventListener("click", () => {
+      const idx = SURAHS.findIndex((s) => s.no === state.selectedNo);
+      if (idx > 0) selectSurah(SURAHS[idx - 1].no, true);
+    });
+
+    document.getElementById("next-btn").addEventListener("click", () => {
+      const idx = SURAHS.findIndex((s) => s.no === state.selectedNo);
+      if (idx >= 0 && idx < SURAHS.length - 1) selectSurah(SURAHS[idx + 1].no, true);
+    });
+
+    // Cover Screen Controls
+    function openCoverScreen() {
+      document.getElementById("cover-screen").classList.remove("cover-hidden");
+    }
+    function closeCoverScreen() {
+      document.getElementById("cover-screen").classList.add("cover-hidden");
+    }
+    document.getElementById("enter-app-btn").addEventListener("click", closeCoverScreen);
+    document.getElementById("open-cover-btn").addEventListener("click", openCoverScreen);
+    document.getElementById("banner-cover-btn").addEventListener("click", openCoverScreen);
+
+    document.addEventListener("keydown", (e) => {
+      const coverEl = document.getElementById("cover-screen");
+      const isCoverOpen = coverEl && !coverEl.classList.contains("cover-hidden");
+      if (isCoverOpen) {
+        if (e.key === "Enter" || e.key === "Escape" || e.key === " ") {
+          e.preventDefault();
+          closeCoverScreen();
+        }
+        return;
+      }
+      if (e.key === "Escape") {
+        closeFatihaModal();
+        closeMemorizeModal();
+        return;
+      }
+      if (state.activeTab !== "surahs") return;
+      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+      const idx = SURAHS.findIndex((s) => s.no === state.selectedNo);
+      if (e.key === "ArrowLeft" && idx > 0) selectSurah(SURAHS[idx - 1].no, false);
+      else if (e.key === "ArrowRight" && idx < SURAHS.length - 1) selectSurah(SURAHS[idx + 1].no, false);
+    });
+
+    window.addEventListener("resize", syncResponsivePanels);
+
+    // Initial Render & Live 1-second Clock
+    populateCityDropdown();
+    renderEzanControls();
+    renderProgress();
+    renderFilters();
+    renderList();
+    renderDetail();
+    renderDuasTab();
+    updateTimesAndCountdown();
+    renderPlanner();
+    renderTabs();
+    setInterval(updateTimesAndCountdown, 1000);
+
+    // ==================== PWA SERVICE WORKER & UPDATE PROMPT ====================
+    (function initPWA() {
+      if (!("serviceWorker" in navigator)) return;
+
+      const banner = document.getElementById("pwa-update-banner");
+      const refreshBtn = document.getElementById("pwa-update-refresh");
+      const dismissBtn = document.getElementById("pwa-update-dismiss");
+      let waitingWorker = null;
+      let refreshing = false;
+
+      function showUpdatePrompt(worker) {
+        if (!worker || !banner) return;
+        waitingWorker = worker;
+        banner.classList.remove("hidden");
+      }
+
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", () => {
+          if (!waitingWorker) return;
+          refreshBtn.disabled = true;
+          refreshBtn.textContent = "Yükleniyor...";
+          waitingWorker.postMessage({ type: "SKIP_WAITING" });
+        });
+      }
+
+      if (dismissBtn) {
+        dismissBtn.addEventListener("click", () => {
+          if (banner) banner.classList.add("hidden");
+        });
+      }
+
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
+
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("./sw.js", { scope: "./" })
+          .then((reg) => {
+            if (reg.waiting && navigator.serviceWorker.controller) {
+              showUpdatePrompt(reg.waiting);
+            }
+
+            reg.addEventListener("updatefound", () => {
+              const newWorker = reg.installing;
+              if (!newWorker) return;
+              newWorker.addEventListener("statechange", () => {
+                if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+                  showUpdatePrompt(newWorker);
+                }
+              });
+            });
+
+            document.addEventListener("visibilitychange", () => {
+              if (document.visibilityState === "visible") {
+                reg.update().catch(() => {});
+              }
+            });
+          })
+          .catch(() => {});
+      });
+    })();
+  </script>
+</body>
+</html>
