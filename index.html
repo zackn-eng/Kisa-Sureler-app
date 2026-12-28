@@ -95,10 +95,30 @@
     #view-planner > div.rounded-2xl,
     #view-duas article,
     #view-duas > div.rounded-2xl,
+    #view-qibla article,
+    #view-qibla > div.rounded-2xl,
     #detail-panel section.rounded-2xl {
       background-color: color-mix(in srgb, var(--card) 86%, transparent);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
+    }
+    #qibla-compass-frame {
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    #qibla-compass-frame.qibla-aligned {
+      border-color: var(--success) !important;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 24%, transparent), 0 12px 30px -8px color-mix(in srgb, var(--success) 35%, transparent);
+      background-color: color-mix(in srgb, var(--success) 10%, var(--background));
+    }
+    #qibla-dial-svg {
+      transition: transform 140ms linear;
+      will-change: transform;
+    }
+    #qibla-compass-frame.qibla-aligned .qibla-accent-stroke {
+      stroke: var(--success);
+    }
+    #qibla-compass-frame.qibla-aligned .qibla-accent-fill {
+      fill: var(--success);
     }
     #sidebar-panel {
       background-color: color-mix(in srgb, var(--sidebar) 88%, transparent);
@@ -170,7 +190,7 @@
       </div>
 
       <!-- Primary Tabs -->
-      <nav class="inline-flex items-center p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs shrink-0 overflow-x-auto" role="tablist" aria-label="Ana sekmeler">
+      <nav class="inline-flex items-center p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs shrink-0 overflow-x-auto max-w-full" role="tablist" aria-label="Ana sekmeler">
         <button id="tab-planner" type="button" role="tab" aria-selected="true" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors">
           Günlük Namaz
         </button>
@@ -179,6 +199,9 @@
         </button>
         <button id="tab-duas" type="button" role="tab" aria-selected="false" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors">
           Makbul Dualar
+        </button>
+        <button id="tab-qibla" type="button" role="tab" aria-selected="false" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors">
+          Kıble
         </button>
       </nav>
     </div>
@@ -496,6 +519,144 @@
     <div id="duas-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
   </section>
 
+  <!-- ==================== VIEW 4: KIBLE PUSULASI ==================== -->
+  <section id="view-qibla" class="hidden flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+    <!-- Location & GPS Refresh Card -->
+    <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Çevrimdışı Kıble Pusulası</p>
+          <h2 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)] mt-0.5">Kıble Yönü &amp; Mesafe</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)]">
+            <span id="qibla-location-name" class="font-medium">İstanbul</span>
+            <span class="text-[var(--muted-foreground)]">·</span>
+            <span id="qibla-coords-text" class="text-[var(--muted-foreground)] tabular-nums">41.01°K, 28.98°D</span>
+          </div>
+
+          <button id="qibla-geo-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="qibla-geo-btn-label">Konumu Güncelle</span>
+          </button>
+        </div>
+      </div>
+
+      <p id="qibla-geo-status" class="hidden text-xs text-[var(--muted-foreground)]"></p>
+    </div>
+
+    <!-- Main Compass Dial & Readouts Card -->
+    <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <!-- Compass Dial Column -->
+        <div class="md:col-span-7 flex flex-col items-center gap-4">
+          <!-- Live Alignment Status Pill -->
+          <div id="qibla-align-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] transition-colors">
+            <span id="qibla-align-dot" class="w-2 h-2 rounded-full bg-[var(--primary)]"></span>
+            <span id="qibla-align-text">Statik Mod · Kuzey (K) Sabit</span>
+          </div>
+
+          <!-- Compass Circular Frame with Fixed Top Pointer -->
+          <div class="relative pt-3">
+            <!-- Fixed Top Lubber Pointer (Phone Heading) -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center pointer-events-none" aria-hidden="true">
+              <svg id="qibla-lubber-svg" class="w-5 h-5" viewBox="0 0 20 20">
+                <polygon class="qibla-accent-fill" points="10,17 4,5 16,5" fill="var(--primary)" />
+              </svg>
+            </div>
+
+            <div id="qibla-compass-frame" class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-[var(--background)] border-2 border-[var(--border)] shadow-inner flex items-center justify-center p-2">
+              <svg id="qibla-dial-svg" viewBox="0 0 320 320" class="w-full h-full select-none" role="img" aria-label="Kıble pusulası kadranı">
+                <!-- Outer & Inner Subtle Dial Rings -->
+                <circle cx="160" cy="160" r="146" fill="none" stroke="var(--border)" stroke-width="1.5" class="qibla-accent-stroke" />
+                <circle cx="160" cy="160" r="108" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4" opacity="0.7" />
+                <circle cx="160" cy="160" r="64" fill="none" stroke="var(--border)" stroke-width="1" opacity="0.45" />
+
+                <!-- Degree Ticks (populated once via JS) -->
+                <g id="qibla-dial-ticks"></g>
+
+                <!-- Cardinal Markers (K = Kuzey highlighted, D/G/B subtle) -->
+                <g font-family="system-ui, -apple-system, sans-serif" text-anchor="middle" dominant-baseline="central">
+                  <circle cx="160" cy="36" r="14" fill="var(--secondary)" stroke="var(--border)" stroke-width="1" />
+                  <text x="160" y="36.5" font-size="14" font-weight="700" fill="var(--foreground)">K</text>
+                  <text x="284" y="160.5" font-size="12" font-weight="600" fill="var(--muted-foreground)">D</text>
+                  <text x="160" y="284.5" font-size="12" font-weight="600" fill="var(--muted-foreground)">G</text>
+                  <text x="36" y="160.5" font-size="12" font-weight="600" fill="var(--muted-foreground)">B</text>
+                </g>
+
+                <!-- Qibla Bearing Arrow + Subtle Kaaba Marker (rotated to exact bearing from North) -->
+                <g id="qibla-arrow-group" transform="rotate(152 160 160)">
+                  <!-- Opposite tail line -->
+                  <line x1="160" y1="160" x2="160" y2="214" stroke="var(--muted-foreground)" stroke-width="2" stroke-linecap="round" opacity="0.35" />
+                  <!-- Main Qibla needle shaft -->
+                  <line x1="160" y1="160" x2="160" y2="70" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" class="qibla-accent-stroke" />
+                  <!-- Arrowhead -->
+                  <polygon points="160,54 150,76 160,71 170,76" fill="var(--primary)" class="qibla-accent-fill" />
+
+                  <!-- Subtle Kaaba Marker at Tip -->
+                  <g transform="translate(160, 38)">
+                    <circle cx="0" cy="0" r="14" fill="var(--card)" stroke="var(--primary)" stroke-width="2" class="qibla-accent-stroke" />
+                    <!-- Geometric Kaaba Cube with Gold Kiswah Band -->
+                    <rect x="-7.5" y="-7.5" width="15" height="15" rx="2" fill="#1b1814" stroke="#d9a45b" stroke-width="0.9" />
+                    <rect x="-7" y="-4" width="14" height="2.4" fill="#d9a45b" />
+                    <rect x="1.5" y="1" width="3" height="5" rx="0.5" fill="#d9a45b" opacity="0.85" />
+                  </g>
+                </g>
+
+                <!-- Center Pivot Cap -->
+                <circle cx="160" cy="160" r="8" fill="var(--card)" stroke="var(--primary)" stroke-width="2.5" class="qibla-accent-stroke" />
+                <circle cx="160" cy="160" r="3" fill="var(--primary)" class="qibla-accent-fill" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Start / Stop Live Compass Button -->
+          <div class="flex flex-col items-center gap-2 w-full">
+            <button id="qibla-compass-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity shadow-sm">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              <span id="qibla-compass-btn-label">Pusulayı Başlat</span>
+            </button>
+            <p id="qibla-sensor-status" class="text-xs text-[var(--muted-foreground)] text-center max-w-md leading-relaxed">
+              Canlı pusula için yukarıdaki düğmeye dokunun. Sensör bulunmayan cihazlarda kadran Kuzey'den (K) Kıble açısını statik gösterir.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bearing, Distance & Heading Readouts Column -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-4 space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Kıble Açısı (Kuzeyden)</p>
+            <p id="qibla-bearing-display" class="text-2xl font-semibold tracking-tight text-[var(--foreground)] tabular-nums">--°</p>
+            <p id="qibla-bearing-exact" class="text-xs text-[var(--muted-foreground)] tabular-nums">Kuzeyden saat yönünde</p>
+          </div>
+
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-4 space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Kâbe'ye Mesafe</p>
+            <p id="qibla-distance-display" class="text-2xl font-semibold tracking-tight text-[var(--foreground)] tabular-nums">-- km</p>
+            <p class="text-xs text-[var(--muted-foreground)] tabular-nums">Kâbe-i Muazzama (21.4225°K, 39.8262°D)</p>
+          </div>
+
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-4 space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Cihaz Yönü &amp; Hizalama</p>
+            <p id="qibla-heading-display" class="text-base font-semibold text-[var(--foreground)] tabular-nums">Statik (Pusula kapalı)</p>
+            <p id="qibla-heading-hint" class="text-xs text-[var(--muted-foreground)]">±5° içine girdiğinizde kadran yeşil yanar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calibration & Magnetic Drift Guidance Card -->
+    <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 text-xs text-[var(--muted-foreground)] space-y-2 leading-relaxed">
+      <p class="font-semibold text-[var(--foreground)]">Kalibrasyon ve Doğruluk Notu</p>
+      <ul class="list-disc pl-4 space-y-1">
+        <li><strong>8 Çizme Kalibrasyonu:</strong> Pusulayı başlattıktan sonra cihazınızı havada birkaç kez <strong>8 rakamı (∞)</strong> çizecek şekilde yavaşça hareket ettirerek manyetometreyi kalibre edin.</li>
+        <li><strong>Manyetik Sapma Uyarısı:</strong> Mıknatıslı kılıflar, araç içi tutucular, hoparlörler ve kapalı alanlardaki metal/betonarme yapılar pusula sensöründe sapmaya yol açabilir; cihazı yere paralel ve metal yüzeylerden uzak tutun.</li>
+        <li><strong>Sensörsüz / Masaüstü Cihazlar:</strong> Manyetometre bulunmayan cihazlarda kadran <strong>Kuzey (K)</strong> yukarıda sabit kalır ve Kâbe oku kuzeye göre Kıble açısını çevrimdışı olarak gösterir.</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ==================== MODAL: FÂTİHA SURESİ ==================== -->
   <div id="fatiha-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="fatiha-modal-title">
     <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4 shadow-xl">
@@ -545,7 +706,7 @@
     id="pwa-update-banner"
     role="status"
     aria-live="polite"
-    class="hidden fixed bottom-4 inset-x-4 sm:left-auto sm:right-5 sm:max-w-sm z-40 rounded-2xl glass-surface border border-[var(--border)] p-3.5 shadow-xl flex items-center justify-between gap-3"
+    class="hidden fixed bottom-4 inset-x-4 sm:left-auto sm:right-5 sm:max-w-sm z-[60] rounded-2xl glass-surface border border-[var(--border)] p-3.5 shadow-xl flex items-center justify-between gap-3"
   >
     <div class="min-w-0">
       <p class="text-xs font-semibold text-[var(--foreground)]">Güncelleme mevcut</p>
@@ -1481,7 +1642,8 @@
       const tabs = [
         { id: "tab-planner", key: "planner", view: "view-planner" },
         { id: "tab-surahs", key: "surahs", view: "view-surahs" },
-        { id: "tab-duas", key: "duas", view: "view-duas" }
+        { id: "tab-duas", key: "duas", view: "view-duas" },
+        { id: "tab-qibla", key: "qibla", view: "view-qibla" }
       ];
 
       tabs.forEach(({ id, key, view }) => {
@@ -1501,6 +1663,9 @@
 
       document.getElementById("return-planner-btn").classList.toggle("hidden", !state.cameFromPlanner);
       if (state.activeTab === "surahs") syncResponsivePanels();
+      if (state.activeTab !== "qibla" && typeof stopQiblaCompass === "function" && qiblaCompass.active) {
+        stopQiblaCompass();
+      }
     }
 
     function openSurahFromPlanner(no) {
@@ -2007,6 +2172,316 @@
       document.getElementById("detail-scroll").scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    // ==================== OFFLINE QIBLA COMPASS (SPHERICAL TRIGONOMETRY) ====================
+    const KAABA_LAT = 21.4225;
+    const KAABA_LNG = 39.8262;
+
+    const qiblaCompass = {
+      active: false,
+      hasAbsolute: false,
+      hasReading: false,
+      heading: null,
+      continuousAngle: 0,
+      wasAligned: false,
+      fallbackTimer: null,
+      bearing: 0,
+      distanceKm: 0
+    };
+
+    function computeQibla(lat, lng) {
+      const phi1 = lat * D2R;
+      const phi2 = KAABA_LAT * D2R;
+      const dLat = (KAABA_LAT - lat) * D2R;
+      const dLng = (KAABA_LNG - lng) * D2R;
+
+      // Forward great-circle azimuth clockwise from true North [0, 360)
+      const y = Math.sin(dLng) * Math.cos(phi2);
+      const x = Math.cos(phi1) * Math.sin(phi2) - Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLng);
+      const bearing = fixAngle(Math.atan2(y, x) * R2D);
+
+      // Haversine great-circle distance (mean Earth radius = 6371 km)
+      const sinDLat = Math.sin(dLat / 2);
+      const sinDLng = Math.sin(dLng / 2);
+      const a = sinDLat * sinDLat + Math.cos(phi1) * Math.cos(phi2) * sinDLng * sinDLng;
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
+      const distanceKm = 6371 * c;
+
+      return { bearing, distanceKm };
+    }
+
+    function getTurkishCardinal(deg) {
+      const dirs = ["Kuzey", "Kuzeydoğu", "Doğu", "Güneydoğu", "Güney", "Güneybatı", "Batı", "Kuzeybatı"];
+      return dirs[Math.round(fixAngle(deg) / 45) % 8];
+    }
+
+    function formatCoordLabel(lat, lng) {
+      const ns = lat >= 0 ? "K" : "G";
+      const ew = lng >= 0 ? "D" : "B";
+      return `${Math.abs(lat).toFixed(2)}°${ns}, ${Math.abs(lng).toFixed(2)}°${ew}`;
+    }
+
+    function initQiblaDialTicks() {
+      const ticksGroup = document.getElementById("qibla-dial-ticks");
+      if (!ticksGroup || ticksGroup.childNodes.length > 0) return;
+      const svgNS = "http://www.w3.org/2000/svg";
+      for (let deg = 0; deg < 360; deg += 5) {
+        const isCardinal = deg % 90 === 0;
+        const isMajor = deg % 30 === 0;
+        const isMid = deg % 15 === 0;
+        const outerR = 146;
+        const innerR = isCardinal ? 132 : isMajor ? 135 : isMid ? 138 : 141;
+        const rad = (deg - 90) * D2R;
+        const x1 = 160 + innerR * Math.cos(rad);
+        const y1 = 160 + innerR * Math.sin(rad);
+        const x2 = 160 + outerR * Math.cos(rad);
+        const y2 = 160 + outerR * Math.sin(rad);
+
+        const line = document.createElementNS(svgNS, "line");
+        line.setAttribute("x1", x1.toFixed(1));
+        line.setAttribute("y1", y1.toFixed(1));
+        line.setAttribute("x2", x2.toFixed(1));
+        line.setAttribute("y2", y2.toFixed(1));
+        line.setAttribute("stroke", isMajor ? "var(--foreground)" : "var(--border)");
+        line.setAttribute("stroke-width", isCardinal ? "2.2" : isMajor ? "1.6" : "1");
+        line.setAttribute("stroke-linecap", "round");
+        if (!isMajor) line.setAttribute("opacity", isMid ? "0.9" : "0.55");
+        ticksGroup.appendChild(line);
+      }
+    }
+
+    function setQiblaAlignedUI(aligned) {
+      const frame = document.getElementById("qibla-compass-frame");
+      const lubberPoly = document.querySelector("#qibla-lubber-svg polygon");
+      const alignPill = document.getElementById("qibla-align-pill");
+      const alignDot = document.getElementById("qibla-align-dot");
+      if (frame) frame.classList.toggle("qibla-aligned", aligned);
+      if (lubberPoly) lubberPoly.setAttribute("fill", aligned ? "var(--success)" : "var(--primary)");
+      if (alignPill) {
+        alignPill.className = aligned
+          ? "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--success)] text-[var(--primary-foreground)] border border-[var(--success)] transition-colors shadow-sm"
+          : "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] transition-colors";
+      }
+      if (alignDot) {
+        alignDot.className = aligned
+          ? "w-2 h-2 rounded-full bg-[var(--primary-foreground)]"
+          : "w-2 h-2 rounded-full bg-[var(--primary)]";
+      }
+    }
+
+    function renderQiblaTab() {
+      const { lat, lng, name } = state.location;
+      const { bearing, distanceKm } = computeQibla(lat, lng);
+      qiblaCompass.bearing = bearing;
+      qiblaCompass.distanceKm = distanceKm;
+
+      const roundedBearing = Math.round(bearing) % 360;
+      const cardinal = getTurkishCardinal(bearing);
+      const formattedDist = distanceKm < 1
+        ? `${Math.round(distanceKm * 1000)} m`
+        : `${Math.round(distanceKm).toLocaleString("tr-TR")} km`;
+
+      document.getElementById("qibla-location-name").textContent = name;
+      document.getElementById("qibla-coords-text").textContent = formatCoordLabel(lat, lng);
+      document.getElementById("qibla-bearing-display").textContent = `${roundedBearing}° ${cardinal}`;
+      document.getElementById("qibla-bearing-exact").textContent = `${bearing.toFixed(1)}° · Kuzeyden saat yönünde`;
+      document.getElementById("qibla-distance-display").textContent = formattedDist;
+
+      const arrowGroup = document.getElementById("qibla-arrow-group");
+      if (arrowGroup) {
+        arrowGroup.setAttribute("transform", `rotate(${bearing.toFixed(2)} 160 160)`);
+      }
+
+      if (qiblaCompass.active && qiblaCompass.heading !== null) {
+        updateQiblaLiveUI(qiblaCompass.heading);
+      } else {
+        const dialSvg = document.getElementById("qibla-dial-svg");
+        if (dialSvg) dialSvg.style.transform = "rotate(0deg)";
+        setQiblaAlignedUI(false);
+        document.getElementById("qibla-align-text").textContent = "Statik Mod · Kuzey (K) Sabit";
+        document.getElementById("qibla-heading-display").textContent = "Statik (Pusula kapalı)";
+        document.getElementById("qibla-heading-hint").textContent = "±5° içine girdiğinizde kadran yeşil yanar.";
+      }
+    }
+
+    function updateQiblaLiveUI(heading) {
+      const signedDiff = ((qiblaCompass.bearing - heading + 540) % 360) - 180;
+      const absDiff = Math.abs(signedDiff);
+      const isAligned = absDiff <= 5;
+
+      // Single short vibration when entering the ±5° alignment zone
+      if (isAligned && !qiblaCompass.wasAligned) {
+        qiblaCompass.wasAligned = true;
+        if (typeof navigator.vibrate === "function") {
+          try { navigator.vibrate(40); } catch {}
+        }
+      } else if (absDiff > 7) {
+        qiblaCompass.wasAligned = false;
+      }
+
+      setQiblaAlignedUI(isAligned);
+
+      const roundedHeading = Math.round(heading) % 360;
+      const headingCardinal = getTurkishCardinal(heading);
+      const roundedDiff = Math.round(absDiff);
+
+      const alignText = document.getElementById("qibla-align-text");
+      const headingDisplay = document.getElementById("qibla-heading-display");
+      const headingHint = document.getElementById("qibla-heading-hint");
+
+      if (isAligned) {
+        alignText.textContent = "Kıbleye Hizalandınız ✓";
+        headingDisplay.textContent = `${roundedHeading}° ${headingCardinal}`;
+        headingHint.textContent = `Kıble ile fark ${roundedDiff}° (±5° içinde).`;
+      } else if (signedDiff > 0) {
+        alignText.textContent = `Sağa dönün (${roundedDiff}°)`;
+        headingDisplay.textContent = `${roundedHeading}° ${headingCardinal}`;
+        headingHint.textContent = `Kıbleye hizalanmak için ${roundedDiff}° sağa dönün.`;
+      } else {
+        alignText.textContent = `Sola dönün (${roundedDiff}°)`;
+        headingDisplay.textContent = `${roundedHeading}° ${headingCardinal}`;
+        headingHint.textContent = `Kıbleye hizalanmak için ${roundedDiff}° sola dönün.`;
+      }
+    }
+
+    function extractCompassHeading(event) {
+      if (typeof event.webkitCompassHeading === "number" && !Number.isNaN(event.webkitCompassHeading)) {
+        return fixAngle(event.webkitCompassHeading);
+      }
+      if (typeof event.alpha === "number" && !Number.isNaN(event.alpha)) {
+        const screenAngle =
+          window.screen && window.screen.orientation && typeof window.screen.orientation.angle === "number"
+            ? window.screen.orientation.angle
+            : (typeof window.orientation === "number" ? window.orientation : 0);
+        return fixAngle(360 - event.alpha + screenAngle);
+      }
+      return null;
+    }
+
+    function handleCompassHeading(heading, source) {
+      if (!qiblaCompass.active) return;
+      if (qiblaCompass.fallbackTimer) {
+        clearTimeout(qiblaCompass.fallbackTimer);
+        qiblaCompass.fallbackTimer = null;
+      }
+
+      const targetRot = -heading;
+      if (!qiblaCompass.hasReading) {
+        qiblaCompass.continuousAngle = targetRot;
+        qiblaCompass.hasReading = true;
+      } else {
+        const delta = ((targetRot - qiblaCompass.continuousAngle + 540) % 360) - 180;
+        qiblaCompass.continuousAngle += delta;
+      }
+
+      qiblaCompass.heading = heading;
+      const dialSvg = document.getElementById("qibla-dial-svg");
+      if (dialSvg) {
+        dialSvg.style.transform = `rotate(${qiblaCompass.continuousAngle.toFixed(2)}deg)`;
+      }
+
+      const statusEl = document.getElementById("qibla-sensor-status");
+      if (statusEl) {
+        statusEl.textContent = source === "relative"
+          ? "Canlı pusula aktif (göreli sensör). Gerekirse cihazı 8 şeklinde hareket ettirerek kalibre edin."
+          : "Canlı pusula aktif. Cihazı yere paralel tutarak Kâbe işaretini üst oka hizalayın.";
+      }
+
+      updateQiblaLiveUI(heading);
+    }
+
+    function onOrientationAbsolute(event) {
+      const heading = extractCompassHeading(event);
+      if (heading === null) return;
+      qiblaCompass.hasAbsolute = true;
+      handleCompassHeading(heading, "absolute");
+    }
+
+    function onOrientationFallback(event) {
+      if (qiblaCompass.hasAbsolute) return;
+      const heading = extractCompassHeading(event);
+      if (heading === null) return;
+      const source = typeof event.webkitCompassHeading === "number"
+        ? "webkit"
+        : (event.absolute === true ? "absolute" : "relative");
+      handleCompassHeading(heading, source);
+    }
+
+    function stopQiblaCompass(customStatusMsg) {
+      qiblaCompass.active = false;
+      qiblaCompass.hasAbsolute = false;
+      qiblaCompass.hasReading = false;
+      qiblaCompass.heading = null;
+      qiblaCompass.continuousAngle = 0;
+      qiblaCompass.wasAligned = false;
+
+      if (qiblaCompass.fallbackTimer) {
+        clearTimeout(qiblaCompass.fallbackTimer);
+        qiblaCompass.fallbackTimer = null;
+      }
+
+      window.removeEventListener("deviceorientationabsolute", onOrientationAbsolute, true);
+      window.removeEventListener("deviceorientation", onOrientationFallback, true);
+
+      const btn = document.getElementById("qibla-compass-btn");
+      const label = document.getElementById("qibla-compass-btn-label");
+      if (label) label.textContent = "Pusulayı Başlat";
+      if (btn) {
+        btn.className = "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity shadow-sm";
+      }
+
+      const statusEl = document.getElementById("qibla-sensor-status");
+      if (statusEl && customStatusMsg) {
+        statusEl.textContent = customStatusMsg;
+      }
+
+      renderQiblaTab();
+    }
+
+    async function startQiblaCompass() {
+      const statusEl = document.getElementById("qibla-sensor-status");
+      if (typeof window.DeviceOrientationEvent === "undefined") {
+        stopQiblaCompass("Bu cihazda pusula sensörü (manyetometre) desteklenmiyor. Kadran Kuzey'den (K) statik Kıble açısını göstermektedir.");
+        return;
+      }
+
+      if (typeof window.DeviceOrientationEvent.requestPermission === "function") {
+        try {
+          const perm = await window.DeviceOrientationEvent.requestPermission();
+          if (perm !== "granted") {
+            stopQiblaCompass("Pusula sensörü izni verilmedi. Tarayıcı ayarlarından hareket/yön iznini açabilir veya Kuzey'e (K) göre statik açıyı kullanabilirsiniz.");
+            return;
+          }
+        } catch {
+          stopQiblaCompass("Pusula sensörü izni alınamadı. Statik modda Kuzey'e (K) göre Kıble açısını kullanabilirsiniz.");
+          return;
+        }
+      }
+
+      qiblaCompass.active = true;
+      qiblaCompass.hasAbsolute = false;
+      qiblaCompass.hasReading = false;
+      qiblaCompass.wasAligned = false;
+
+      const btn = document.getElementById("qibla-compass-btn");
+      const label = document.getElementById("qibla-compass-btn-label");
+      if (label) label.textContent = "Pusulayı Durdur";
+      if (btn) {
+        btn.className = "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors shadow-sm";
+      }
+      if (statusEl) statusEl.textContent = "Pusula sensörüne bağlanılıyor...";
+      document.getElementById("qibla-align-text").textContent = "Sensör bekleniyor...";
+
+      window.addEventListener("deviceorientationabsolute", onOrientationAbsolute, true);
+      window.addEventListener("deviceorientation", onOrientationFallback, true);
+
+      // Graceful fallback for desktops / devices without a magnetometer
+      qiblaCompass.fallbackTimer = setTimeout(() => {
+        if (qiblaCompass.active && !qiblaCompass.hasReading) {
+          stopQiblaCompass("Bu cihazda manyetometre (pusula sensörü) algılanmadı. Kadran Kuzey (K) yukarıda sabit olarak Kıble açısını göstermektedir.");
+        }
+      }, 1600);
+    }
+
     // ==================== EVENT BINDINGS ====================
     document.getElementById("tab-planner").addEventListener("click", () => {
       state.activeTab = "planner";
@@ -2031,6 +2506,49 @@
       renderDuasTab();
     });
 
+    document.getElementById("tab-qibla").addEventListener("click", () => {
+      state.activeTab = "qibla";
+      state.cameFromPlanner = false;
+      renderTabs();
+      renderQiblaTab();
+    });
+
+    document.getElementById("qibla-compass-btn").addEventListener("click", () => {
+      if (qiblaCompass.active) {
+        stopQiblaCompass("Pusula durduruldu. Kadran Kuzey'den (K) statik Kıble açısını göstermektedir.");
+      } else {
+        startQiblaCompass();
+      }
+    });
+
+    document.getElementById("qibla-geo-btn").addEventListener("click", () => {
+      const statusEl = document.getElementById("qibla-geo-status");
+      statusEl.classList.remove("hidden");
+      if (!navigator.geolocation) {
+        statusEl.textContent = "Tarayıcı konum desteklemiyor; Günlük Namaz sekmesinden şehir seçebilirsiniz.";
+        return;
+      }
+      statusEl.textContent = "GPS konumu güncelleniyor...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = Number(pos.coords.latitude.toFixed(4));
+          const lng = Number(pos.coords.longitude.toFixed(4));
+          const tz = -new Date().getTimezoneOffset() / 60;
+          state.location = { name: `Konumum (${lat.toFixed(2)}, ${lng.toFixed(2)})`, lat, lng, tz, isCustomGeo: true };
+          statusEl.textContent = "Konum güncellendi ve Kıble açısı yeniden hesaplandı.";
+          saveState();
+          populateCityDropdown();
+          updateTimesAndCountdown();
+          renderPlanner();
+          renderQiblaTab();
+        },
+        () => {
+          statusEl.textContent = "Konum izni alınamadı; mevcut kayıtlı konum kullanılıyor.";
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    });
+
     document.getElementById("return-planner-btn").addEventListener("click", () => {
       state.activeTab = "planner";
       state.cameFromPlanner = false;
@@ -2048,6 +2566,7 @@
         populateCityDropdown();
         updateTimesAndCountdown();
         renderPlanner();
+        renderQiblaTab();
       }
     });
 
@@ -2069,6 +2588,7 @@
           populateCityDropdown();
           updateTimesAndCountdown();
           renderPlanner();
+          renderQiblaTab();
         },
         () => {
           statusEl.textContent = "Konum izni alınamadı; şehrinizi listeden seçebilirsiniz.";
@@ -2313,6 +2833,8 @@
     renderList();
     renderDetail();
     renderDuasTab();
+    initQiblaDialTicks();
+    renderQiblaTab();
     updateTimesAndCountdown();
     renderPlanner();
     renderTabs();
