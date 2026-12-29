@@ -1346,122 +1346,124 @@
     // 53-TET Holdrian comma ratio for authentic Classical Turkish Makam intervals (1 comma = 2^(1/53))
     const commaFreq = (baseHz, commas) => baseHz * Math.pow(2, commas / 53);
 
-    // 5 Traditional Turkish Ezan Makam Mini-Taksim Phrases (8–12s, 53-TET Holdrian Commas)
-    // Each note: c = comma offset from karar, t = start sec, d = duration sec, v = velocity (0..1),
-    // glide = portamento sec from previous note (0 = fresh breath attack after pause)
+    // 5 Traditional Turkish Ezan Makam Ud Taksim Phrases (8–12s, 53-TET Holdrian Commas)
+    // Each event: c = comma offset from karar (-53 = open karar bass dem string), t = pluck time (s),
+    // ring = natural string decay duration (s), v = pluck velocity (0..1), bright = mızrap brightness
     const MAKAM_MOTIFS = {
-      // Sabah: Sabâ Makamı (~10.8s) — poignant, contemplative descending-returning phrase
-      // Emphasizing Sabâ's characteristic diminished 4th (Hicaz perdesi at 18 commas)
+      // Sabah: Sabâ Makamı (~10.6s) — poignant dawn Ud taksim emphasizing Sabâ's diminished 4th (18c)
       sabah: {
         baseHz: 293.66, // Dügâh (D4)
-        vibratoHz: 4.7,
-        filterHz: 1650,
-        droneGain: 0.05,
+        warmthHz: 2250,
         notes: [
-          { c: 13, t: 0.25, d: 1.15, v: 0.78, glide: 0.00 }, // Çargâh (gentle dawn entry)
-          { c: 18, t: 1.38, d: 1.45, v: 0.92, glide: 0.09 }, // Hicaz (Sabâ dim4 soul)
-          { c: 26, t: 2.80, d: 0.80, v: 0.86, glide: 0.08 }, // Acem
-          { c: 31, t: 3.58, d: 1.25, v: 0.96, glide: 0.08 }, // Gerdaniye peak
-          { c: 26, t: 4.80, d: 0.65, v: 0.80, glide: 0.07 }, // Acem
-          { c: 18, t: 5.42, d: 1.15, v: 0.88, glide: 0.09 }, // Hicaz linger
-          // Subtle breath pause (nefes arası) before poignant descent to karar
-          { c: 13, t: 6.95, d: 0.95, v: 0.80, glide: 0.00 }, // Çargâh (asma karar)
-          { c: 18, t: 7.88, d: 0.55, v: 0.76, glide: 0.07 }, // Brief poignant glance to dim4
-          { c: 13, t: 8.40, d: 0.55, v: 0.72, glide: 0.07 }, // Çargâh
-          { c: 8,  t: 8.92, d: 0.70, v: 0.68, glide: 0.08 }, // Segâh (microtonal 2nd)
-          { c: 0,  t: 9.58, d: 1.60, v: 0.74, glide: 0.11 }  // Dügâh karar
+          { c: -53, t: 0.05, ring: 3.4, v: 0.44, bright: 0.25 }, // Open Dügâh bass dem pluck
+          { c: 13,  t: 0.35, ring: 2.0, v: 0.72, bright: 0.42 }, // Çargâh entry
+          { c: 13,  t: 1.32, ring: 0.4, v: 0.48, bright: 0.38 }, // Subtle çarpma pickup
+          { c: 18,  t: 1.40, ring: 2.4, v: 0.90, bright: 0.48 }, // Hicaz (Sabâ dim4 soul)
+          { c: 26,  t: 2.65, ring: 1.8, v: 0.80, bright: 0.46 }, // Acem
+          { c: 31,  t: 3.40, ring: 2.2, v: 0.92, bright: 0.50 }, // Gerdaniye peak
+          { c: 26,  t: 4.55, ring: 1.4, v: 0.72, bright: 0.42 }, // Acem
+          { c: 18,  t: 5.15, ring: 2.2, v: 0.84, bright: 0.44 }, // Hicaz linger
+          // Breath pause as reverb blooms
+          { c: -53, t: 6.55, ring: 3.2, v: 0.40, bright: 0.24 }, // Soft dem re-pluck
+          { c: 13,  t: 6.75, ring: 1.9, v: 0.78, bright: 0.42 }, // Çargâh asma karar
+          { c: 18,  t: 7.75, ring: 1.2, v: 0.70, bright: 0.40 }, // Brief poignant dim4 glance
+          { c: 13,  t: 8.30, ring: 1.1, v: 0.66, bright: 0.38 }, // Çargâh
+          { c: 8,   t: 8.85, ring: 1.4, v: 0.68, bright: 0.36 }, // Segâh (microtonal 2nd)
+          { c: -53, t: 9.52, ring: 3.2, v: 0.46, bright: 0.24 }, // Final karar arpeggio bass
+          { c: 0,   t: 9.62, ring: 3.0, v: 0.82, bright: 0.36 }  // Dügâh karar resolution
         ]
       },
-      // Öğle: Uşşak Makamı (~10.4s) — calm, grounded ascending-descending seyir
-      // Highlighting the microtonally lowered 2nd (Segâh perdesi at 8 commas ≈ 181¢)
+      // Öğle: Uşşak Makamı (~10.4s) — calm, grounded midday Ud taksim with microtonal 2nd (8c)
       ogle: {
         baseHz: 293.66, // Dügâh (D4)
-        vibratoHz: 4.9,
-        filterHz: 1800,
-        droneGain: 0.055,
+        warmthHz: 2400,
         notes: [
-          { c: 0,  t: 0.25, d: 1.00, v: 0.76, glide: 0.00 }, // Dügâh
-          { c: 8,  t: 1.22, d: 0.85, v: 0.82, glide: 0.09 }, // Segâh (Uşşak 2nd)
-          { c: 13, t: 2.05, d: 0.75, v: 0.86, glide: 0.07 }, // Çargâh
-          { c: 22, t: 2.78, d: 1.45, v: 0.96, glide: 0.09 }, // Nevâ (güçlü hold)
-          // Natural breath pause on Nevâ
-          { c: 31, t: 4.55, d: 1.05, v: 0.92, glide: 0.00 }, // Hüseyni
-          { c: 35, t: 5.58, d: 0.75, v: 0.88, glide: 0.08 }, // Acem crest
-          { c: 31, t: 6.30, d: 0.55, v: 0.82, glide: 0.07 }, // Hüseyni
-          { c: 22, t: 6.82, d: 1.05, v: 0.86, glide: 0.09 }, // Nevâ
-          { c: 13, t: 7.85, d: 0.65, v: 0.78, glide: 0.08 }, // Çargâh
-          { c: 8,  t: 8.48, d: 0.80, v: 0.75, glide: 0.09 }, // Segâh linger
-          { c: 0,  t: 9.25, d: 1.50, v: 0.76, glide: 0.10 }  // Dügâh karar
+          { c: -53, t: 0.05, ring: 3.4, v: 0.44, bright: 0.26 }, // Open Dügâh dem
+          { c: 0,   t: 0.28, ring: 2.0, v: 0.76, bright: 0.42 }, // Dügâh
+          { c: 8,   t: 1.15, ring: 1.8, v: 0.80, bright: 0.44 }, // Segâh (Uşşak lowered 2nd)
+          { c: 13,  t: 1.95, ring: 1.6, v: 0.82, bright: 0.46 }, // Çargâh
+          { c: 13,  t: 2.62, ring: 0.4, v: 0.46, bright: 0.40 }, // Çarpma grace into Nevâ
+          { c: 22,  t: 2.70, ring: 2.5, v: 0.92, bright: 0.50 }, // Nevâ (güçlü)
+          // Breath pause
+          { c: -53, t: 4.30, ring: 3.0, v: 0.38, bright: 0.25 }, // Gentle dem support
+          { c: 31,  t: 4.48, ring: 2.0, v: 0.88, bright: 0.50 }, // Hüseyni
+          { c: 35,  t: 5.42, ring: 1.6, v: 0.84, bright: 0.48 }, // Acem crest
+          { c: 31,  t: 6.12, ring: 1.4, v: 0.76, bright: 0.44 }, // Hüseyni
+          { c: 22,  t: 6.72, ring: 1.9, v: 0.82, bright: 0.44 }, // Nevâ
+          { c: 13,  t: 7.70, ring: 1.4, v: 0.74, bright: 0.40 }, // Çargâh
+          { c: 8,   t: 8.35, ring: 1.6, v: 0.72, bright: 0.38 }, // Segâh linger
+          { c: -53, t: 9.18, ring: 3.2, v: 0.46, bright: 0.25 }, // Final karar arpeggio bass
+          { c: 0,   t: 9.28, ring: 3.0, v: 0.82, bright: 0.38 }  // Dügâh karar
         ]
       },
-      // İkindi: Rast Makamı (~11.0s) — bright, serene, noble ascending-resolving phrase
-      // Featuring Rast's luminous neutral 3rd (Segâh at 17 commas ≈ 385¢)
+      // İkindi: Rast Makamı (~10.9s) — bright, serene afternoon Ud taksim with neutral 3rd (17c)
       ikindi: {
         baseHz: 261.63, // Rast (C4)
-        vibratoHz: 5.0,
-        filterHz: 2050,
-        droneGain: 0.055,
+        warmthHz: 2600,
         notes: [
-          { c: 0,  t: 0.25, d: 1.05, v: 0.80, glide: 0.00 }, // Rast
-          { c: 9,  t: 1.28, d: 0.65, v: 0.84, glide: 0.08 }, // Dügâh
-          { c: 17, t: 1.90, d: 1.05, v: 0.90, glide: 0.08 }, // Segâh (bright Rast 3rd)
-          { c: 22, t: 2.92, d: 0.65, v: 0.88, glide: 0.07 }, // Çargâh
-          { c: 31, t: 3.55, d: 1.40, v: 0.98, glide: 0.09 }, // Nevâ (majestic güçlü)
-          // Serene breath pause
-          { c: 40, t: 5.30, d: 0.95, v: 0.94, glide: 0.00 }, // Hüseyni
-          { c: 48, t: 6.22, d: 0.85, v: 0.90, glide: 0.08 }, // Eviç luminous peak
-          { c: 40, t: 7.04, d: 0.55, v: 0.84, glide: 0.07 }, // Hüseyni
-          { c: 31, t: 7.56, d: 0.85, v: 0.86, glide: 0.08 }, // Nevâ
-          { c: 22, t: 8.38, d: 0.55, v: 0.80, glide: 0.07 }, // Çargâh
-          { c: 17, t: 8.90, d: 0.70, v: 0.80, glide: 0.08 }, // Segâh
-          { c: 9,  t: 9.58, d: 0.55, v: 0.74, glide: 0.07 }, // Dügâh
-          { c: 0,  t: 10.10, d: 1.45, v: 0.80, glide: 0.10 } // Rast karar
+          { c: -53, t: 0.05, ring: 3.5, v: 0.46, bright: 0.28 }, // Open Rast dem
+          { c: 0,   t: 0.26, ring: 2.1, v: 0.78, bright: 0.46 }, // Rast
+          { c: 9,   t: 1.12, ring: 1.5, v: 0.80, bright: 0.48 }, // Dügâh
+          { c: 17,  t: 1.78, ring: 2.0, v: 0.88, bright: 0.52 }, // Segâh (bright Rast 3rd)
+          { c: 22,  t: 2.74, ring: 1.4, v: 0.84, bright: 0.50 }, // Çargâh
+          { c: 31,  t: 3.38, ring: 2.5, v: 0.94, bright: 0.54 }, // Nevâ (majestic güçlü)
+          // Breath pause
+          { c: -53, t: 5.02, ring: 3.0, v: 0.40, bright: 0.26 }, // Open Rast dem
+          { c: 40,  t: 5.18, ring: 1.9, v: 0.90, bright: 0.52 }, // Hüseyni
+          { c: 48,  t: 6.08, ring: 1.8, v: 0.86, bright: 0.50 }, // Eviç luminous peak
+          { c: 40,  t: 6.90, ring: 1.3, v: 0.78, bright: 0.46 }, // Hüseyni
+          { c: 31,  t: 7.45, ring: 1.7, v: 0.82, bright: 0.46 }, // Nevâ
+          { c: 22,  t: 8.28, ring: 1.3, v: 0.76, bright: 0.44 }, // Çargâh
+          { c: 17,  t: 8.82, ring: 1.5, v: 0.76, bright: 0.42 }, // Segâh
+          { c: 9,   t: 9.45, ring: 1.2, v: 0.70, bright: 0.40 }, // Dügâh
+          { c: -53, t: 9.95, ring: 3.2, v: 0.48, bright: 0.26 }, // Final karar arpeggio bass
+          { c: 0,   t: 10.05, ring: 3.0, v: 0.84, bright: 0.42 } // Rast karar
         ]
       },
-      // Akşam: Segâh Makamı (~9.4s) — warm, slightly brisker sunset motif
-      // Centered on microtonal Segâh root with graceful upper turns & lower Irak cadence
+      // Akşam: Segâh Makamı (~9.5s) — warm, slightly brisker sunset Ud motif with graceful turns
       aksam: {
         baseHz: 320.24, // Segâh (~E4 minus 1.5 commas)
-        vibratoHz: 5.3,
-        filterHz: 1950,
-        droneGain: 0.048,
+        warmthHz: 2500,
         notes: [
-          { c: 0,  t: 0.20, d: 0.85, v: 0.82, glide: 0.00 }, // Segâh karar
-          { c: 5,  t: 1.02, d: 0.55, v: 0.85, glide: 0.06 }, // Çargâh (5-comma bakiye)
-          { c: 14, t: 1.55, d: 1.10, v: 0.94, glide: 0.07 }, // Nevâ (Segâh güçlü)
-          { c: 22, t: 2.62, d: 0.55, v: 0.90, glide: 0.06 }, // Hüseyni
-          { c: 31, t: 3.15, d: 0.95, v: 0.96, glide: 0.07 }, // Eviç upper turn
-          { c: 22, t: 4.08, d: 0.50, v: 0.86, glide: 0.06 }, // Hüseyni
-          { c: 14, t: 4.56, d: 0.95, v: 0.88, glide: 0.07 }, // Nevâ rest
-          // Brief breath
-          { c: 22, t: 5.82, d: 0.50, v: 0.84, glide: 0.00 }, // Graceful upper return
-          { c: 14, t: 6.30, d: 0.65, v: 0.84, glide: 0.06 }, // Nevâ
-          { c: 5,  t: 6.92, d: 0.60, v: 0.80, glide: 0.07 }, // Çargâh
-          { c: 0,  t: 7.50, d: 0.55, v: 0.78, glide: 0.06 }, // Segâh
-          { c: -9, t: 8.02, d: 0.45, v: 0.70, glide: 0.07 }, // Irak (lower leading tone)
-          { c: 0,  t: 8.45, d: 1.35, v: 0.80, glide: 0.08 }  // Segâh karar
+          { c: -53, t: 0.05, ring: 3.0, v: 0.40, bright: 0.26 }, // Open Segâh dem
+          { c: 0,   t: 0.22, ring: 1.8, v: 0.80, bright: 0.46 }, // Segâh karar
+          { c: 5,   t: 0.96, ring: 1.3, v: 0.82, bright: 0.48 }, // Çargâh (5c bakiye)
+          { c: 14,  t: 1.48, ring: 2.0, v: 0.90, bright: 0.52 }, // Nevâ (Segâh güçlü)
+          { c: 22,  t: 2.48, ring: 1.2, v: 0.86, bright: 0.50 }, // Hüseyni
+          { c: 31,  t: 3.00, ring: 1.8, v: 0.92, bright: 0.52 }, // Eviç upper turn
+          { c: 22,  t: 3.92, ring: 1.2, v: 0.82, bright: 0.46 }, // Hüseyni
+          { c: 14,  t: 4.42, ring: 1.8, v: 0.84, bright: 0.46 }, // Nevâ rest
+          // Brief sunset breath
+          { c: 22,  t: 5.62, ring: 1.2, v: 0.80, bright: 0.46 }, // Graceful return
+          { c: 14,  t: 6.12, ring: 1.4, v: 0.80, bright: 0.44 }, // Nevâ
+          { c: 5,   t: 6.76, ring: 1.3, v: 0.76, bright: 0.42 }, // Çargâh
+          { c: 0,   t: 7.34, ring: 1.3, v: 0.76, bright: 0.42 }, // Segâh
+          { c: -9,  t: 7.90, ring: 1.0, v: 0.66, bright: 0.36 }, // Irak (lower leading tone)
+          { c: -53, t: 8.34, ring: 3.0, v: 0.42, bright: 0.26 }, // Final karar arpeggio bass
+          { c: 0,   t: 8.44, ring: 2.9, v: 0.82, bright: 0.40 }  // Segâh karar
         ]
       },
-      // Yatsı: Hicaz Makamı (~11.5s) — deep, atmospheric night taksim
-      // Highlighting the iconic 12-comma augmented 2nd (5 → 17 commas) and lingering cadence
+      // Yatsı: Hicaz Makamı (~11.3s) — deep, atmospheric night Ud taksim highlighting aug2 (5 → 17c)
       yatsi: {
-        baseHz: 261.63, // Deeper Mansur register (C4) for night atmosphere
-        vibratoHz: 4.6,
-        filterHz: 1550,
-        droneGain: 0.055,
+        baseHz: 261.63, // Deep Mansur register (C4)
+        warmthHz: 2150,
         notes: [
-          { c: 0,  t: 0.25, d: 1.15, v: 0.76, glide: 0.00 }, // Karar
-          { c: 5,  t: 1.38, d: 0.85, v: 0.82, glide: 0.09 }, // Dik Kürdî (5 commas)
-          { c: 17, t: 2.20, d: 1.40, v: 0.94, glide: 0.11 }, // Nim Hicaz (12-comma aug2 glide!)
-          { c: 22, t: 3.58, d: 1.35, v: 0.96, glide: 0.08 }, // Nevâ
-          // Deep contemplative breath
-          { c: 31, t: 5.30, d: 1.25, v: 0.94, glide: 0.00 }, // Hüseyni
-          { c: 35, t: 6.52, d: 0.70, v: 0.86, glide: 0.08 }, // Acem sigh
-          { c: 31, t: 7.20, d: 0.65, v: 0.84, glide: 0.08 }, // Hüseyni
-          { c: 22, t: 7.82, d: 0.85, v: 0.84, glide: 0.09 }, // Nevâ
-          { c: 17, t: 8.65, d: 0.90, v: 0.82, glide: 0.09 }, // Nim Hicaz
-          { c: 5,  t: 9.52, d: 0.85, v: 0.74, glide: 0.11 }, // Dik Kürdî (aug2 descent)
-          { c: 0,  t: 10.35, d: 1.75, v: 0.76, glide: 0.12 } // Lingering peaceful karar
+          { c: -53, t: 0.05, ring: 3.8, v: 0.46, bright: 0.24 }, // Deep open karar dem
+          { c: 0,   t: 0.32, ring: 2.2, v: 0.74, bright: 0.40 }, // Karar
+          { c: 5,   t: 1.35, ring: 1.8, v: 0.78, bright: 0.42 }, // Dik Kürdî (5c)
+          { c: 5,   t: 2.10, ring: 0.4, v: 0.44, bright: 0.38 }, // Subtle çarpma across aug2
+          { c: 17,  t: 2.18, ring: 2.5, v: 0.92, bright: 0.48 }, // Nim Hicaz (12-comma aug2!)
+          { c: 22,  t: 3.48, ring: 2.4, v: 0.94, bright: 0.48 }, // Nevâ
+          // Deep night breath
+          { c: -53, t: 5.05, ring: 3.5, v: 0.42, bright: 0.24 }, // Soft bass dem
+          { c: 31,  t: 5.25, ring: 2.2, v: 0.90, bright: 0.48 }, // Hüseyni
+          { c: 35,  t: 6.45, ring: 1.6, v: 0.82, bright: 0.44 }, // Acem sigh
+          { c: 31,  t: 7.12, ring: 1.4, v: 0.78, bright: 0.42 }, // Hüseyni
+          { c: 22,  t: 7.75, ring: 1.8, v: 0.80, bright: 0.42 }, // Nevâ
+          { c: 17,  t: 8.60, ring: 1.8, v: 0.78, bright: 0.40 }, // Nim Hicaz
+          { c: 5,   t: 9.48, ring: 1.6, v: 0.70, bright: 0.36 }, // Dik Kürdî (aug2 descent)
+          { c: -53, t: 10.22, ring: 3.6, v: 0.48, bright: 0.24 }, // Lingering karar bass
+          { c: 0,   t: 10.34, ring: 3.4, v: 0.80, bright: 0.36 }  // Peaceful night karar
         ]
       }
     };
@@ -1675,15 +1677,130 @@
       return buffer;
     }
 
-    // Procedural white noise buffer for delicate ney breath/air attacks
-    function createBreathNoiseBuffer(ctx, durationSec = 2.0) {
-      const length = Math.max(1, Math.floor(ctx.sampleRate * durationSec));
-      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < length; i++) {
-        data[i] = Math.random() * 2 - 1;
+    // Physical-modeled Karplus-Strong Turkish Ud string (fractional allpass delay for exact 53-TET commas)
+    const renderedMakamCache = {};
+
+    function addUdStringPluck(chL, chR, sr, freq, startSec, ringSec, vel, brightness, pan, seedOffset) {
+      const startIdx = Math.max(0, Math.floor(startSec * sr));
+      const nSamples = Math.min(chL.length - startIdx, Math.floor(ringSec * sr));
+      if (nSamples <= 16) return;
+
+      const period = sr / freq;
+      const N = Math.max(2, Math.floor(period - 0.5));
+      const frac = Math.max(0.02, Math.min(0.98, (period - 0.5) - N));
+      const apCoeff = (1 - frac) / (1 + frac);
+
+      const ring = new Float32Array(N);
+      let seed = (Math.floor(freq * 1000) + seedOffset * 7919) ^ 0x5bd1e995;
+      const rand = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return (seed / 0xffffffff) * 2 - 1;
+      };
+
+      // Warm wooden mızrap (plectrum) excitation: plucked triangle body + soft filtered brush
+      const pluckPos = 0.19 + (seedOffset % 3) * 0.025;
+      const initAlpha = 0.22 + brightness * 0.28;
+      let lpInit = 0;
+      let mean = 0;
+      for (let i = 0; i < N; i++) {
+        lpInit += initAlpha * (rand() - lpInit);
+        const phase = i / N;
+        const tri = phase < pluckPos ? (phase / pluckPos) : (1 - (phase - pluckPos) / (1 - pluckPos));
+        const val = (tri * 2 - 1) * 0.56 + lpInit * (0.48 + brightness * 0.26);
+        ring[i] = val;
+        mean += val;
       }
-      return buffer;
+      mean /= N;
+      for (let i = 0; i < N; i++) ring[i] -= mean;
+
+      // Natural frequency-dependent gut/nylon Ud string damping (bass rings longer, highs warm softly)
+      const isBass = freq < 190;
+      const damping = isBass
+        ? 0.9983
+        : Math.min(0.9974, Math.max(0.9935, 0.9969 - (freq - 220) * 0.0000038));
+
+      const panAngle = (pan + 1) * Math.PI * 0.25;
+      const gainL = Math.cos(panAngle) * vel;
+      const gainR = Math.sin(panAngle) * vel;
+
+      let idx = 0;
+      let prevLP = ring[N - 1];
+      let apPrevIn = 0;
+      let apPrevOut = 0;
+      const attackLen = Math.max(1, Math.floor(0.0045 * sr));
+      const fadeLen = Math.max(1, Math.floor(0.16 * sr));
+
+      for (let i = 0; i < nSamples; i++) {
+        const cur = ring[idx];
+        const lp = 0.5 * (cur + prevLP);
+        prevLP = cur;
+        const ap = apCoeff * (lp - apPrevOut) + apPrevIn;
+        apPrevIn = lp;
+        apPrevOut = ap;
+        ring[idx] = ap * damping;
+        idx = (idx + 1) % N;
+
+        let env = 1.0;
+        if (i < attackLen) env = i / attackLen;
+        else if (i > nSamples - fadeLen) env = (nSamples - i) / fadeLen;
+
+        const sample = cur * env;
+        const outIdx = startIdx + i;
+        chL[outIdx] += sample * gainL;
+        chR[outIdx] += sample * gainR;
+      }
+    }
+
+    function renderMakamUdBuffer(ctx, prayerId) {
+      const ep = getEzanPrayer(prayerId);
+      const cacheKey = `${ep.id}@${ctx.sampleRate}`;
+      if (renderedMakamCache[cacheKey]) return renderedMakamCache[cacheKey];
+
+      const motif = MAKAM_MOTIFS[ep.id] || MAKAM_MOTIFS.yatsi;
+      const sr = ctx.sampleRate;
+      let maxEnd = 0;
+      motif.notes.forEach((n) => {
+        if (n.t + n.ring > maxEnd) maxEnd = n.t + n.ring;
+      });
+      const totalSec = maxEnd + 0.25;
+      const length = Math.max(1, Math.floor(totalSec * sr));
+      const buffer = ctx.createBuffer(2, length, sr);
+      const chL = buffer.getChannelData(0);
+      const chR = buffer.getChannelData(1);
+
+      motif.notes.forEach((note, idx) => {
+        const freq = commaFreq(motif.baseHz, note.c);
+        const vel = typeof note.v === "number" ? note.v : 0.78;
+        const bright = typeof note.bright === "number" ? note.bright : 0.44;
+        if (note.c <= -50) {
+          // Single warm open bass karar string (dem)
+          addUdStringPluck(chL, chR, sr, freq, note.t, note.ring, vel * 0.72, bright, 0.0, idx * 3 + 1);
+        } else {
+          // Authentic Turkish Ud double-course pair (çift tel): subtle +1.6c shimmer & 6ms micro-strum
+          addUdStringPluck(chL, chR, sr, freq, note.t, note.ring, vel * 0.54, bright, -0.15, idx * 3 + 1);
+          addUdStringPluck(chL, chR, sr, freq * 1.00095, note.t + 0.006, note.ring * 0.96, vel * 0.38, bright * 0.9, 0.15, idx * 3 + 2);
+        }
+      });
+
+      // Gentle headroom normalization (zero clipping, balanced loudness across all 5 makams)
+      let peak = 0;
+      for (let i = 0; i < length; i++) {
+        const a = Math.abs(chL[i]);
+        const b = Math.abs(chR[i]);
+        if (a > peak) peak = a;
+        if (b > peak) peak = b;
+      }
+      if (peak > 0.001) {
+        const scale = Math.min(1.0, 0.72 / peak);
+        for (let i = 0; i < length; i++) {
+          chL[i] *= scale;
+          chR[i] *= scale;
+        }
+      }
+
+      const result = { buffer, duration: totalSec };
+      renderedMakamCache[cacheKey] = result;
+      return result;
     }
 
     function playMakamChime(prayerId, autoCloseBanner = true, sessionId = ezanPlaySessionId) {
@@ -1699,8 +1816,6 @@
 
       const ep = getEzanPrayer(prayerId);
       const motif = MAKAM_MOTIFS[ep.id] || MAKAM_MOTIFS.yatsi;
-      const notes = motif.notes;
-      if (!notes || notes.length === 0) return;
 
       activeAudioCtx = new AudioContextClass();
       const ctx = activeAudioCtx;
@@ -1708,261 +1823,76 @@
         ctx.resume().catch(() => {});
       }
 
-      const now = ctx.currentTime + 0.06;
-      const lastNote = notes[notes.length - 1];
-      const phraseEnd = lastNote.t + lastNote.d;
+      const { buffer, duration } = renderMakamUdBuffer(ctx, ep.id);
+      const now = ctx.currentTime + 0.04;
       const reverbDuration = 2.2;
-      const totalStopTime = now + phraseEnd + reverbDuration + 0.35;
 
       // Master output gain (used by stopEzan for smooth 150ms fade-out)
       const masterGain = ctx.createGain();
-      masterGain.gain.setValueAtTime(0.0001, now - 0.02);
-      masterGain.gain.linearRampToValueAtTime(0.95, now + 0.04);
+      masterGain.gain.setValueAtTime(0.0001, now - 0.01);
+      masterGain.gain.linearRampToValueAtTime(0.95, now + 0.02);
       masterGain.connect(ctx.destination);
       activeMasterGain = masterGain;
 
-      // Dry / Wet (~32% wet) Mosque Hall Reverb Bus
-      const mixBus = ctx.createGain();
+      // Wooden Ud Body Cavity Formant Resonators
+      const bodyHP = ctx.createBiquadFilter();
+      bodyHP.type = "highpass";
+      bodyHP.frequency.setValueAtTime(82, now);
+
+      const bodyAir = ctx.createBiquadFilter();
+      bodyAir.type = "peaking";
+      bodyAir.frequency.setValueAtTime(215, now);
+      bodyAir.Q.setValueAtTime(1.5, now);
+      bodyAir.gain.setValueAtTime(3.5, now);
+
+      const bodyWood = ctx.createBiquadFilter();
+      bodyWood.type = "peaking";
+      bodyWood.frequency.setValueAtTime(470, now);
+      bodyWood.Q.setValueAtTime(1.4, now);
+      bodyWood.gain.setValueAtTime(2.5, now);
+
+      const bodyClarity = ctx.createBiquadFilter();
+      bodyClarity.type = "peaking";
+      bodyClarity.frequency.setValueAtTime(1120, now);
+      bodyClarity.Q.setValueAtTime(1.8, now);
+      bodyClarity.gain.setValueAtTime(1.2, now);
+
+      const bodyLP = ctx.createBiquadFilter();
+      bodyLP.type = "lowpass";
+      bodyLP.frequency.setValueAtTime(motif.warmthHz || 2350, now);
+      bodyLP.Q.setValueAtTime(0.65, now);
+
+      // Dry / Wet (~34% wet) Warm Mosque Hall Reverb
       const dryGain = ctx.createGain();
       const wetGain = ctx.createGain();
-      dryGain.gain.setValueAtTime(0.68, now);
-      wetGain.gain.setValueAtTime(0.32, now);
+      dryGain.gain.setValueAtTime(0.66, now);
+      wetGain.gain.setValueAtTime(0.34, now);
 
       const convolver = ctx.createConvolver();
       convolver.buffer = createMosqueReverbIR(ctx, reverbDuration);
 
-      mixBus.connect(dryGain);
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+
+      src.connect(bodyHP);
+      bodyHP.connect(bodyAir);
+      bodyAir.connect(bodyWood);
+      bodyWood.connect(bodyClarity);
+      bodyClarity.connect(bodyLP);
+
+      bodyLP.connect(dryGain);
       dryGain.connect(masterGain);
-      mixBus.connect(convolver);
+
+      bodyLP.connect(convolver);
       convolver.connect(wetGain);
       wetGain.connect(masterGain);
 
-      // ---- 1. Warm Karar Drone ("Dem Sesi") ----
-      const droneLP = ctx.createBiquadFilter();
-      droneLP.type = "lowpass";
-      droneLP.frequency.setValueAtTime(520, now);
-      droneLP.Q.setValueAtTime(0.7, now);
-
-      const droneGain = ctx.createGain();
-      const dronePeak = motif.droneGain || 0.05;
-      droneGain.gain.setValueAtTime(0.0001, now);
-      droneGain.gain.linearRampToValueAtTime(dronePeak, now + 1.5);
-      droneGain.gain.setValueAtTime(dronePeak, now + Math.max(1.6, phraseEnd - 0.4));
-      droneGain.gain.exponentialRampToValueAtTime(0.0001, now + phraseEnd + 1.85);
-
-      const droneSub = ctx.createOscillator();
-      const droneSubGain = ctx.createGain();
-      droneSub.type = "sine";
-      droneSub.frequency.setValueAtTime(motif.baseHz / 2, now);
-      droneSubGain.gain.setValueAtTime(0.66, now);
-
-      const droneRoot = ctx.createOscillator();
-      const droneRootGain = ctx.createGain();
-      droneRoot.type = "triangle";
-      droneRoot.frequency.setValueAtTime(motif.baseHz, now);
-      droneRootGain.gain.setValueAtTime(0.26, now);
-
-      droneSub.connect(droneSubGain);
-      droneSubGain.connect(droneLP);
-      droneRoot.connect(droneRootGain);
-      droneRootGain.connect(droneLP);
-      droneLP.connect(droneGain);
-      droneGain.connect(mixBus);
-
-      droneSub.start(now);
-      droneRoot.start(now);
-      droneSub.stop(totalStopTime);
-      droneRoot.stop(totalStopTime);
-
-      // ---- 2. Expressive Ney-Inspired Monophonic Voice (Harmonics + Filter + Vibrato + Portamento) ----
-      const voiceLP = ctx.createBiquadFilter();
-      voiceLP.type = "lowpass";
-      const baseFilterHz = Math.min(2200, Math.max(1400, motif.filterHz || 1750));
-      voiceLP.frequency.setValueAtTime(baseFilterHz, now);
-      voiceLP.Q.setValueAtTime(0.85, now);
-
-      const voiceGain = ctx.createGain();
-      voiceGain.gain.setValueAtTime(0.0001, now);
-
-      const oscTri = ctx.createOscillator();
-      const oscSine = ctx.createOscillator();
-      const oscH2 = ctx.createOscillator();
-      const oscH3 = ctx.createOscillator();
-
-      oscTri.type = "triangle";
-      oscSine.type = "sine";
-      oscH2.type = "sine";
-      oscH3.type = "sine";
-
-      const gTri = ctx.createGain();
-      const gSine = ctx.createGain();
-      const gH2 = ctx.createGain();
-      const gH3 = ctx.createGain();
-
-      gTri.gain.setValueAtTime(0.54, now);
-      gSine.gain.setValueAtTime(0.36, now);
-      gH2.gain.setValueAtTime(0.14, now);
-      gH3.gain.setValueAtTime(0.045, now);
-
-      oscTri.connect(gTri);   gTri.connect(voiceLP);
-      oscSine.connect(gSine); gSine.connect(voiceLP);
-      oscH2.connect(gH2);     gH2.connect(voiceLP);
-      oscH3.connect(gH3);     gH3.connect(voiceLP);
-
-      voiceLP.connect(voiceGain);
-      voiceGain.connect(mixBus);
-
-      // Delayed-onset gentle vibrato (4.5–5.5 Hz) routed to cents detune on all harmonics
-      const lfo = ctx.createOscillator();
-      const lfoDepth = ctx.createGain();
-      lfo.type = "sine";
-      lfo.frequency.setValueAtTime(motif.vibratoHz || 4.9, now);
-      lfoDepth.gain.setValueAtTime(0, now);
-      lfo.connect(lfoDepth);
-      lfoDepth.connect(oscTri.detune);
-      lfoDepth.connect(oscSine.detune);
-      lfoDepth.connect(oscH2.detune);
-      lfoDepth.connect(oscH3.detune);
-
-      // ---- 3. Subtle Bandpass-Filtered Breath / Air Layer ----
-      const noiseSrc = ctx.createBufferSource();
-      noiseSrc.buffer = createBreathNoiseBuffer(ctx, 2.0);
-      noiseSrc.loop = true;
-
-      const breathHP = ctx.createBiquadFilter();
-      breathHP.type = "highpass";
-      breathHP.frequency.setValueAtTime(650, now);
-
-      const breathBP = ctx.createBiquadFilter();
-      breathBP.type = "bandpass";
-      breathBP.frequency.setValueAtTime(1650, now);
-      breathBP.Q.setValueAtTime(2.6, now);
-
-      const breathGain = ctx.createGain();
-      breathGain.gain.setValueAtTime(0.0001, now);
-
-      noiseSrc.connect(breathHP);
-      breathHP.connect(breathBP);
-      breathBP.connect(breathGain);
-      breathGain.connect(mixBus);
-
-      // Schedule microtonal pitches, portamento glides, envelopes, breath attacks & delayed vibrato
-      const initialF = commaFreq(motif.baseHz, notes[0].c);
-      oscTri.frequency.setValueAtTime(initialF, now);
-      oscSine.frequency.setValueAtTime(initialF, now);
-      oscH2.frequency.setValueAtTime(initialF * 2, now);
-      oscH3.frequency.setValueAtTime(initialF * 3, now);
-
-      let prevF = initialF;
-      for (let i = 0; i < notes.length; i++) {
-        const note = notes[i];
-        const nextNote = notes[i + 1] || null;
-        const f = commaFreq(motif.baseHz, note.c);
-        const startT = now + note.t;
-        const endT = startT + note.d;
-        const vel = typeof note.v === "number" ? note.v : 0.85;
-        const peakGain = 0.24 * vel;
-        const isFreshAttack = i === 0 || !note.glide || note.glide <= 0;
-        const isNextLegato = Boolean(nextNote && nextNote.glide > 0 && (nextNote.t - (note.t + note.d)) <= 0.08);
-
-        // Pitch + subtle portamento/glissando between connected notes
-        if (i > 0) {
-          if (!isFreshAttack) {
-            const glideStart = Math.max(now, startT - note.glide);
-            const glideEnd = startT + 0.02;
-            oscTri.frequency.setValueAtTime(prevF, glideStart);
-            oscSine.frequency.setValueAtTime(prevF, glideStart);
-            oscH2.frequency.setValueAtTime(prevF * 2, glideStart);
-            oscH3.frequency.setValueAtTime(prevF * 3, glideStart);
-
-            oscTri.frequency.exponentialRampToValueAtTime(f, glideEnd);
-            oscSine.frequency.exponentialRampToValueAtTime(f, glideEnd);
-            oscH2.frequency.exponentialRampToValueAtTime(f * 2, glideEnd);
-            oscH3.frequency.exponentialRampToValueAtTime(f * 3, glideEnd);
-          } else {
-            const preT = Math.max(now, startT - 0.025);
-            oscTri.frequency.setValueAtTime(f, preT);
-            oscSine.frequency.setValueAtTime(f, preT);
-            oscH2.frequency.setValueAtTime(f * 2, preT);
-            oscH3.frequency.setValueAtTime(f * 3, preT);
-          }
-        }
-
-        // Gentle filter expression tracking note brightness (within 1400–2200 Hz)
-        const targetFilterHz = Math.min(2200, Math.max(1400, baseFilterHz * (0.9 + 0.2 * vel)));
-        voiceLP.frequency.linearRampToValueAtTime(targetFilterHz, startT + 0.14);
-
-        // Smooth attack & release envelope (zero clicks)
-        if (isFreshAttack) {
-          const attackDur = Math.min(0.16, note.d * 0.28);
-          voiceGain.gain.setValueAtTime(0.0001, Math.max(now, startT - 0.008));
-          voiceGain.gain.linearRampToValueAtTime(peakGain, startT + attackDur);
-        } else {
-          voiceGain.gain.linearRampToValueAtTime(peakGain, startT + Math.min(0.12, note.d * 0.25));
-        }
-
-        if (isNextLegato) {
-          const nextGlideStart = now + nextNote.t - nextNote.glide;
-          const dipT = Math.max(startT + 0.18, nextGlideStart);
-          voiceGain.gain.linearRampToValueAtTime(peakGain * 0.80, dipT);
-        } else {
-          const releaseDur = Math.min(0.32, Math.max(0.14, note.d * 0.25));
-          const holdEnd = Math.max(startT + 0.16, endT - releaseDur);
-          voiceGain.gain.linearRampToValueAtTime(peakGain * 0.86, holdEnd);
-          voiceGain.gain.exponentialRampToValueAtTime(0.0001, endT);
-        }
-
-        const effectiveEndT = isNextLegato ? Math.min(endT, now + nextNote.t - 0.015) : endT;
-
-        // Bandpass-filtered breath/air attack coupled gently to note pitch
-        const breathCenter = Math.min(2500, Math.max(1150, f * 4.2));
-        breathBP.frequency.setValueAtTime(breathCenter, Math.max(now, startT - 0.01));
-        const breathPeak = (isFreshAttack ? 0.032 : 0.015) * vel;
-        const breathSustain = 0.0038 * vel;
-        const breathAttackEnd = Math.min(effectiveEndT - 0.04, startT + 0.075);
-        const breathDecayEnd = Math.min(effectiveEndT - 0.01, Math.max(breathAttackEnd + 0.03, startT + 0.28));
-        breathGain.gain.setValueAtTime(isFreshAttack ? 0.0001 : breathSustain, Math.max(now, startT - 0.008));
-        breathGain.gain.linearRampToValueAtTime(breathPeak, breathAttackEnd);
-        breathGain.gain.exponentialRampToValueAtTime(Math.max(0.0005, breathSustain), breathDecayEnd);
-        if (!isNextLegato) {
-          breathGain.gain.exponentialRampToValueAtTime(0.0001, effectiveEndT);
-        }
-
-        // Delayed-onset vibrato on sustained notes
-        lfoDepth.gain.setValueAtTime(0, startT);
-        if (note.d >= 0.72) {
-          const vibDelay = startT + Math.min(0.30, note.d * 0.28);
-          const vibPeakT = startT + Math.min(0.68, note.d * 0.58);
-          const vibDepthCents = note.d >= 1.25 ? 15 : 11.5;
-          const vibFadeT = Math.min(effectiveEndT - 0.04, Math.max(vibPeakT + 0.05, effectiveEndT - (isNextLegato ? 0.06 : 0.14)));
-          lfoDepth.gain.setValueAtTime(0, vibDelay);
-          lfoDepth.gain.linearRampToValueAtTime(vibDepthCents, vibPeakT);
-          lfoDepth.gain.setValueAtTime(vibDepthCents * 0.9, vibFadeT);
-          lfoDepth.gain.linearRampToValueAtTime(0, effectiveEndT);
-        }
-
-        prevF = f;
-      }
-
-      oscTri.start(now);
-      oscSine.start(now);
-      oscH2.start(now);
-      oscH3.start(now);
-      lfo.start(now);
-      noiseSrc.start(now);
-
-      const voiceStopT = now + phraseEnd + 0.18;
-      oscTri.stop(voiceStopT);
-      oscSine.stop(voiceStopT);
-      oscH2.stop(voiceStopT);
-      oscH3.stop(voiceStopT);
-      lfo.stop(voiceStopT);
-      noiseSrc.stop(voiceStopT);
+      src.start(now);
 
       if (autoCloseBanner) {
         ezanTimerIds.push(setTimeout(() => {
           if (sessionId === ezanPlaySessionId) stopEzan();
-        }, Math.round((phraseEnd + reverbDuration + 0.2) * 1000)));
+        }, Math.round((duration + reverbDuration * 0.75) * 1000)));
       }
     }
 
