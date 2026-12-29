@@ -214,8 +214,8 @@
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
         <span id="ezan-alert-text">Vakit girdi.</span>
       </div>
-      <button id="ezan-stop-banner-btn" type="button" class="px-3 py-1 rounded-md bg-[var(--background)] text-[var(--foreground)] font-medium hover:opacity-90">
-        Sesi Durdur
+      <button id="ezan-stop-banner-btn" type="button" class="px-3 py-1 rounded-md bg-[var(--background)] text-[var(--foreground)] font-semibold hover:opacity-90">
+        Ezanı Durdur
       </button>
     </div>
   </div>
@@ -258,33 +258,54 @@
       <div id="times-strip" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
 
       <!-- Ezan Settings Row -->
-      <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button id="ezan-toggle-btn" type="button" role="switch" aria-checked="false" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-            <span id="ezan-toggle-label">Vakit Girince Ezan: Kapalı</span>
-          </button>
-
-          <div id="ezan-options" class="hidden flex flex-wrap items-center gap-2">
-            <label for="ezan-mode-select" class="sr-only">Ezan sesi türü</label>
-            <select id="ezan-mode-select" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none">
-              <option value="chime">Hicaz Esintili Vakit Sesi (Yerleşik)</option>
-              <option value="speech">Sesli Ezan Okunuşu (Tarayıcı Sesi)</option>
-              <option value="custom">Kendi Ezan MP3 Dosyam</option>
-            </select>
-
-            <label id="ezan-file-label" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
-              <span id="ezan-file-name">MP3 Seç</span>
-              <input id="ezan-file-input" type="file" accept="audio/*" class="hidden" />
-            </label>
-
-            <button id="ezan-test-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
-              Test Et
+      <div class="pt-3 border-t border-[var(--border)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="ezan-toggle-btn" type="button" role="switch" aria-checked="false" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span id="ezan-toggle-label">Vakit Girince Ezan: Kapalı</span>
             </button>
+
+            <div id="ezan-options" class="hidden flex flex-wrap items-center gap-2">
+              <label for="ezan-mode-select" class="sr-only">Ezan sesi türü</label>
+              <select id="ezan-mode-select" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+                <option value="chime">5 Vakit Makamlı Vakit Sesi (Yerleşik)</option>
+                <option value="speech">Sesli Ezan Okunuşu (Tarayıcı Sesi)</option>
+                <option value="custom">5 Vakit Gerçek Ezan MP3 (Kendi Dosyalarım)</option>
+              </select>
+
+              <label for="ezan-test-prayer-select" class="sr-only">Test edilecek vakit</label>
+              <select id="ezan-test-prayer-select" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+                <option value="sabah">Sabah (Sabâ Makamı)</option>
+                <option value="ogle">Öğle (Uşşak Makamı)</option>
+                <option value="ikindi">İkindi (Rast Makamı)</option>
+                <option value="aksam">Akşam (Segâh Makamı)</option>
+                <option value="yatsi">Yatsı (Hicaz Makamı)</option>
+              </select>
+
+              <button id="ezan-test-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
+                Test Et
+              </button>
+
+              <button id="ezan-stop-inline-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                <span>Ezanı Durdur</span>
+              </button>
+            </div>
           </div>
+
+          <span class="text-xs text-[var(--muted-foreground)]">Diyanet astronomik yöntemi (±1–2 dk)</span>
         </div>
 
-        <span class="text-xs text-[var(--muted-foreground)]">Diyanet astronomik yöntemi (±1–2 dk)</span>
+        <!-- Compact 5-Prayer Custom Ezan MP3 Manager (IndexedDB Offline Store) -->
+        <div id="ezan-mp3-manager" class="hidden rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 sm:p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-semibold text-[var(--foreground)]">5 Vakit Gerçek Ezan MP3 Dosyaları</p>
+            <span class="text-xs text-[var(--muted-foreground)]">Cihazda çevrimdışı (IndexedDB) saklanır</span>
+          </div>
+          <div id="ezan-mp3-rows" class="divide-y divide-[var(--border)]"></div>
+          <p id="ezan-mp3-status" class="hidden text-xs text-[var(--muted-foreground)]"></p>
+        </div>
       </div>
     </div>
 
@@ -1293,13 +1314,247 @@
       ];
     }
 
-    // ==================== EZAN AUDIO ENGINE (OFFLINE WEB AUDIO + SPEECH + CUSTOM MP3) ====================
+    // ==================== EZAN AUDIO ENGINE (5 TURKISH MAKAMS + SPEECH + INDEXEDDB MP3) ====================
+    const EZAN_PRAYERS = [
+      { id: "sabah",  timeKey: "imsak",  name: "Sabah",  makam: "Sabâ",  makamLabel: "Sabâ Makamı",  fullLabel: "Sabah (Sabâ Makamı)",  shortLabel: "Sabah (Sabâ)" },
+      { id: "ogle",   timeKey: "ogle",   name: "Öğle",   makam: "Uşşak", makamLabel: "Uşşak Makamı", fullLabel: "Öğle (Uşşak Makamı)",  shortLabel: "Öğle (Uşşak)" },
+      { id: "ikindi", timeKey: "ikindi", name: "İkindi", makam: "Rast",  makamLabel: "Rast Makamı",  fullLabel: "İkindi (Rast Makamı)", shortLabel: "İkindi (Rast)" },
+      { id: "aksam",  timeKey: "aksam",  name: "Akşam",  makam: "Segâh", makamLabel: "Segâh Makamı", fullLabel: "Akşam (Segâh Makamı)", shortLabel: "Akşam (Segâh)" },
+      { id: "yatsi",  timeKey: "yatsi",  name: "Yatsı",  makam: "Hicaz", makamLabel: "Hicaz Makamı", fullLabel: "Yatsı (Hicaz Makamı)", shortLabel: "Yatsı (Hicaz)" }
+    ];
+    const EZAN_PRAYER_MAP = Object.fromEntries(EZAN_PRAYERS.map((p) => [p.id, p]));
+
+    function getEzanPrayer(prayerId) {
+      if (prayerId === "imsak" || prayerId === "gunes") return EZAN_PRAYER_MAP.sabah;
+      return EZAN_PRAYER_MAP[prayerId] || EZAN_PRAYER_MAP.sabah;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes || bytes < 1024) return `${bytes || 0} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    // 53-TET Holdrian comma ratio for authentic Classical Turkish Makam intervals (1 comma = 2^(1/53))
+    const commaFreq = (baseHz, commas) => baseHz * Math.pow(2, commas / 53);
+
+    // 5 Traditional Turkish Ezan Makam Motifs (Sabâ, Uşşak, Rast, Segâh, Hicaz)
+    const MAKAM_MOTIFS = {
+      // Sabah: Sabâ Makamı (Dügâh 0, Segâh 8, Çargâh 13, Hicaz/dim4 18, Acem 26, Gerdaniye 31)
+      sabah: {
+        baseHz: 293.66,
+        notes: [
+          { c: 13, t: 0.00, d: 1.05 },
+          { c: 18, t: 0.95, d: 1.25 },
+          { c: 26, t: 2.10, d: 1.15 },
+          { c: 31, t: 3.15, d: 1.35 },
+          { c: 26, t: 4.35, d: 0.95 },
+          { c: 18, t: 5.20, d: 1.25 },
+          { c: 13, t: 6.35, d: 0.95 },
+          { c: 8,  t: 7.20, d: 0.95 },
+          { c: 0,  t: 8.05, d: 1.95 }
+        ]
+      },
+      // Öğle: Uşşak Makamı (Dügâh 0, Segâh 8, Çargâh 13, Nevâ 22, Hüseyni 31, Acem 35)
+      ogle: {
+        baseHz: 293.66,
+        notes: [
+          { c: 0,  t: 0.00, d: 0.95 },
+          { c: 8,  t: 0.85, d: 0.90 },
+          { c: 13, t: 1.65, d: 1.00 },
+          { c: 22, t: 2.55, d: 1.40 },
+          { c: 31, t: 3.85, d: 1.15 },
+          { c: 35, t: 4.90, d: 1.00 },
+          { c: 22, t: 5.80, d: 1.15 },
+          { c: 13, t: 6.85, d: 0.90 },
+          { c: 8,  t: 7.65, d: 0.90 },
+          { c: 0,  t: 8.45, d: 1.85 }
+        ]
+      },
+      // İkindi: Rast Makamı (Rast 0, Dügâh 9, Segâh 17, Çargâh 22, Nevâ 31, Hüseyni 40)
+      ikindi: {
+        baseHz: 261.63,
+        notes: [
+          { c: 0,  t: 0.00, d: 1.00 },
+          { c: 9,  t: 0.90, d: 0.85 },
+          { c: 17, t: 1.65, d: 1.15 },
+          { c: 22, t: 2.70, d: 0.95 },
+          { c: 31, t: 3.55, d: 1.45 },
+          { c: 40, t: 4.90, d: 1.15 },
+          { c: 31, t: 5.95, d: 1.05 },
+          { c: 22, t: 6.90, d: 0.85 },
+          { c: 17, t: 7.65, d: 1.00 },
+          { c: 9,  t: 8.55, d: 0.85 },
+          { c: 0,  t: 9.30, d: 1.85 }
+        ]
+      },
+      // Akşam: Segâh Makamı (Irak -9, Segâh 0, Çargâh 5, Nevâ 14, Hüseyni 22, Eviç 31)
+      aksam: {
+        baseHz: 320.24,
+        notes: [
+          { c: 0,  t: 0.00, d: 1.05 },
+          { c: 5,  t: 0.95, d: 0.90 },
+          { c: 14, t: 1.75, d: 1.35 },
+          { c: 22, t: 3.00, d: 1.15 },
+          { c: 31, t: 4.05, d: 1.30 },
+          { c: 22, t: 5.25, d: 0.95 },
+          { c: 14, t: 6.10, d: 1.10 },
+          { c: 5,  t: 7.10, d: 0.90 },
+          { c: -9, t: 7.90, d: 0.90 },
+          { c: 0,  t: 8.70, d: 1.95 }
+        ]
+      },
+      // Yatsı: Hicaz Makamı (Dügâh 0, Dik Kürdî 5, Nim Hicaz 17, Nevâ 22, Hüseyni 31)
+      yatsi: {
+        baseHz: 293.66,
+        notes: [
+          { c: 0,  t: 0.00, d: 1.05 },
+          { c: 5,  t: 0.95, d: 0.90 },
+          { c: 17, t: 1.75, d: 1.25 },
+          { c: 22, t: 2.90, d: 1.35 },
+          { c: 31, t: 4.15, d: 1.45 },
+          { c: 22, t: 5.50, d: 1.05 },
+          { c: 17, t: 6.45, d: 1.15 },
+          { c: 5,  t: 7.50, d: 0.95 },
+          { c: 0,  t: 8.35, d: 2.00 }
+        ]
+      }
+    };
+
+    // IndexedDB offline audio storage (keyed by prayerId: sabah/ogle/ikindi/aksam/yatsi)
+    const EZAN_DB_NAME = "KisaSurelerEzanDB";
+    const EZAN_DB_VERSION = 1;
+    const EZAN_STORE_NAME = "ezanFiles";
+    const ezanMemoryFallback = {};
+    const ezanAudioMeta = { sabah: null, ogle: null, ikindi: null, aksam: null, yatsi: null };
+
+    function openEzanDB() {
+      return new Promise((resolve, reject) => {
+        if (typeof indexedDB === "undefined") {
+          reject(new Error("IndexedDB unavailable"));
+          return;
+        }
+        const req = indexedDB.open(EZAN_DB_NAME, EZAN_DB_VERSION);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(EZAN_STORE_NAME)) {
+            db.createObjectStore(EZAN_STORE_NAME, { keyPath: "prayerId" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error("IndexedDB open error"));
+      });
+    }
+
+    async function saveEzanAudioToDB(prayerId, file) {
+      const record = {
+        prayerId,
+        fileName: file.name,
+        mimeType: file.type || "audio/mpeg",
+        size: file.size || 0,
+        blob: file,
+        updatedAt: Date.now()
+      };
+      ezanAudioMeta[prayerId] = { fileName: record.fileName, size: record.size, mimeType: record.mimeType };
+      try {
+        const db = await openEzanDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(EZAN_STORE_NAME, "readwrite");
+          tx.objectStore(EZAN_STORE_NAME).put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+        return { persisted: true };
+      } catch {
+        ezanMemoryFallback[prayerId] = record;
+        return { persisted: false };
+      }
+    }
+
+    async function getEzanAudioFromDB(prayerId) {
+      if (ezanMemoryFallback[prayerId]) return ezanMemoryFallback[prayerId];
+      try {
+        const db = await openEzanDB();
+        const rec = await new Promise((resolve, reject) => {
+          const tx = db.transaction(EZAN_STORE_NAME, "readonly");
+          const req = tx.objectStore(EZAN_STORE_NAME).get(prayerId);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+        db.close();
+        return rec;
+      } catch {
+        return null;
+      }
+    }
+
+    async function deleteEzanAudioFromDB(prayerId) {
+      ezanAudioMeta[prayerId] = null;
+      delete ezanMemoryFallback[prayerId];
+      try {
+        const db = await openEzanDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(EZAN_STORE_NAME, "readwrite");
+          tx.objectStore(EZAN_STORE_NAME).delete(prayerId);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      } catch {}
+    }
+
+    async function loadAllEzanAudioMeta() {
+      try {
+        const db = await openEzanDB();
+        const records = await new Promise((resolve, reject) => {
+          const tx = db.transaction(EZAN_STORE_NAME, "readonly");
+          const req = tx.objectStore(EZAN_STORE_NAME).getAll();
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+          req.onerror = () => reject(req.error);
+        });
+        db.close();
+        records.forEach((rec) => {
+          if (rec && rec.prayerId && Object.prototype.hasOwnProperty.call(ezanAudioMeta, rec.prayerId)) {
+            ezanAudioMeta[rec.prayerId] = {
+              fileName: rec.fileName,
+              size: rec.size || 0,
+              mimeType: rec.mimeType || "audio/mpeg"
+            };
+          }
+        });
+      } catch {}
+      renderEzanMp3Manager();
+    }
+
     let activeAudioCtx = null;
     let customAudioEl = null;
-    let customAudioUrl = null;
+    let activeObjectUrl = null;
     let ezanTimerIds = [];
+    let isEzanPlaying = false;
+    let activeEzanPrayerId = null;
+    let ezanPlaySessionId = 0;
+    let currentActivePrayerId = "sabah";
+    let userPickedTestPrayer = false;
+
+    function syncEzanPlayingUI() {
+      const banner = document.getElementById("ezan-alert-banner");
+      const stopInlineBtn = document.getElementById("ezan-stop-inline-btn");
+      if (banner) banner.classList.toggle("hidden", !isEzanPlaying);
+      if (stopInlineBtn) stopInlineBtn.classList.toggle("hidden", !isEzanPlaying);
+      renderEzanMp3Manager();
+    }
 
     function stopEzan() {
+      ezanPlaySessionId += 1;
       ezanTimerIds.forEach((id) => clearTimeout(id));
       ezanTimerIds = [];
       if (activeAudioCtx) {
@@ -1307,94 +1562,163 @@
         activeAudioCtx = null;
       }
       if (customAudioEl) {
-        try { customAudioEl.pause(); customAudioEl.currentTime = 0; } catch {}
+        try {
+          customAudioEl.onended = null;
+          customAudioEl.onerror = null;
+          customAudioEl.pause();
+          customAudioEl.currentTime = 0;
+          customAudioEl.removeAttribute("src");
+          customAudioEl.load();
+        } catch {}
+      }
+      if (activeObjectUrl) {
+        try { URL.revokeObjectURL(activeObjectUrl); } catch {}
+        activeObjectUrl = null;
       }
       if (typeof speechSynthesis !== "undefined") {
         try { speechSynthesis.cancel(); } catch {}
       }
-      document.getElementById("ezan-alert-banner").classList.add("hidden");
+      isEzanPlaying = false;
+      activeEzanPrayerId = null;
+      syncEzanPlayingUI();
     }
 
-    function playHijazChime() {
+    function playMakamChime(prayerId, autoCloseBanner = true, sessionId = ezanPlaySessionId) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
+      if (!AudioContextClass) {
+        if (autoCloseBanner) {
+          ezanTimerIds.push(setTimeout(() => {
+            if (sessionId === ezanPlaySessionId) stopEzan();
+          }, 2500));
+        }
+        return;
+      }
+      const ep = getEzanPrayer(prayerId);
+      const motif = MAKAM_MOTIFS[ep.id] || MAKAM_MOTIFS.yatsi;
       activeAudioCtx = new AudioContextClass();
       const ctx = activeAudioCtx;
-      // Gentle Hijaz-inspired modal phrase (D4, Eb4, F#4, G4, A4, F#4, Eb4, D4)
-      const notes = [
-        { f: 293.66, t: 0.0, d: 1.1 },
-        { f: 311.13, t: 1.0, d: 0.9 },
-        { f: 369.99, t: 1.85, d: 1.2 },
-        { f: 392.00, t: 2.95, d: 1.4 },
-        { f: 440.00, t: 4.25, d: 1.5 },
-        { f: 369.99, t: 5.65, d: 1.2 },
-        { f: 311.13, t: 6.75, d: 1.0 },
-        { f: 293.66, t: 7.70, d: 2.0 }
-      ];
+      if (ctx.state === "suspended") {
+        ctx.resume().catch(() => {});
+      }
+
+      const masterFilter = ctx.createBiquadFilter();
+      masterFilter.type = "lowpass";
+      masterFilter.frequency.setValueAtTime(1450, ctx.currentTime);
+      masterFilter.connect(ctx.destination);
+
       const now = ctx.currentTime + 0.05;
-      notes.forEach(({ f, t, d }) => {
+      let maxEnd = 0;
+      motif.notes.forEach(({ c, t, d }) => {
+        const f = commaFreq(motif.baseHz, c);
         const osc = ctx.createOscillator();
         const osc2 = ctx.createOscillator();
         const gain = ctx.createGain();
+        const subGain = ctx.createGain();
+
         osc.type = "sine";
         osc2.type = "triangle";
         osc.frequency.setValueAtTime(f, now + t);
         osc2.frequency.setValueAtTime(f * 2, now + t);
-        const subGain = ctx.createGain();
-        subGain.gain.setValueAtTime(0.08, now + t);
+        subGain.gain.setValueAtTime(0.07, now + t);
 
         gain.gain.setValueAtTime(0.0001, now + t);
-        gain.gain.linearRampToValueAtTime(0.18, now + t + 0.12);
+        gain.gain.linearRampToValueAtTime(0.18, now + t + 0.11);
         gain.gain.exponentialRampToValueAtTime(0.0008, now + t + d);
 
         osc.connect(gain);
         osc2.connect(subGain);
         subGain.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(masterFilter);
 
         osc.start(now + t);
         osc2.start(now + t);
-        osc.stop(now + t + d + 0.05);
-        osc2.stop(now + t + d + 0.05);
+        osc.stop(now + t + d + 0.06);
+        osc2.stop(now + t + d + 0.06);
+        if (t + d > maxEnd) maxEnd = t + d;
       });
-      ezanTimerIds.push(setTimeout(() => {
-        if (state.ezanMode === "chime") {
-          document.getElementById("ezan-alert-banner").classList.add("hidden");
-        }
-      }, 10500));
+
+      if (autoCloseBanner) {
+        ezanTimerIds.push(setTimeout(() => {
+          if (sessionId === ezanPlaySessionId) stopEzan();
+        }, Math.round((maxEnd + 0.5) * 1000)));
+      }
     }
 
-    function playEzan(vakitName, isTest = false) {
+    async function playEzan(prayerId, isTest = false, modeOverride = null) {
       stopEzan();
-      const banner = document.getElementById("ezan-alert-banner");
+      const sessionId = ezanPlaySessionId;
+      const ep = getEzanPrayer(prayerId || currentActivePrayerId);
+      const effectiveMode = modeOverride || state.ezanMode;
+
+      isEzanPlaying = true;
+      activeEzanPrayerId = ep.id;
+
       const bannerText = document.getElementById("ezan-alert-text");
       bannerText.textContent = isTest
-        ? `Test çalınıyor (${vakitName})`
-        : `${vakitName} vakti girdi — Allâhu Ekber`;
-      banner.classList.remove("hidden");
+        ? `Test çalınıyor · ${ep.fullLabel}`
+        : `${ep.fullLabel} vakti girdi — Allâhu Ekber`;
+      syncEzanPlayingUI();
 
-      if (state.ezanMode === "custom" && customAudioUrl) {
-        if (!customAudioEl) customAudioEl = new Audio();
-        customAudioEl.src = customAudioUrl;
-        customAudioEl.onended = () => banner.classList.add("hidden");
-        customAudioEl.play().catch(() => {
-          playHijazChime();
-        });
+      if (effectiveMode === "custom") {
+        const record = await getEzanAudioFromDB(ep.id);
+        if (sessionId !== ezanPlaySessionId) return;
+
+        if (record && record.blob) {
+          bannerText.textContent = isTest
+            ? `Dinleniyor · ${ep.fullLabel} (${record.fileName})`
+            : `${ep.fullLabel} vakti girdi — ${record.fileName}`;
+          try {
+            if (!customAudioEl) customAudioEl = new Audio();
+            activeObjectUrl = URL.createObjectURL(record.blob);
+            customAudioEl.src = activeObjectUrl;
+            customAudioEl.onended = () => {
+              if (sessionId === ezanPlaySessionId) stopEzan();
+            };
+            customAudioEl.onerror = () => {
+              if (sessionId !== ezanPlaySessionId) return;
+              bannerText.textContent = `${ep.fullLabel} · MP3 oynatılamadı, yerleşik makam sesi çalınıyor`;
+              playMakamChime(ep.id, true, sessionId);
+            };
+            await customAudioEl.play();
+            return;
+          } catch {
+            if (sessionId !== ezanPlaySessionId) return;
+            bannerText.textContent = `${ep.fullLabel} · Yerleşik makam sesi çalınıyor`;
+            playMakamChime(ep.id, true, sessionId);
+            return;
+          }
+        }
+
+        // No custom MP3 uploaded for this prayer -> fall back to this prayer's built-in makam chime
+        bannerText.textContent = isTest
+          ? `Test çalınıyor · ${ep.fullLabel} (Yerleşik makam)`
+          : `${ep.fullLabel} vakti girdi — Allâhu Ekber`;
+        playMakamChime(ep.id, true, sessionId);
         return;
       }
 
-      playHijazChime();
-
-      if (state.ezanMode === "speech" && typeof speechSynthesis !== "undefined") {
+      if (effectiveMode === "speech" && typeof speechSynthesis !== "undefined") {
+        playMakamChime(ep.id, false, sessionId);
         const text = "Allâhu Ekber, Allâhu Ekber. Eşhedü en lâ ilâhe illallâh. Eşhedü enne Muhammeden Resûlullâh. Hayye ales-salâh. Hayye alel-felâh. Allâhu Ekber, Allâhu Ekber. Lâ ilâhe illallâh.";
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = "tr-TR";
         utter.rate = 0.82;
-        utter.onend = () => banner.classList.add("hidden");
+        utter.onend = () => {
+          if (sessionId === ezanPlaySessionId) stopEzan();
+        };
+        utter.onerror = () => {
+          if (sessionId === ezanPlaySessionId) stopEzan();
+        };
         ezanTimerIds.push(setTimeout(() => {
-          try { speechSynthesis.speak(utter); } catch {}
+          if (sessionId !== ezanPlaySessionId) return;
+          try { speechSynthesis.speak(utter); } catch {
+            stopEzan();
+          }
         }, 1200));
+        return;
       }
+
+      playMakamChime(ep.id, true, sessionId);
     }
 
     // ==================== STATE & STORAGE ====================
@@ -1529,12 +1853,56 @@
       sel.innerHTML = options.join("");
     }
 
+    function renderEzanMp3Manager() {
+      const container = document.getElementById("ezan-mp3-rows");
+      if (!container) return;
+
+      container.innerHTML = EZAN_PRAYERS.map((ep) => {
+        const meta = ezanAudioMeta[ep.id];
+        const isRowPlaying = isEzanPlaying && activeEzanPrayerId === ep.id;
+        const statusHTML = meta
+          ? `<span class="text-xs font-medium text-[var(--foreground)] truncate" title="${escapeHTML(meta.fileName)}">${escapeHTML(meta.fileName)}</span><span class="text-xs text-[var(--muted-foreground)] shrink-0 tabular-nums">· ${formatFileSize(meta.size)}</span>`
+          : `<span class="text-xs text-[var(--muted-foreground)] truncate">Yüklü değil — yerleşik makam sesi çalar</span>`;
+
+        const playBtnClass = isRowPlaying
+          ? "ezan-row-play-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity shrink-0"
+          : "ezan-row-play-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors shrink-0";
+
+        return `
+          <div class="py-2 first:pt-0.5 last:pb-0.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="min-w-0 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2.5 flex-1">
+              <span class="text-xs font-semibold text-[var(--foreground)] shrink-0 sm:w-32">${ep.shortLabel}</span>
+              <div class="min-w-0 flex items-center gap-1.5">${statusHTML}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <label class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+                <span>MP3 Seç</span>
+                <input type="file" data-ezan-upload="${ep.id}" accept=".mp3,.m4a,.ogg,audio/mpeg,audio/mp4,audio/ogg,audio/*" class="hidden" />
+              </label>
+              <button type="button" data-ezan-play="${ep.id}" class="${playBtnClass}">
+                ${isRowPlaying ? "Durdur" : "Dinle"}
+              </button>
+              <button
+                type="button"
+                data-ezan-delete="${ep.id}"
+                ${meta ? "" : "disabled"}
+                class="ezan-row-del-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--error)] hover:border-[var(--error)] disabled:opacity-40 disabled:pointer-events-none transition-colors shrink-0"
+              >
+                Sil
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderEzanControls() {
       const btn = document.getElementById("ezan-toggle-btn");
       const label = document.getElementById("ezan-toggle-label");
       const opts = document.getElementById("ezan-options");
       const modeSel = document.getElementById("ezan-mode-select");
-      const fileLabel = document.getElementById("ezan-file-label");
+      const mp3Mgr = document.getElementById("ezan-mp3-manager");
+      const stopInlineBtn = document.getElementById("ezan-stop-inline-btn");
 
       btn.setAttribute("aria-checked", state.ezanEnabled ? "true" : "false");
       if (state.ezanEnabled) {
@@ -1548,7 +1916,13 @@
       }
 
       modeSel.value = state.ezanMode;
-      fileLabel.classList.toggle("hidden", state.ezanMode !== "custom");
+      if (mp3Mgr) {
+        mp3Mgr.classList.toggle("hidden", !(state.ezanEnabled && state.ezanMode === "custom"));
+      }
+      if (stopInlineBtn) {
+        stopInlineBtn.classList.toggle("hidden", !isEzanPlaying);
+      }
+      renderEzanMp3Manager();
     }
 
     function updateTimesAndCountdown() {
@@ -1582,6 +1956,14 @@
         nextKey = "imsak";
         secsUntilNext = (24 * 3600 - nowSeconds) + tomorrowTimes.imsak.minutes * 60;
         activeKey = "yatsi";
+      }
+
+      // Sync active prayer for Ezan test selector unless user manually selected one
+      const mappedActivePrayer = getEzanPrayer(activeKey).id;
+      currentActivePrayerId = mappedActivePrayer;
+      const testSel = document.getElementById("ezan-test-prayer-select");
+      if (testSel && !userPickedTestPrayer && testSel.value !== mappedActivePrayer) {
+        testSel.value = mappedActivePrayer;
       }
 
       const nextLabelObj = VAKIT_META.find((v) => v.key === nextKey);
@@ -1618,19 +2000,12 @@
       // Trigger Ezan if enabled and exact prayer minute arrives (skipping Güneş)
       if (state.ezanEnabled) {
         const todayKey = getLocalDateKey(0);
-        const ezanKeys = [
-          { key: "imsak", label: "Sabah (İmsak)" },
-          { key: "ogle", label: "Öğle" },
-          { key: "ikindi", label: "İkindi" },
-          { key: "aksam", label: "Akşam" },
-          { key: "yatsi", label: "Yatsı" }
-        ];
-        for (const ek of ezanKeys) {
-          if (nowMins === todayTimes[ek.key].minutes && locNow.getSeconds() < 5) {
-            const triggerId = `${todayKey}#${ek.key}`;
+        for (const ep of EZAN_PRAYERS) {
+          if (nowMins === todayTimes[ep.timeKey].minutes && locNow.getSeconds() < 5) {
+            const triggerId = `${todayKey}#${ep.id}`;
             if (state.lastTriggeredVakitKey !== triggerId) {
               state.lastTriggeredVakitKey = triggerId;
-              playEzan(ek.label, false);
+              playEzan(ep.id, false);
             }
           }
         }
@@ -1825,6 +2200,7 @@
           </div>
         `;
 
+        const makamInfo = getEzanPrayer(prayer.id);
         return `
           <article class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1832,6 +2208,7 @@
                 <div class="flex items-center gap-2 flex-wrap">
                   <h3 class="text-base font-semibold text-[var(--foreground)]">${prayer.name}</h3>
                   <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] tabular-nums">${vakitTime}</span>
+                  <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)]">${makamInfo.makamLabel}</span>
                   <span class="text-xs text-[var(--muted-foreground)]">${prayer.summary}</span>
                 </div>
                 <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${prayer.note}</p>
@@ -2611,19 +2988,76 @@
       renderEzanControls();
     });
 
-    document.getElementById("ezan-file-input").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
-      customAudioUrl = URL.createObjectURL(file);
-      document.getElementById("ezan-file-name").textContent = file.name.slice(0, 18);
+    document.getElementById("ezan-test-prayer-select").addEventListener("change", () => {
+      userPickedTestPrayer = true;
     });
 
     document.getElementById("ezan-test-btn").addEventListener("click", () => {
-      playEzan("Vakit Sesi", true);
+      const sel = document.getElementById("ezan-test-prayer-select");
+      const targetPrayerId = (sel && sel.value) || currentActivePrayerId || "sabah";
+      playEzan(targetPrayerId, true);
     });
 
+    document.getElementById("ezan-stop-inline-btn").addEventListener("click", stopEzan);
     document.getElementById("ezan-stop-banner-btn").addEventListener("click", stopEzan);
+
+    // Compact 5-Row Custom MP3 Manager (IndexedDB Upload / Play-Stop / Delete)
+    const ezanMp3RowsEl = document.getElementById("ezan-mp3-rows");
+    if (ezanMp3RowsEl) {
+      ezanMp3RowsEl.addEventListener("change", async (e) => {
+        const input = e.target.closest("input[data-ezan-upload]");
+        if (!input) return;
+        const prayerId = input.getAttribute("data-ezan-upload");
+        const file = input.files && input.files[0];
+        if (!file || !prayerId) return;
+
+        const statusEl = document.getElementById("ezan-mp3-status");
+        const ep = getEzanPrayer(prayerId);
+        const result = await saveEzanAudioToDB(prayerId, file);
+        if (statusEl) {
+          statusEl.classList.remove("hidden");
+          statusEl.textContent = result.persisted
+            ? `${ep.fullLabel} için "${file.name}" çevrimdışı kaydedildi.`
+            : `${ep.fullLabel} için "${file.name}" bu oturum için yüklendi (IndexedDB kapalı).`;
+        }
+        renderEzanMp3Manager();
+      });
+
+      ezanMp3RowsEl.addEventListener("click", async (e) => {
+        const playBtn = e.target.closest("button[data-ezan-play]");
+        if (playBtn) {
+          const prayerId = playBtn.getAttribute("data-ezan-play");
+          if (isEzanPlaying && activeEzanPrayerId === prayerId) {
+            stopEzan();
+          } else {
+            const sel = document.getElementById("ezan-test-prayer-select");
+            if (sel) {
+              sel.value = prayerId;
+              userPickedTestPrayer = true;
+            }
+            playEzan(prayerId, true, "custom");
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest("button[data-ezan-delete]");
+        if (delBtn) {
+          const prayerId = delBtn.getAttribute("data-ezan-delete");
+          if (!prayerId) return;
+          if (isEzanPlaying && activeEzanPrayerId === prayerId) {
+            stopEzan();
+          }
+          await deleteEzanAudioFromDB(prayerId);
+          const statusEl = document.getElementById("ezan-mp3-status");
+          if (statusEl) {
+            const ep = getEzanPrayer(prayerId);
+            statusEl.classList.remove("hidden");
+            statusEl.textContent = `${ep.fullLabel} özel dosyası silindi — yerleşik makam sesi çalar.`;
+          }
+          renderEzanMp3Manager();
+        }
+      });
+    }
 
     // Date & Planner Controls
     document.getElementById("date-prev").addEventListener("click", () => {
@@ -2828,6 +3262,7 @@
     // Initial Render & Live 1-second Clock
     populateCityDropdown();
     renderEzanControls();
+    loadAllEzanAudioMeta();
     renderProgress();
     renderFilters();
     renderList();
