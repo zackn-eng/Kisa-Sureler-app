@@ -1578,6 +1578,7 @@
     let activeMasterGain = null;
     let customAudioEl = null;
     let activeObjectUrl = null;
+    let activeAudioSources = [];
     let ezanTimerIds = [];
     let isEzanPlaying = false;
     let activeEzanPrayerId = null;
@@ -1598,12 +1599,14 @@
       ezanTimerIds.forEach((id) => clearTimeout(id));
       ezanTimerIds = [];
 
-      // Smooth 150ms fade-out for all active Web Audio oscillators, breath noise, drone, and reverb tails
+      // Smooth 150ms fade-out then stop all active AudioBufferSourceNodes, drone, and reverb tails
       if (activeAudioCtx) {
         const ctxToClose = activeAudioCtx;
         const gainToFade = activeMasterGain;
+        const sourcesToStop = activeAudioSources.slice();
         activeAudioCtx = null;
         activeMasterGain = null;
+        activeAudioSources = [];
         try {
           if (gainToFade && ctxToClose.state !== "closed") {
             const t = ctxToClose.currentTime;
@@ -1612,14 +1615,22 @@
             gainToFade.gain.setValueAtTime(currentVal, t);
             gainToFade.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
             setTimeout(() => {
+              sourcesToStop.forEach((node) => {
+                try { node.stop(); } catch {}
+              });
               try { ctxToClose.close(); } catch {}
             }, 175);
           } else {
+            sourcesToStop.forEach((node) => {
+              try { node.stop(); } catch {}
+            });
             ctxToClose.close();
           }
         } catch {
           try { ctxToClose.close(); } catch {}
         }
+      } else {
+        activeAudioSources = [];
       }
 
       if (customAudioEl) {
@@ -1677,130 +1688,115 @@
       return buffer;
     }
 
-    // Physical-modeled Karplus-Strong Turkish Ud string (fractional allpass delay for exact 53-TET commas)
-    const renderedMakamCache = {};
+    // Per-note Karplus-Strong Oud/Tanbur AudioBuffer synthesizer (linear interpolation + one-pole LP damping)
+    const oudNoteBufferCache = {};
 
-    function addUdStringPluck(chL, chR, sr, freq, startSec, ringSec, vel, brightness, pan, seedOffset) {
-      const startIdx = Math.max(0, Math.floor(startSec * sr));
-      const nSamples = Math.min(chL.length - startIdx, Math.floor(ringSec * sr));
-      if (nSamples <= 16) return;
+    function synthesizeOudStringFloat32(sr, freq, ringSec, brightness, seedOffset) {
+      const nSamples = Math.max(32, Math.floor(ringSec * sr));
+      const out = new Float32Array(nSamples);
 
-      const period = sr / freq;
-      const N = Math.max(2, Math.floor(period - 0.5));
-      const frac = Math.max(0.02, Math.min(0.98, (period - 0.5) - N));
-      const apCoeff = (1 - frac) / (1 + frac);
+      // Gentle one-pole low-pass damping inside feedback loop: lp = (1 - a)*x + a*prevLP
+      // Compensate exact phase delay a / (1 - a) for accurate microtonal Turkish coma tuning
+      const lpAlpha = 0.34 + (1 - brightness) * 0.14;
+      const lpDelay = lpAlpha / (1 - lpAlpha);
+      const exactDelay = Math.max(2.5, (sr / freq) - lpDelay);
+      const delayInt = Math.floor(exactDelay);
+      const frac = exactDelay - delayInt;
+      const bufLen = delayInt + 2;
+      const delayBuf = new Float32Array(bufLen);
 
-      const ring = new Float32Array(N);
-      let seed = (Math.floor(freq * 1000) + seedOffset * 7919) ^ 0x5bd1e995;
+      // Softly low-pass-filtered noise burst for warm risha/plectrum attack (no harsh click)
+      let seed = (Math.floor(freq * 1000) + seedOffset * 6971) ^ 0x9e3779b9;
       const rand = () => {
         seed = (seed * 1664525 + 1013904223) >>> 0;
         return (seed / 0xffffffff) * 2 - 1;
       };
-
-      // Warm wooden mızrap (plectrum) excitation: plucked triangle body + soft filtered brush
-      const pluckPos = 0.19 + (seedOffset % 3) * 0.025;
-      const initAlpha = 0.22 + brightness * 0.28;
-      let lpInit = 0;
+      const exciteAlpha = 0.18 + brightness * 0.22;
+      let f1 = 0;
+      let f2 = 0;
       let mean = 0;
-      for (let i = 0; i < N; i++) {
-        lpInit += initAlpha * (rand() - lpInit);
-        const phase = i / N;
-        const tri = phase < pluckPos ? (phase / pluckPos) : (1 - (phase - pluckPos) / (1 - pluckPos));
-        const val = (tri * 2 - 1) * 0.56 + lpInit * (0.48 + brightness * 0.26);
-        ring[i] = val;
-        mean += val;
+      for (let i = 0; i < bufLen; i++) {
+        f1 += exciteAlpha * (rand() - f1);
+        f2 += exciteAlpha * (f1 - f2);
+        delayBuf[i] = f2;
+        mean += f2;
       }
-      mean /= N;
-      for (let i = 0; i < N; i++) ring[i] -= mean;
+      mean /= bufLen;
+      for (let i = 0; i < bufLen; i++) delayBuf[i] -= mean;
 
-      // Natural frequency-dependent gut/nylon Ud string damping (bass rings longer, highs warm softly)
+      // Natural nylon/gut Oud string decay per cycle (bass sustains warmly, highs soften naturally)
       const isBass = freq < 190;
-      const damping = isBass
+      const decay = isBass
         ? 0.9983
-        : Math.min(0.9974, Math.max(0.9935, 0.9969 - (freq - 220) * 0.0000038));
+        : Math.min(0.9974, Math.max(0.9932, 0.9969 - (freq - 220) * 0.0000035));
 
-      const panAngle = (pan + 1) * Math.PI * 0.25;
-      const gainL = Math.cos(panAngle) * vel;
-      const gainR = Math.sin(panAngle) * vel;
-
-      let idx = 0;
-      let prevLP = ring[N - 1];
-      let apPrevIn = 0;
-      let apPrevOut = 0;
+      let writeIdx = 0;
+      let prevLP = 0;
+      let peak = 0;
       const attackLen = Math.max(1, Math.floor(0.0045 * sr));
       const fadeLen = Math.max(1, Math.floor(0.16 * sr));
 
       for (let i = 0; i < nSamples; i++) {
-        const cur = ring[idx];
-        const lp = 0.5 * (cur + prevLP);
-        prevLP = cur;
-        const ap = apCoeff * (lp - apPrevOut) + apPrevIn;
-        apPrevIn = lp;
-        apPrevOut = ap;
-        ring[idx] = ap * damping;
-        idx = (idx + 1) % N;
+        // Linear interpolation for accurate fractional-sample microtonal frequency
+        const r1 = (writeIdx - delayInt + bufLen) % bufLen;
+        const r2 = (writeIdx - delayInt - 1 + bufLen) % bufLen;
+        const delayed = delayBuf[r1] * (1 - frac) + delayBuf[r2] * frac;
+
+        // One-pole low-pass damping inside feedback loop
+        const lp = (1 - lpAlpha) * delayed + lpAlpha * prevLP;
+        prevLP = lp;
+
+        delayBuf[writeIdx] = lp * decay;
+        writeIdx = (writeIdx + 1) % bufLen;
 
         let env = 1.0;
         if (i < attackLen) env = i / attackLen;
         else if (i > nSamples - fadeLen) env = (nSamples - i) / fadeLen;
 
-        const sample = cur * env;
-        const outIdx = startIdx + i;
-        chL[outIdx] += sample * gainL;
-        chR[outIdx] += sample * gainR;
+        const val = delayed * env;
+        out[i] = val;
+        const absVal = Math.abs(val);
+        if (absVal > peak) peak = absVal;
       }
+
+      // Normalize per-note peak so velocity controls phrasing cleanly across notes
+      if (peak > 0.0001) {
+        const norm = 0.82 / peak;
+        for (let i = 0; i < nSamples; i++) out[i] *= norm;
+      }
+      return out;
     }
 
-    function renderMakamUdBuffer(ctx, prayerId) {
-      const ep = getEzanPrayer(prayerId);
-      const cacheKey = `${ep.id}@${ctx.sampleRate}`;
-      if (renderedMakamCache[cacheKey]) return renderedMakamCache[cacheKey];
-
-      const motif = MAKAM_MOTIFS[ep.id] || MAKAM_MOTIFS.yatsi;
+    function getOudNoteBuffer(ctx, freq, ringSec, brightness, isBass) {
       const sr = ctx.sampleRate;
-      let maxEnd = 0;
-      motif.notes.forEach((n) => {
-        if (n.t + n.ring > maxEnd) maxEnd = n.t + n.ring;
-      });
-      const totalSec = maxEnd + 0.25;
-      const length = Math.max(1, Math.floor(totalSec * sr));
+      const key = `${sr}|${freq.toFixed(2)}|${ringSec.toFixed(2)}|${brightness.toFixed(2)}|${isBass ? 1 : 0}`;
+      if (oudNoteBufferCache[key]) return oudNoteBufferCache[key];
+
+      const primary = synthesizeOudStringFloat32(sr, freq, ringSec, brightness, 1);
+      const length = primary.length;
       const buffer = ctx.createBuffer(2, length, sr);
       const chL = buffer.getChannelData(0);
       const chR = buffer.getChannelData(1);
 
-      motif.notes.forEach((note, idx) => {
-        const freq = commaFreq(motif.baseHz, note.c);
-        const vel = typeof note.v === "number" ? note.v : 0.78;
-        const bright = typeof note.bright === "number" ? note.bright : 0.44;
-        if (note.c <= -50) {
-          // Single warm open bass karar string (dem)
-          addUdStringPluck(chL, chR, sr, freq, note.t, note.ring, vel * 0.72, bright, 0.0, idx * 3 + 1);
-        } else {
-          // Authentic Turkish Ud double-course pair (çift tel): subtle +1.6c shimmer & 6ms micro-strum
-          addUdStringPluck(chL, chR, sr, freq, note.t, note.ring, vel * 0.54, bright, -0.15, idx * 3 + 1);
-          addUdStringPluck(chL, chR, sr, freq * 1.00095, note.t + 0.006, note.ring * 0.96, vel * 0.38, bright * 0.9, 0.15, idx * 3 + 2);
-        }
-      });
-
-      // Gentle headroom normalization (zero clipping, balanced loudness across all 5 makams)
-      let peak = 0;
-      for (let i = 0; i < length; i++) {
-        const a = Math.abs(chL[i]);
-        const b = Math.abs(chR[i]);
-        if (a > peak) peak = a;
-        if (b > peak) peak = b;
-      }
-      if (peak > 0.001) {
-        const scale = Math.min(1.0, 0.72 / peak);
+      if (isBass) {
         for (let i = 0; i < length; i++) {
-          chL[i] *= scale;
-          chR[i] *= scale;
+          chL[i] = primary[i] * 0.78;
+          chR[i] = primary[i] * 0.78;
+        }
+      } else {
+        // Paired double-course Turkish Oud string (+1.5 cent shimmer & 5.5ms micro-strum)
+        const paired = synthesizeOudStringFloat32(sr, freq * 1.00088, ringSec * 0.96, brightness * 0.9, 2);
+        const offset = Math.floor(0.0055 * sr);
+        for (let i = 0; i < length; i++) {
+          const p1 = primary[i];
+          const p2 = i >= offset && (i - offset) < paired.length ? paired[i - offset] : 0;
+          chL[i] = p1 * 0.62 + p2 * 0.34;
+          chR[i] = p1 * 0.44 + p2 * 0.50;
         }
       }
 
-      const result = { buffer, duration: totalSec };
-      renderedMakamCache[cacheKey] = result;
-      return result;
+      oudNoteBufferCache[key] = buffer;
+      return buffer;
     }
 
     function playMakamChime(prayerId, autoCloseBanner = true, sessionId = ezanPlaySessionId) {
@@ -1816,6 +1812,8 @@
 
       const ep = getEzanPrayer(prayerId);
       const motif = MAKAM_MOTIFS[ep.id] || MAKAM_MOTIFS.yatsi;
+      const notes = motif.notes;
+      if (!notes || notes.length === 0) return;
 
       activeAudioCtx = new AudioContextClass();
       const ctx = activeAudioCtx;
@@ -1823,76 +1821,111 @@
         ctx.resume().catch(() => {});
       }
 
-      const { buffer, duration } = renderMakamUdBuffer(ctx, ep.id);
-      const now = ctx.currentTime + 0.04;
+      const now = ctx.currentTime + 0.05;
       const reverbDuration = 2.2;
+      let phraseEnd = 0;
+      notes.forEach((n) => {
+        if (n.t + n.ring > phraseEnd) phraseEnd = n.t + n.ring;
+      });
 
-      // Master output gain (used by stopEzan for smooth 150ms fade-out)
+      // Master output gain (smooth 150ms fade-out on "Durdur")
       const masterGain = ctx.createGain();
       masterGain.gain.setValueAtTime(0.0001, now - 0.01);
       masterGain.gain.linearRampToValueAtTime(0.95, now + 0.02);
       masterGain.connect(ctx.destination);
       activeMasterGain = masterGain;
+      activeAudioSources = [];
 
-      // Wooden Ud Body Cavity Formant Resonators
+      // Wooden Oud/Tanbur Body Resonance EQ Chain (~180 Hz, ~420 Hz, high-shelf rolloff > 3200 Hz)
       const bodyHP = ctx.createBiquadFilter();
       bodyHP.type = "highpass";
-      bodyHP.frequency.setValueAtTime(82, now);
+      bodyHP.frequency.setValueAtTime(75, now);
 
-      const bodyAir = ctx.createBiquadFilter();
-      bodyAir.type = "peaking";
-      bodyAir.frequency.setValueAtTime(215, now);
-      bodyAir.Q.setValueAtTime(1.5, now);
-      bodyAir.gain.setValueAtTime(3.5, now);
+      const bodyLow = ctx.createBiquadFilter();
+      bodyLow.type = "peaking";
+      bodyLow.frequency.setValueAtTime(180, now);
+      bodyLow.Q.setValueAtTime(1.4, now);
+      bodyLow.gain.setValueAtTime(3.5, now);
 
-      const bodyWood = ctx.createBiquadFilter();
-      bodyWood.type = "peaking";
-      bodyWood.frequency.setValueAtTime(470, now);
-      bodyWood.Q.setValueAtTime(1.4, now);
-      bodyWood.gain.setValueAtTime(2.5, now);
+      const bodyMid = ctx.createBiquadFilter();
+      bodyMid.type = "peaking";
+      bodyMid.frequency.setValueAtTime(420, now);
+      bodyMid.Q.setValueAtTime(1.3, now);
+      bodyMid.gain.setValueAtTime(2.5, now);
 
-      const bodyClarity = ctx.createBiquadFilter();
-      bodyClarity.type = "peaking";
-      bodyClarity.frequency.setValueAtTime(1120, now);
-      bodyClarity.Q.setValueAtTime(1.8, now);
-      bodyClarity.gain.setValueAtTime(1.2, now);
+      const bodyHighShelf = ctx.createBiquadFilter();
+      bodyHighShelf.type = "highshelf";
+      bodyHighShelf.frequency.setValueAtTime(3200, now);
+      bodyHighShelf.gain.setValueAtTime(-6.5, now);
 
-      const bodyLP = ctx.createBiquadFilter();
-      bodyLP.type = "lowpass";
-      bodyLP.frequency.setValueAtTime(motif.warmthHz || 2350, now);
-      bodyLP.Q.setValueAtTime(0.65, now);
-
-      // Dry / Wet (~34% wet) Warm Mosque Hall Reverb
+      // Dry / Wet (~30% wet) Warm Stereo Mosque Hall Reverb
+      const mixBus = ctx.createGain();
       const dryGain = ctx.createGain();
       const wetGain = ctx.createGain();
-      dryGain.gain.setValueAtTime(0.66, now);
-      wetGain.gain.setValueAtTime(0.34, now);
+      dryGain.gain.setValueAtTime(0.70, now);
+      wetGain.gain.setValueAtTime(0.30, now);
 
       const convolver = ctx.createConvolver();
       convolver.buffer = createMosqueReverbIR(ctx, reverbDuration);
 
-      const src = ctx.createBufferSource();
-      src.buffer = buffer;
+      bodyHP.connect(bodyLow);
+      bodyLow.connect(bodyMid);
+      bodyMid.connect(bodyHighShelf);
+      bodyHighShelf.connect(mixBus);
 
-      src.connect(bodyHP);
-      bodyHP.connect(bodyAir);
-      bodyAir.connect(bodyWood);
-      bodyWood.connect(bodyClarity);
-      bodyClarity.connect(bodyLP);
-
-      bodyLP.connect(dryGain);
+      mixBus.connect(dryGain);
       dryGain.connect(masterGain);
-
-      bodyLP.connect(convolver);
+      mixBus.connect(convolver);
       convolver.connect(wetGain);
       wetGain.connect(masterGain);
 
-      src.start(now);
+      // Very soft, warm low-register karar drone ("dem sesi") gently fading in beneath the taksim
+      const droneLP = ctx.createBiquadFilter();
+      droneLP.type = "lowpass";
+      droneLP.frequency.setValueAtTime(300, now);
+      droneLP.Q.setValueAtTime(0.7, now);
+
+      const droneGain = ctx.createGain();
+      const dronePeak = 0.026;
+      const droneFadeOutStart = Math.max(2.0, phraseEnd - 1.8);
+      droneGain.gain.setValueAtTime(0.0001, now);
+      droneGain.gain.linearRampToValueAtTime(dronePeak, now + 1.8);
+      droneGain.gain.setValueAtTime(dronePeak, now + droneFadeOutStart);
+      droneGain.gain.exponentialRampToValueAtTime(0.0001, now + phraseEnd + 0.6);
+
+      const droneOsc = ctx.createOscillator();
+      droneOsc.type = "sine";
+      droneOsc.frequency.setValueAtTime(motif.baseHz / 2, now);
+      droneOsc.connect(droneLP);
+      droneLP.connect(droneGain);
+      droneGain.connect(mixBus);
+      droneOsc.start(now);
+      droneOsc.stop(now + phraseEnd + 0.7);
+      activeAudioSources.push(droneOsc);
+
+      // Schedule each plucked Oud note as its own AudioBufferSourceNode
+      notes.forEach((note) => {
+        const freq = commaFreq(motif.baseHz, note.c);
+        const vel = typeof note.v === "number" ? note.v : 0.78;
+        const bright = typeof note.bright === "number" ? note.bright : 0.44;
+        const isBass = note.c <= -50;
+        const noteBuf = getOudNoteBuffer(ctx, freq, note.ring, bright, isBass);
+
+        const src = ctx.createBufferSource();
+        src.buffer = noteBuf;
+        const noteGain = ctx.createGain();
+        noteGain.gain.setValueAtTime(vel * (isBass ? 0.46 : 0.56), now + note.t);
+
+        src.connect(noteGain);
+        noteGain.connect(bodyHP);
+        src.start(now + note.t);
+        activeAudioSources.push(src);
+      });
 
       if (autoCloseBanner) {
         ezanTimerIds.push(setTimeout(() => {
           if (sessionId === ezanPlaySessionId) stopEzan();
-        }, Math.round((duration + reverbDuration * 0.75) * 1000)));
+        }, Math.round((phraseEnd + reverbDuration * 0.75) * 1000)));
       }
     }
 
